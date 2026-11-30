@@ -1,0 +1,2237 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Oefenen Mens &amp; Activiteit</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Oefenexamen periode 2 Mens &amp; Activiteit (vmbo Z&amp;W): rooster maken, activiteiten beoordelen, kostenoverzicht en objectief/subjectief.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&display=swap">
+<style>
+/* Layout: planbord-gevoel — links het rooster als werkblad, rechts regels + aantekeningen per groep; op telefoon onder elkaar. */
+:root {
+  --bg: #eef2f4;
+  --paper: #ffffff;
+  --ink: #17222b;
+  --muted: #5a6a76;
+  --line: #c9d3da;
+  --grey-cell: #a9b4bc;
+  --grey-hatch: #96a2ab;
+  --accent: #0b6e8a;
+  --accent-ink: #ffffff;
+  --ok: #1f7a3d;
+  --ok-bg: #e2f3e7;
+  --bad: #b3261e;
+  --bad-bg: #fbe5e3;
+  --warn-bg: #fff4d6;
+  --head: #dde6ec;
+  --given: #f2f5f7;
+  --g-A: #d6453d; --g-B: #2f6fd6; --g-C: #1d8a4f; --g-D: #c27c00; --g-E: #8a3fc2; --g-F: #0a8f8f;
+  --font-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Atkinson Hyperlegible", "Segoe UI", Verdana, system-ui, sans-serif;
+  --radius: 10px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #11181d; --paper: #18222a; --ink: #e8eef2; --muted: #9db0bd; --line: #33424d;
+    --grey-cell: #3c4a54; --grey-hatch: #4a5a65; --accent: #4fb6d3; --accent-ink: #0b1a20;
+    --ok: #6fd28f; --ok-bg: #173323; --bad: #ff8a80; --bad-bg: #3a1b19; --warn-bg: #3a3012;
+    --head: #22303a; --given: #1e2a33;
+    --g-A: #ff7a70; --g-B: #74a6ff; --g-C: #5fd08e; --g-D: #f0b440; --g-E: #c48bff; --g-F: #4fd1d1;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #11181d; --paper: #18222a; --ink: #e8eef2; --muted: #9db0bd; --line: #33424d;
+  --grey-cell: #3c4a54; --grey-hatch: #4a5a65; --accent: #4fb6d3; --accent-ink: #0b1a20;
+  --ok: #6fd28f; --ok-bg: #173323; --bad: #ff8a80; --bad-bg: #3a1b19; --warn-bg: #3a3012;
+  --head: #22303a; --given: #1e2a33;
+  --g-A: #ff7a70; --g-B: #74a6ff; --g-C: #5fd08e; --g-D: #f0b440; --g-E: #c48bff; --g-F: #4fd1d1;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.5; margin: 0; }
+.wrap { max-width: 1280px; margin: 0 auto; padding-block: 20px 48px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: grid; gap: 18px; }
+h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; margin: 0; line-height: 1.15; }
+h1 { font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 800; letter-spacing: -0.01em; }
+h2 { font-size: 1.2rem; font-weight: 800; }
+h3 { font-size: 1rem; font-weight: 600; }
+.eyebrow { font-size: .78rem; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); font-weight: 700; }
+button { font: inherit; cursor: pointer; }
+button:focus-visible, select:focus-visible, input:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+header.top { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 12px 24px; }
+header.top .ttl { display: grid; gap: 4px; }
+.picker { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.picker label { font-size: .85rem; color: var(--muted); font-weight: 700; }
+select, input[type=text] { font: inherit; padding: 8px 10px; border: 1.5px solid var(--line); border-radius: 8px; background: var(--paper); color: var(--ink); }
+.variants { display: flex; gap: 6px; flex-wrap: wrap; }
+.variants button { min-width: 38px; height: 38px; border-radius: 8px; border: 1.5px solid var(--line); background: var(--paper); color: var(--ink); font-weight: 700; }
+.variants button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.variants button.solved::after { content: " ✓"; }
+
+.intro { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 18px; display: grid; gap: 6px; }
+.intro p { margin: 0; max-width: 75ch; }
+.lvl { display: inline-flex; gap: 6px; font-size: .78rem; font-weight: 700; padding: 2px 10px; border-radius: 99px; background: var(--head); color: var(--ink); width: fit-content; }
+
+.main { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 18px; align-items: start; }
+@media (max-width: 900px) { .main { grid-template-columns: minmax(0, 1fr); } }
+.panel { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; display: grid; gap: 14px; min-width: 0; }
+
+/* gereedschap */
+.tools { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.tools .lab { font-size: .85rem; color: var(--muted); font-weight: 700; margin-right: 4px; }
+.pen { display: inline-flex; align-items: center; gap: 6px; height: 44px; padding: 0 12px; border-radius: 10px; border: 2px solid var(--line); background: var(--paper); color: var(--ink); font-weight: 700; }
+.pen .dot { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; color: #fff; font-family: var(--font-display); font-weight: 800; font-size: .95rem; }
+.pen[aria-pressed="true"] { border-color: var(--ink); box-shadow: 0 0 0 2px var(--ink) inset; }
+.pen .cnt { font-size: .75rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.pen.full .cnt { color: var(--ok); }
+.hint-line { font-size: .88rem; color: var(--muted); margin: 0; }
+
+/* rooster */
+.grid-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; border: 1px solid var(--line); border-radius: 8px; }
+table.rooster { border-collapse: collapse; width: 100%; min-width: 640px; table-layout: fixed; font-variant-numeric: tabular-nums; }
+.rooster th, .rooster td { border: 1px solid var(--line); padding: 0; text-align: center; }
+.rooster thead th { background: var(--head); font-size: .8rem; font-weight: 700; padding: 8px 4px; line-height: 1.2; hyphens: auto; overflow-wrap: anywhere; vertical-align: bottom; }
+.rooster thead th.brk { background: var(--warn-bg); }
+.rooster th.time { background: var(--head); font-weight: 700; width: 64px; font-size: .9rem; }
+.rooster td { height: 52px; background: var(--paper); }
+.rooster td.grey { background: repeating-linear-gradient(135deg, var(--grey-cell) 0 8px, var(--grey-hatch) 8px 10px); }
+.rooster td.brk { background: color-mix(in srgb, var(--warn-bg) 60%, var(--paper)); }
+.rooster td.closed { background: repeating-linear-gradient(135deg, transparent 0 8px, color-mix(in srgb, var(--line) 60%, transparent) 8px 10px), color-mix(in srgb, var(--warn-bg) 40%, var(--paper)); }
+.rooster tr.pre th.time { color: var(--muted); }
+.cellbtn { width: 100%; height: 100%; min-height: 52px; border: 0; background: transparent; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px; padding: 4px; color: var(--ink); }
+.cellbtn:hover { background: color-mix(in srgb, var(--accent) 10%, transparent); }
+td.grey .cellbtn { cursor: not-allowed; }
+td.grey .cellbtn:hover { background: transparent; }
+.tok { width: 34px; height: 34px; border-radius: 8px; display: inline-grid; place-items: center; color: #fff; font-family: var(--font-display); font-weight: 800; font-size: 1.05rem; }
+.tok.given { border-radius: 50%; box-shadow: 0 0 0 2px var(--paper), 0 0 0 3.5px currentColor; }
+.tok.hinted { outline: 2px dashed var(--ink); outline-offset: 1px; }
+.dim .tok:not(.on) { opacity: .4; }
+.legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: .82rem; color: var(--muted); }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.sw { width: 18px; height: 14px; border: 1px solid var(--line); border-radius: 3px; display: inline-block; }
+.sw.grey { background: repeating-linear-gradient(135deg, var(--grey-cell) 0 4px, var(--grey-hatch) 4px 5px); }
+.sw.closed { background: repeating-linear-gradient(135deg, transparent 0 4px, var(--line) 4px 5px), var(--warn-bg); }
+.sw.given { border-radius: 50%; background: var(--muted); }
+
+.actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.btn { height: 44px; padding: 0 16px; border-radius: 10px; border: 1.5px solid var(--line); background: var(--paper); color: var(--ink); font-weight: 700; }
+.btn.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.btn.ghost { border-style: dashed; color: var(--muted); }
+.btn:disabled { opacity: .5; cursor: default; }
+
+.toast { min-height: 1.5em; font-size: .92rem; margin: 0; color: var(--muted); }
+.toast.bad { color: var(--bad); font-weight: 700; }
+
+.feedback { border-radius: 10px; padding: 12px 14px; display: grid; gap: 6px; }
+.feedback.bad { background: var(--bad-bg); }
+.feedback.ok { background: var(--ok-bg); }
+.feedback.info { background: var(--head); }
+.feedback ul { margin: 0; padding-left: 20px; }
+.feedback strong { font-family: var(--font-display); }
+
+/* regels en aanwijzingen */
+.rules { margin: 0; padding-left: 20px; display: grid; gap: 4px; }
+.cluegroup { border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+.cluegroup.on { border-color: var(--ink); }
+.cluegroup h3 { display: flex; align-items: center; gap: 10px; padding: 8px 12px; background: var(--head); }
+.cluegroup h3 .tok { width: 28px; height: 28px; font-size: .95rem; }
+.cluegroup ol { margin: 0; padding: 8px 12px 10px 34px; display: grid; gap: 4px; }
+.cluegroup li { padding-left: 4px; }
+.st { display: inline-block; min-width: 1.4em; font-weight: 700; margin-left: 6px; }
+.st.ok { color: var(--ok); }
+.st.bad { color: var(--bad); }
+.st.open { color: var(--muted); }
+.cluelist { display: grid; gap: 10px; }
+
+/* klaar */
+.done-card { border: 2px solid var(--ok); background: var(--ok-bg); border-radius: var(--radius); padding: 16px 18px; display: grid; gap: 8px; }
+.done-card dl { display: grid; grid-template-columns: auto 1fr; gap: 2px 14px; margin: 0; font-variant-numeric: tabular-nums; }
+.done-card dt { color: var(--muted); }
+.done-card dd { margin: 0; font-weight: 700; }
+.done-card ol { margin: 0; padding-left: 20px; }
+
+.confirm { border: 1.5px solid var(--bad); background: var(--bad-bg); border-radius: 10px; padding: 12px; display: grid; gap: 8px; }
+.confirm p { margin: 0; }
+.name-row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.name-row input { flex: 1 1 200px; min-width: 0; }
+footer { font-size: .82rem; color: var(--muted); }
+
+/* tabbladen + onderdelen */
+.tabs { display: flex; gap: 6px; overflow-x: auto; border-bottom: 2px solid var(--line); padding-bottom: 0; }
+.tabs a { display: inline-flex; align-items: center; gap: 8px; padding: 10px 14px; border-radius: 10px 10px 0 0; color: var(--muted); text-decoration: none; font-weight: 700; white-space: nowrap; border: 2px solid transparent; border-bottom: 0; margin-bottom: -2px; }
+.tabs a:hover { color: var(--ink); }
+.tabs a[aria-current="page"] { color: var(--ink); background: var(--paper); border-color: var(--line); border-bottom: 2px solid var(--paper); }
+.tabs a:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; }
+.tn { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--head); font-size: .8rem; color: var(--ink); }
+.tabs a[aria-current="page"] .tn { background: var(--accent); color: var(--accent-ink); }
+.view { display: grid; gap: 18px; min-width: 0; }
+.part-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 10px 20px; }
+.part-head .ttl { display: grid; gap: 2px; }
+.part-head h2 { font-size: 1.45rem; }
+.intro h3 { font-size: 1.1rem; }
+.muted { color: var(--muted); }
+.small { font-size: .88rem; color: var(--muted); margin: 0; }
+
+/* overzicht */
+.ov-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+.ov-card { display: flex; gap: 14px; align-items: flex-start; padding: 16px; background: var(--paper); border: 1.5px solid var(--line); border-radius: var(--radius); color: var(--ink); text-decoration: none; }
+.ov-card:hover { border-color: var(--accent); }
+.ov-nr { flex: none; width: 40px; height: 40px; border-radius: 10px; background: var(--accent); color: var(--accent-ink); display: grid; place-items: center; font-family: var(--font-display); font-weight: 800; font-size: 1.2rem; }
+.ov-body { display: grid; gap: 4px; min-width: 0; }
+.ov-body b { font-family: var(--font-display); font-size: 1.05rem; }
+.ov-stat { font-size: .85rem; font-weight: 700; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+/* objectief/subjectief */
+table.os-table { border-collapse: collapse; width: 100%; min-width: 480px; }
+.os-table th, .os-table td { border: 1px solid var(--line); padding: 8px 10px; }
+.os-table thead th { background: var(--head); font-size: .85rem; width: 96px; }
+.os-table th.left, .os-table td.left { text-align: left; width: auto; }
+.os-table .nr { display: inline-block; min-width: 1.6em; color: var(--muted); font-weight: 700; font-variant-numeric: tabular-nums; }
+.os-table td.pick { text-align: center; width: 96px; padding: 4px; position: relative; }
+.os-table tr.ok td.left { background: var(--ok-bg); }
+.os-table tr.bad td.left { background: var(--bad-bg); }
+.pick input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.pick .box { display: inline-grid; place-items: center; width: 40px; height: 40px; border: 2px solid var(--line); border-radius: 8px; color: transparent; font-weight: 800; font-size: 1.2rem; cursor: pointer; background: var(--paper); }
+.pick .box:hover { border-color: var(--accent); }
+.pick input:checked + .box { color: var(--accent-ink); background: var(--accent); border-color: var(--accent); }
+.pick input:focus-visible + .box { outline: 3px solid var(--accent); outline-offset: 2px; }
+.os-fb { font-size: .88rem; margin-top: 4px; }
+.os-fb:empty { display: none; }
+
+/* activiteiten beoordelen */
+.act-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 14px; }
+@media (max-width: 420px) { .act-list { grid-template-columns: minmax(0, 1fr); } }
+.act { background: var(--paper); border: 1.5px solid var(--line); border-radius: var(--radius); padding: 14px; display: grid; gap: 10px; align-content: start; min-width: 0; }
+.act.ok { border-color: var(--ok); }
+.act.bad { border-color: var(--bad); }
+.act-top { display: flex; gap: 12px; align-items: flex-start; }
+.act-ic { flex: none; width: 52px; height: 52px; padding: 6px; border-radius: 10px; background: var(--head); fill: none; stroke: var(--accent); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.act-txt { display: grid; gap: 4px; min-width: 0; }
+.act-txt p { margin: 0; font-size: .92rem; }
+.act-facts { display: grid; grid-template-columns: auto 1fr; gap: 2px 12px; margin: 0; font-size: .9rem; padding: 8px 10px; background: var(--given); border-radius: 8px; }
+.act-facts dt { color: var(--muted); }
+.act-facts dd { margin: 0; font-weight: 700; }
+.seg { display: flex; gap: 6px; }
+.seg-btn { flex: 1; height: 42px; border-radius: 10px; border: 2px solid var(--line); background: var(--paper); color: var(--ink); font-weight: 700; }
+.seg-btn[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.reasons { display: grid; gap: 6px; }
+.reasons .lab { font-size: .85rem; font-weight: 700; color: var(--muted); }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { padding: 6px 10px; border-radius: 99px; border: 1.5px solid var(--line); background: var(--paper); color: var(--ink); font-size: .85rem; text-align: left; }
+.chip[aria-pressed="true"] { background: color-mix(in srgb, var(--accent) 18%, var(--paper)); border-color: var(--accent); font-weight: 700; }
+.chip[aria-pressed="true"]::before { content: "✓ "; }
+.act-fb { font-size: .9rem; }
+.act-fb:empty { display: none; }
+
+/* kostenoverzicht */
+.ko-top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 18px; align-items: start; }
+@media (max-width: 900px) { .ko-top { grid-template-columns: minmax(0, 1fr); } }
+.notes { margin: 0; padding-left: 20px; display: grid; gap: 4px; }
+.help-toggle { display: flex; gap: 8px; align-items: center; font-size: .9rem; color: var(--muted); font-weight: 700; }
+.help-toggle input { width: 18px; height: 18px; }
+table.plain { border-collapse: collapse; width: 100%; font-size: .92rem; font-variant-numeric: tabular-nums; }
+.plain th, .plain td { border: 1px solid var(--line); padding: 5px 8px; text-align: left; }
+.plain th { background: var(--head); font-size: .82rem; }
+.plain .num { text-align: right; white-space: nowrap; }
+.plain .right { text-align: right; }
+.plain tr.sum td { font-weight: 700; background: var(--given); }
+table.ko { border-collapse: collapse; width: 100%; min-width: 600px; font-variant-numeric: tabular-nums; }
+.ko th, .ko td { border: 1px solid var(--line); padding: 4px; }
+.ko th { background: var(--head); font-size: .85rem; padding: 8px; }
+.ko th.left, .ko td.left { text-align: left; padding-left: 10px; }
+.ko td.right { text-align: right; padding-right: 10px; font-weight: 700; }
+.ko tr.sum td { background: var(--given); }
+.ko col.c-n { width: 78px; } .ko col.c-p { width: 120px; } .ko col.c-b { width: 34%; }
+.ko.totals { margin-top: 10px; }
+.ko.totals td:first-child { width: auto; }
+.ko.totals td:last-child { width: 120px; }
+.ko tbody.gap td { border: 0; height: 14px; padding: 0; }
+.in { width: 100%; padding: 7px 8px; border: 1.5px solid var(--line); border-radius: 6px; background: var(--paper); color: var(--ink); font: inherit; font-variant-numeric: tabular-nums; }
+.in.n, .in.p { text-align: right; }
+.in.p { min-width: 84px; }
+.concl-opts .in.p { width: 110px; display: inline-block; }
+.in[readonly] { background: var(--given); }
+.in.ok { border-color: var(--ok); background: var(--ok-bg); }
+.in.bad { border-color: var(--bad); background: var(--bad-bg); }
+.in.wide { max-width: 560px; }
+.concl { display: grid; gap: 8px; }
+.concl p { margin: 0; }
+.concl .lab { font-size: .85rem; font-weight: 700; color: var(--muted); }
+.concl-opts { display: grid; gap: 8px; }
+.radio { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.radio input[type=radio] { width: 18px; height: 18px; }
+
+.klas-in { width: 110px; flex: 0 0 auto !important; }
+.niveau-in { flex: 0 0 auto; font-weight: 700; }
+.tips { margin: 0; padding-left: 20px; display: grid; gap: 4px; font-size: .92rem; }
+.tipbox { border-radius: 10px; padding: 10px 14px; background: var(--warn-bg); display: grid; gap: 6px; }
+.rewrite { display: grid; gap: 4px; margin-top: 6px; }
+.rewrite label { font-size: .82rem; font-weight: 700; color: var(--muted); }
+.lvl-badge { display: inline-block; font-size: .75rem; font-weight: 700; padding: 1px 8px; border-radius: 99px; background: var(--head); margin-left: 6px; vertical-align: middle; }
+/* resultatenoverzicht */
+.report { background: var(--paper); border: 1.5px solid var(--line); border-radius: var(--radius); padding: 20px; display: grid; gap: 18px; min-width: 0; }
+.report h2 { font-size: 1.4rem; }
+.report h3 { font-size: 1.1rem; margin-top: 4px; }
+.rep-meta { display: grid; grid-template-columns: auto 1fr; gap: 2px 16px; margin: 0; font-variant-numeric: tabular-nums; }
+.rep-meta dt { color: var(--muted); }
+.rep-meta dd { margin: 0; font-weight: 700; }
+table.rep { border-collapse: collapse; width: 100%; font-size: .9rem; font-variant-numeric: tabular-nums; }
+.rep th, .rep td { border: 1px solid var(--line); padding: 5px 8px; text-align: left; vertical-align: top; }
+.rep th { background: var(--head); font-size: .8rem; }
+.rep td.num, .rep th.num { text-align: right; white-space: nowrap; }
+.rep tr.tot td { font-weight: 700; background: var(--given); }
+.mk { font-weight: 800; }
+.mk.ok { color: var(--ok); } .mk.bad { color: var(--bad); }
+table.rep-grid { border-collapse: collapse; width: 100%; min-width: 560px; font-size: .82rem; }
+.rep-grid th, .rep-grid td { border: 1px solid var(--line); padding: 3px; text-align: center; height: 30px; }
+.rep-grid thead th { background: var(--head); }
+.rep-grid td.grey { background: var(--grey-cell); }
+.rg { display: inline-block; min-width: 22px; padding: 1px 4px; border-radius: 5px; font-weight: 800; }
+.rg.ok { background: var(--ok-bg); color: var(--ok); border: 1.5px solid var(--ok); }
+.rg.bad { background: var(--bad-bg); color: var(--bad); border: 1.5px solid var(--bad); }
+.rg.giv { border: 1.5px solid var(--muted); color: var(--muted); }
+.rep-part { display: grid; gap: 8px; break-inside: avoid-page; }
+.rep-part .small { margin: 0; }
+.submit-box { border: 2px solid var(--accent); border-radius: var(--radius); background: var(--paper); padding: 16px 18px; display: grid; gap: 10px; }
+.submit-box p { margin: 0; }
+.missing { margin: 0; padding-left: 20px; color: var(--bad); font-weight: 700; }
+.lock-note { border-radius: 10px; padding: 10px 14px; background: var(--warn-bg); font-weight: 700; }
+@media print {
+  body { background: #fff; color: #000; }
+  .wrap > *:not(#view-overzicht), #view-overzicht > *:not(.report), .report .actions, .report .confirm { display: none !important; }
+  .report { border: 0; padding: 0; }
+  .grid-scroll { overflow: visible; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .tok { transition: transform .12s ease; }
+  .cellbtn:active .tok { transform: scale(.92); }
+  .shake { animation: shake .3s; }
+  @keyframes shake { 25% { transform: translateX(-3px); } 75% { transform: translateX(3px); } }
+}
+</style>
+
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="ttl">
+      <span class="eyebrow">Mens &amp; Activiteit · periode 2</span>
+      <h1>Oefenen</h1>
+    </div>
+    <div class="name-row">
+      <label for="naam" class="eyebrow">Naam</label>
+      <input type="text" id="naam" placeholder="Typ je naam" autocomplete="off">
+      <label for="klas" class="eyebrow">Klas</label>
+      <input type="text" id="klas" placeholder="bijv. 3K1" autocomplete="off" class="klas-in">
+      <label for="niveau" class="eyebrow">Niveau</label>
+      <select id="niveau" class="niveau-in"><option value="basis">Basis</option><option value="kader">Kader</option></select>
+    </div>
+  </header>
+  <nav class="tabs" aria-label="Onderdelen">
+    <a href="#overzicht">Overzicht</a>
+    <a href="#rooster"><span class="tn">1</span>Rooster</a>
+    <a href="#beoordelen"><span class="tn">2</span>Activiteiten beoordelen</a>
+    <a href="#kosten"><span class="tn">3</span>Kostenoverzicht</a>
+    <a href="#objectief"><span class="tn">4</span>Objectief / subjectief</a>
+  </nav>
+
+  <section id="view-overzicht" class="view"></section>
+  <section id="view-rooster" class="view" hidden>
+  <div class="part-head">
+    <div class="ttl"><span class="eyebrow">Onderdeel 1</span><h2>Rooster maken</h2></div>
+    <div class="picker">
+      <label for="scenario">Opdracht</label>
+      <select id="scenario"></select>
+      <div class="variants" id="variants" role="group" aria-label="Variant"></div>
+    </div>
+  </div>
+  <section class="intro" id="intro"></section>
+
+  <div class="main">
+    <section class="panel" aria-labelledby="h-rooster">
+      <h2 id="h-rooster">Jouw rooster</h2>
+      <div>
+        <div class="tools" id="tools" role="group" aria-label="Kies een groep"></div>
+      </div>
+      <p class="hint-line">Kies een groep en klik daarna op een vak om de groep in te plannen. Klik nog een keer op het vak om de groep weg te halen.</p>
+      <div class="grid-scroll"><table class="rooster" id="rooster"></table></div>
+      <div class="legend">
+        <span><i class="sw grey"></i>grijs vak: hier mag geen groep</span>
+        <span><i class="sw closed"></i>nog dicht</span>
+        <span><i class="sw given"></i>rond = al ingevuld</span>
+      </div>
+      <p class="toast" id="toast" aria-live="polite"></p>
+      <div class="actions">
+        <button class="btn primary" id="btn-check">Controleer</button>
+        <button class="btn" id="btn-hint">Geef een hint</button>
+        <button class="btn" id="btn-reset">Opnieuw beginnen</button>
+        <button class="btn ghost" id="btn-sol" hidden>Oplossing (docent)</button>
+      </div>
+      <div id="confirm" hidden></div>
+      <div id="feedback" aria-live="polite"></div>
+    </section>
+
+    <aside class="panel" aria-labelledby="h-regels">
+      <h2 id="h-regels">Regels</h2>
+      <ul class="rules" id="rules"></ul>
+      <h2>Aantekeningen per groep</h2>
+      <p class="hint-line" id="clue-help">Na <b>Controleer</b> zie je per aanwijzing: <span class="st ok">✓</span> klopt, <span class="st bad">✗</span> klopt niet, <span class="st open">–</span> nog niet ingevuld.</p>
+      <div class="cluelist" id="clues"></div>
+    </aside>
+  </div>
+  </section>
+  <section id="view-beoordelen" class="view" hidden></section>
+  <section id="view-kosten" class="view" hidden></section>
+  <section id="view-objectief" class="view" hidden></section>
+  <footer>Gemaakt voor vmbo Zorg &amp; Welzijn. Je voortgang wordt alleen in deze browser bewaard.</footer>
+</div>
+
+<script>
+/* ================= INSTELLINGEN VOOR DE DOCENT =================
+   mode: 'examen' = leerlingversie zonder nakijken, met inleveren
+         'oefenen' = oefenversie met Controleer, hints en oplossingen
+   exam: welke opdracht de leerlingen per onderdeel krijgen.
+     rooster:    bso-1..5, dagbesteding-1..4, zorg-1..5, boerderij-1..4,
+                 sport-1..4, sport-origineel
+     beoordelen: werkbij, regen, dementie, buiten
+     kosten:     klimop, zonnebloem, werkbij, ster, linde, linde2, brug
+     objectief:  os-eekhoorn, os-linde, os-lisa, os-knutsel, os-kees, os-boerderij
+   ============================================================== */
+var APP = {
+  mode: 'oefenen',
+  exam: { rooster: 'zorg-1', beoordelen: 'werkbij', kosten: 'klimop', objectief: 'os-eekhoorn' }
+};
+APP.prefix = APP.mode === 'examen' ? 'oefex:' : 'rooster:';
+APP.locked = function () { if (APP.mode !== 'examen') return false; try { return !!localStorage.getItem(APP.prefix + 'submitted'); } catch (e) { return false; } };
+</script>
+<script>/* Rooster-engine: regels, aanwijzingen, controle en oplosser.
+   Werkt in de browser (window.RoosterEngine) en in Node (module.exports). */
+(function (root) {
+  'use strict';
+
+  // ---------- hulpfuncties ----------
+  function colById(sc, id) {
+    if (sc.breakCol && sc.breakCol.id === id) return sc.breakCol;
+    return sc.cols.find(function (c) { return c.id === id; });
+  }
+  function isGrey(sc, t, c) {
+    return sc.grey.some(function (g) { return g[0] === t && g[1] === c; });
+  }
+  function opensIdx(sc) { return sc.times.indexOf(sc.breakCol.opens); }
+  function lastIdx(sc) { return sc.times.length - 1; }
+  function T(sc, i) { return sc.times[i]; }
+  function lab(sc, id) { return colById(sc, id).label; }
+  function P(sc) { return (sc.breakCol.prep || 'in') + ' '; }
+  function D(sc) { return sc.dayPart || 'middag'; }
+
+  // Schema per groep afleiden uit een rooster (grid[t][col] = [groepen])
+  function schedFromGrid(sc, grid) {
+    var s = {};
+    sc.groups.forEach(function (g) { s[g] = sc.times.map(function () { return null; }); });
+    var dup = [];
+    for (var t = 0; t < sc.times.length; t++) {
+      var row = grid[t] || {};
+      Object.keys(row).forEach(function (c) {
+        (row[c] || []).forEach(function (g) {
+          if (!s[g]) return;
+          if (s[g][t] !== null) dup.push({ g: g, t: t });
+          else s[g][t] = c;
+        });
+      });
+    }
+    return { sched: s, dup: dup };
+  }
+  function timeOf(row, act) { var i = row.indexOf(act); return i < 0 ? null : i; }
+  function rowFull(sc, row) {
+    for (var t = sc.start; t < sc.times.length; t++) if (row[t] === null) return false;
+    return true;
+  }
+
+  // ---------- aanwijzingen ----------
+  // Elke aanwijzing: {type, g, ...}. eval geeft true / false / null (nog niet te zeggen).
+  var CLUES = {
+    at: {
+      eval: function (sc, s, k) { var v = s[k.g][k.t]; return v === null ? null : v === k.a; },
+      text: function (sc, k) {
+        return k.a === sc.breakCol.id ? 'Om ' + T(sc, k.t) + ' uur zitten zij ' + P(sc) + lab(sc, k.a) + '.'
+          : 'Om ' + T(sc, k.t) + ' uur hebben zij ' + lab(sc, k.a) + '.';
+      }
+    },
+    first: {
+      eval: function (sc, s, k) { var v = s[k.g][sc.start]; return v === null ? null : v === k.a; },
+      text: function (sc, k) { return k.a === sc.breakCol.id ? 'Zij beginnen de ' + D(sc) + ' ' + P(sc) + lab(sc, k.a) + '.' : 'Zij beginnen met ' + lab(sc, k.a) + '.'; }
+    },
+    last: {
+      eval: function (sc, s, k) { var v = s[k.g][lastIdx(sc)]; return v === null ? null : v === k.a; },
+      text: function (sc, k) { return k.a === sc.breakCol.id ? 'Zij eindigen de ' + D(sc) + ' ' + P(sc) + lab(sc, k.a) + '.' : 'Als laatste onderdeel doen zij ' + lab(sc, k.a) + '.'; }
+    },
+    directBefore: { // eerst a, meteen daarna b
+      eval: function (sc, s, k) {
+        var row = s[k.g], ta = timeOf(row, k.a), tb = timeOf(row, k.b);
+        if (ta !== null && tb !== null) return tb === ta + 1;
+        if (ta !== null) { var n = row[ta + 1]; return n === undefined ? false : (n === null ? null : false); }
+        if (tb !== null) { var p = row[tb - 1]; return p === undefined ? false : (p === null ? null : false); }
+        return rowFull(sc, row) ? false : null;
+      },
+      text: function (sc, k) {
+        if (k.b === sc.breakCol.id) return 'Direct voordat ze naar ' + lab(sc, k.b) + ' gaan, hebben ze ' + lab(sc, k.a) + '.';
+        if (k.a === sc.breakCol.id) return 'Nadat ze ' + P(sc) + lab(sc, k.a) + ' zijn geweest, gaan ze meteen naar ' + lab(sc, k.b) + '.';
+        return 'Meteen na ' + lab(sc, k.a) + ' gaan ze naar ' + lab(sc, k.b) + '.';
+      }
+    },
+    before: { // a ergens eerder dan b (niet per se direct)
+      eval: function (sc, s, k) {
+        var row = s[k.g], ta = timeOf(row, k.a), tb = timeOf(row, k.b);
+        if (ta === null || tb === null) return rowFull(sc, row) ? false : null;
+        return ta < tb;
+      },
+      text: function (sc, k) { return 'Ze hebben ' + lab(sc, k.a) + ' eerder op de ' + D(sc) + ' dan ' + lab(sc, k.b) + '.'; }
+    },
+    afterGroup: { // g doet a in het tijdvak direct na groep o
+      eval: function (sc, s, k) {
+        var tg = timeOf(s[k.g], k.a), to = timeOf(s[k.o], k.a);
+        if (tg === null || to === null) return null;
+        return tg === to + 1;
+      },
+      text: function (sc, k) {
+        if (k.a === sc.breakCol.id) return 'Zij gaan meteen na groep ' + k.o + ' naar ' + lab(sc, k.a) + '.';
+        return 'Zij hebben ' + lab(sc, k.a) + ' meteen na groep ' + k.o + '.';
+      }
+    },
+    sameTime: { // g en o tegelijk bij a
+      eval: function (sc, s, k) {
+        var tg = timeOf(s[k.g], k.a), to = timeOf(s[k.o], k.a);
+        if (tg === null || to === null) return null;
+        return tg === to;
+      },
+      text: function (sc, k) { return 'Zij zitten samen met groep ' + k.o + ' ' + P(sc) + lab(sc, k.a) + '.'; }
+    },
+    firstGroup: {
+      eval: function (sc, s, k) {
+        var tg = timeOf(s[k.g], k.a); if (tg === null) return null;
+        for (var i = 0; i < sc.groups.length; i++) {
+          var o = sc.groups[i]; if (o === k.g) continue;
+          var to = timeOf(s[o], k.a); if (to !== null && to < tg) return false;
+        }
+        return true;
+      },
+      text: function (sc, k) {
+        return k.a === sc.breakCol.id ? 'Zij gaan als eerste groep naar ' + lab(sc, k.a) + '.'
+          : 'Zij zijn de eerste groep die ' + lab(sc, k.a) + ' heeft.';
+      }
+    },
+    lastGroup: {
+      eval: function (sc, s, k) {
+        var tg = timeOf(s[k.g], k.a); if (tg === null) return null;
+        for (var i = 0; i < sc.groups.length; i++) {
+          var o = sc.groups[i]; if (o === k.g) continue;
+          var to = timeOf(s[o], k.a); if (to !== null && to > tg) return false;
+        }
+        return true;
+      },
+      text: function (sc, k) {
+        return k.a === sc.breakCol.id ? 'Deze groep zit als laatste ' + P(sc) + lab(sc, k.a) + '.'
+          : 'Zij zijn de laatste groep die ' + lab(sc, k.a) + ' heeft.';
+      }
+    },
+    does: {
+      eval: function (sc, s, k) { return timeOf(s[k.g], k.a) !== null ? true : (rowFull(sc, s[k.g]) ? false : null); },
+      text: function (sc, k) { return 'Zij doen ook mee aan ' + lab(sc, k.a) + '.'; }
+    },
+    all: { // combinatie van meerdere aanwijzingen in één zin
+      eval: function (sc, s, k) {
+        var res = true;
+        for (var i = 0; i < k.parts.length; i++) {
+          var p = Object.assign({ g: k.g }, k.parts[i]), v = CLUES[p.type].eval(sc, s, p);
+          if (v === false) return false; if (v === null) res = null;
+        }
+        return res;
+      },
+      text: function (sc, k) { return k.parts.map(function (p) { return CLUES[p.type].text(sc, Object.assign({ g: k.g }, p)); }).join(' '); }
+    },
+    notDoes: {
+      eval: function (sc, s, k) { return timeOf(s[k.g], k.a) !== null ? false : (rowFull(sc, s[k.g]) ? true : null); },
+      text: function (sc, k) { return 'Zij doen niet mee aan ' + lab(sc, k.a) + '.'; }
+    }
+  };
+  function clueText(sc, k) { return k.txt || CLUES[k.type].text(sc, k); }
+  function clueEval(sc, s, k) { return CLUES[k.type].eval(sc, s, k); }
+  function crossGroup(k) { if (k.type === 'all') return k.parts.some(crossGroup); return k.type === 'afterGroup' || k.type === 'sameTime' || k.type === 'firstGroup' || k.type === 'lastGroup'; }
+
+  // ---------- vaste regels als tekst ----------
+  function ruleTexts(sc) {
+    var r = [];
+    r.push('Elk onderdeel duurt ' + sc.slotMinutes + ' minuten.');
+    r.push('Elke groep begint om ' + T(sc, sc.start) + ' uur en is tot het eind van de ' + D(sc) + ' bezig.');
+    (sc.mandatory || []).forEach(function (m) { r.push('Elke groep doet mee aan ' + lab(sc, m) + '.'); });
+    r.push(sc.breakCol.Name + ' gaat open om ' + sc.breakCol.opens + ' uur.');
+    r.push('Elke groep is één keer een ' + (sc.breakCol.dur || 'half uur') + ' ' + P(sc) + lab(sc, sc.breakCol.id) + '.');
+    r.push('Er kunnen maximaal ' + sc.breakCol.cap + ' groepen tegelijk ' + P(sc) + lab(sc, sc.breakCol.id) + '.');
+    r.push('Bij een onderdeel past maar één groep tegelijk.');
+    r.push('Elke groep doet mee aan ' + sc.perGroup + ' verschillende onderdelen.');
+    (sc.extraRules || []).forEach(function (k) { r.push(clueText(sc, k)); });
+    r.push('In de grijze vakken mag je geen groep inplannen.');
+    return r;
+  }
+
+  // ---------- controle van een rooster van een leerling ----------
+  function check(sc, grid) {
+    var res = schedFromGrid(sc, grid), s = res.sched, errs = [];
+    var bc = sc.breakCol.id;
+    res.dup.forEach(function (d) { errs.push({ g: d.g, msg: 'Groep ' + d.g + ' staat om ' + T(sc, d.t) + ' uur op twee plekken tegelijk.' }); });
+    for (var t = 0; t < sc.times.length; t++) {
+      var row = grid[t] || {};
+      Object.keys(row).forEach(function (c) {
+        var n = (row[c] || []).length; if (!n) return;
+        if (isGrey(sc, t, c)) errs.push({ msg: 'Om ' + T(sc, t) + ' uur staat er een groep in een grijs vak (' + colById(sc, c).name + ').' });
+        if (t < sc.start) errs.push({ msg: 'Om ' + T(sc, t) + ' uur is er nog niemand: elke groep begint om ' + T(sc, sc.start) + ' uur.' });
+        if (c === bc && t < opensIdx(sc) && t >= sc.start) errs.push({ msg: lab(sc, bc).replace(/^de /, 'De ') + ' is om ' + T(sc, t) + ' uur nog niet open.' });
+        if (c === bc && n > sc.breakCol.cap) errs.push({ msg: 'Om ' + T(sc, t) + ' uur zitten er meer dan ' + sc.breakCol.cap + ' groepen ' + P(sc) + lab(sc, bc) + '.' });
+        if (c !== bc && n > 1) errs.push({ msg: 'Om ' + T(sc, t) + ' uur staan er twee groepen bij ' + colById(sc, c).name + '.' });
+      });
+    }
+    var filled = 0, total = 0;
+    sc.groups.forEach(function (g) {
+      var row = s[g], acts = {}, gaps = [], nBreak = 0, nAct = 0;
+      for (var t = sc.start; t < sc.times.length; t++) {
+        total++;
+        if (row[t] === null) { gaps.push(T(sc, t)); continue; }
+        filled++;
+        if (row[t] === bc) nBreak++;
+        else { nAct++; acts[row[t]] = (acts[row[t]] || 0) + 1; }
+      }
+      Object.keys(acts).forEach(function (a) { if (acts[a] > 1) errs.push({ g: g, msg: 'Groep ' + g + ' doet ' + colById(sc, a).name + ' vaker dan één keer.' }); });
+      if (nBreak > 1) errs.push({ g: g, msg: 'Groep ' + g + ' is vaker dan één keer ' + P(sc) + lab(sc, bc) + '.' });
+      if (!gaps.length) {
+        if (nBreak === 0) errs.push({ g: g, msg: 'Groep ' + g + ' gaat niet naar ' + lab(sc, bc) + '.' });
+        (sc.mandatory || []).forEach(function (m) { if (!acts[m]) errs.push({ g: g, msg: 'Groep ' + g + ' doet niet mee aan ' + lab(sc, m) + '.' }); });
+      }
+    });
+    var clues = {};
+    var allClues = [];
+    sc.groups.forEach(function (g) { (sc.clues[g] || []).forEach(function (k, i) { allClues.push({ k: k, key: g + i }); }); });
+    (sc.extraRules || []).forEach(function (k, i) { allClues.push({ k: k, key: 'R' + i }); });
+    allClues.forEach(function (o) { clues[o.key] = clueEval(sc, s, o.k); });
+    var allOk = !errs.length && filled === total && Object.keys(clues).every(function (k) { return clues[k] === true; });
+    return { errors: errs, clues: clues, filled: filled, total: total, done: allOk, sched: s };
+  }
+
+  // ---------- oplosser (telt oplossingen, stopt bij max) ----------
+  function solve(sc, clues, extra, opt) {
+    opt = opt || {};
+    var max = opt.max || 2, bc = sc.breakCol.id, groups = sc.groups;
+    var nT = sc.times.length, start = sc.start, open = opensIdx(sc);
+    var allIds = sc.cols.map(function (c) { return c.id; });
+    var given = sc.given || []; // [t, col, g]
+    // bezette activiteitvakken door vaste invulling
+    var blocked = {};
+    given.forEach(function (x) { if (x[1] !== bc) blocked[x[0] + '|' + x[1]] = x[2]; });
+    var crossAll = [];
+    var domains = {};
+    groups.forEach(function (g) {
+      var own = (clues[g] || []).filter(function (k) { return !crossGroup(k); });
+      own = own.concat((extra || []).filter(function (k) { return k.g === g && !crossGroup(k); }));
+      (clues[g] || []).forEach(function (k) { if (crossGroup(k)) crossAll.push(k); });
+      var mine = given.filter(function (x) { return x[2] === g; });
+      var dom = [], row = new Array(nT).fill(null), used = {};
+      var fake = {}; groups.forEach(function (h) { fake[h] = new Array(nT).fill(null); });
+      (function rec(t, nAct, nBreak) {
+        if (t === nT) {
+          if (nBreak !== 1 || nAct !== sc.perGroup) return;
+          for (var m = 0; m < (sc.mandatory || []).length; m++) if (!used[sc.mandatory[m]]) return;
+          fake[g] = row;
+          for (var i = 0; i < own.length; i++) if (clueEval(sc, fake, own[i]) !== true) return;
+          dom.push(row.slice()); return;
+        }
+        var fixed = null;
+        for (var j = 0; j < mine.length; j++) if (mine[j][0] === t) fixed = mine[j][1];
+        var opts = fixed ? [fixed] : (t < start ? [null] : allIds.concat([bc]));
+        for (var o = 0; o < opts.length; o++) {
+          var c = opts[o];
+          if (c === null) { row[t] = null; rec(t + 1, nAct, nBreak); continue; }
+          if (isGrey(sc, t, c)) continue;
+          if (c === bc) { if (t < open || nBreak) continue; row[t] = c; rec(t + 1, nAct, nBreak + 1); continue; }
+          if (used[c] || nAct >= sc.perGroup) continue;
+          var bl = blocked[t + '|' + c]; if (bl && bl !== g) continue;
+          used[c] = 1; row[t] = c; rec(t + 1, nAct + 1, nBreak); used[c] = 0;
+        }
+        row[t] = null;
+      })(0, 0, 0);
+      domains[g] = dom;
+    });
+    (extra || []).forEach(function (k) { if (crossGroup(k)) crossAll.push(k); });
+    var order = groups.slice().sort(function (a, b) { return domains[a].length - domains[b].length; });
+    var occ = {}, s = {}, count = 0, sols = [];
+    groups.forEach(function (g) { s[g] = new Array(nT).fill(null); });
+    var assigned = {};
+    function crossOk() {
+      for (var i = 0; i < crossAll.length; i++) {
+        var k = crossAll[i];
+        if (!assigned[k.g]) continue;
+        var others = k.type === 'all' ? k.parts.map(function (p) { return p.o; }) : [k.o];
+        if (others.some(function (o) { return o && !assigned[o]; })) continue;
+        // firstGroup/lastGroup: 'false' met deels ingevulde groepen is al definitief fout
+        if (clueEval(sc, s, k) === false) return false;
+      }
+      return true;
+    }
+    (function rec(i) {
+      if (count >= max) return;
+      if (i === order.length) {
+        for (var q = 0; q < crossAll.length; q++) if (clueEval(sc, s, crossAll[q]) !== true) return;
+        count++; if (opt.collect) { var c = {}; groups.forEach(function (g) { c[g] = s[g].slice(); }); sols.push(c); }
+        return;
+      }
+      var g = order[i], dom = domains[g];
+      for (var d = 0; d < dom.length; d++) {
+        var r = dom[d], ok = true;
+        for (var t = start; t < nT && ok; t++) {
+          var key = t + '|' + r[t], n = occ[key] || 0;
+          if (r[t] === bc ? n >= sc.breakCol.cap : n >= 1) ok = false;
+        }
+        if (!ok) continue;
+        for (t = start; t < nT; t++) occ[t + '|' + r[t]] = (occ[t + '|' + r[t]] || 0) + 1;
+        s[g] = r; assigned[g] = 1;
+        if (crossOk()) rec(i + 1);
+        assigned[g] = 0; s[g] = new Array(nT).fill(null);
+        for (t = start; t < nT; t++) occ[t + '|' + r[t]]--;
+        if (count >= max) return;
+      }
+    })(0);
+    return { count: count, solutions: sols, domainSizes: order.map(function (g) { return g + ':' + domains[g].length; }) };
+  }
+
+  function emptyGrid(sc) {
+    return sc.times.map(function () { var o = {}; sc.cols.forEach(function (c) { o[c.id] = []; }); o[sc.breakCol.id] = []; return o; });
+  }
+  function gridFromSched(sc, s) {
+    var grid = emptyGrid(sc);
+    sc.groups.forEach(function (g) { s[g].forEach(function (c, t) { if (c) grid[t][c].push(g); }); });
+    return grid;
+  }
+
+  var api = { CLUES: CLUES, clueText: clueText, clueEval: clueEval, ruleTexts: ruleTexts, check: check, solve: solve,
+    emptyGrid: emptyGrid, gridFromSched: gridFromSched, schedFromGrid: schedFromGrid, isGrey: isGrey, colById: colById, crossGroup: crossGroup };
+  if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.RoosterEngine = api;
+})(this);
+</script>
+<script>// Scenario 1: de originele opdracht "Planning maken" (sportmiddag)
+var SPORTMIDDAG = {
+  id: 'sport-origineel',
+  title: 'Sportmiddag (originele opdracht)',
+  theme: 'sport',
+  intro: 'Je loopt stage bij een sportvereniging. Er is een sportmiddag voor zes groepen kinderen (A t/m F). Jouw stagebegeleider heeft aantekeningen gemaakt. Maak met de regels en de aantekeningen de planning voor de middag.',
+  slotMinutes: 30,
+  times: ['12.00', '12.30', '13.00', '13.30', '14.00', '14.30', '15.00', '15.30'],
+  start: 2,
+  cols: [
+    { id: 'doel', name: 'doelschieten', label: 'doelschieten' },
+    { id: 'surv', name: 'survivalparcours', label: 'het survivalparcours' },
+    { id: 'speer', name: 'speerwerpen', label: 'speerwerpen' },
+    { id: 'zwem', name: 'zwemestafette', label: 'de zwemestafette' },
+    { id: 'bowl', name: 'bowlen', label: 'bowlen' },
+    { id: 'free', name: 'freerunning', label: 'freerunning' },
+    { id: 'tennis', name: 'tennis', label: 'tennis' }
+  ],
+  breakCol: { id: 'kantine', name: 'kantine', Name: 'De kantine', label: 'de kantine', opens: '14.00', cap: 2 },
+  groups: ['A', 'B', 'C', 'D', 'E', 'F'],
+  perGroup: 5,
+  mandatory: ['surv'],
+  grey: [[2, 'speer'], [3, 'free'], [4, 'doel'], [4, 'free'], [5, 'speer'], [5, 'zwem'], [6, 'doel'], [6, 'bowl'], [6, 'tennis'], [7, 'zwem'], [7, 'bowl'], [7, 'tennis']],
+  given: [[2, 'doel', 'A'], [3, 'doel', 'C'], [5, 'doel', 'F'], [7, 'doel', 'E'], [2, 'tennis', 'B'], [3, 'tennis', 'F'], [4, 'tennis', 'E'], [5, 'tennis', 'D']],
+  extraRules: [{ type: 'sameTime', g: 'A', o: 'B', a: 'kantine', txt: 'Groep A en B zijn tegelijkertijd in de kantine.' }],
+  clues: {
+    A: [
+      { type: 'lastGroup', g: 'A', a: 'kantine' },
+      { type: 'afterGroup', g: 'A', o: 'D', a: 'bowl', txt: 'Zij gaan bowlen meteen na groep D.' },
+      { type: 'at', g: 'A', t: 5, a: 'surv', txt: 'Om 14.30 uur hebben zij het survivalparcours.' },
+      { type: 'directBefore', g: 'A', a: 'zwem', b: 'surv', txt: 'Meteen na de zwemestafette gaan ze naar het survivalparcours.' }
+    ],
+    B: [
+      { type: 'directBefore', g: 'B', a: 'zwem', b: 'kantine', txt: 'Direct voordat ze naar de kantine gaan, doen ze mee met de zwemestafette.' },
+      { type: 'firstGroup', g: 'B', a: 'speer', txt: 'Zij gaan als eerste groep speerwerpen.' },
+      { type: 'does', g: 'B', a: 'bowl', txt: 'Verder gaan ze nog bowlen.' }
+    ],
+    C: [
+      { type: 'first', g: 'C', a: 'surv', txt: 'Zij beginnen met het onderdeel survivalparcours.' },
+      { type: 'directBefore', g: 'C', a: 'doel', b: 'bowl', txt: 'Zij hebben direct na het doelschieten bowlen.' },
+      { type: 'last', g: 'C', a: 'speer', txt: 'Als laatste onderdeel doen zij mee aan speerwerpen.' }
+    ],
+    D: [
+      { type: 'first', g: 'D', a: 'bowl', txt: 'Zij beginnen met bowlen.' },
+      { type: 'last', g: 'D', a: 'free', txt: 'Zij eindigen met freerunning aan het eind van de middag.' },
+      { type: 'directBefore', g: 'D', a: 'kantine', b: 'tennis', txt: 'Nadat ze in de kantine zijn geweest, gaan ze naar het onderdeel tennis.' },
+      { type: 'at', g: 'D', t: 6, a: 'speer', txt: 'Zij gaan speerwerpen om 15.00 uur.' }
+    ],
+    E: [
+      { type: 'first', g: 'E', a: 'free', txt: 'Zij beginnen met het onderdeel freerunning.' },
+      { type: 'afterGroup', g: 'E', o: 'D', a: 'kantine', txt: 'Zij gaan na groep D naar de kantine.' },
+      { type: 'at', g: 'E', t: 3, a: 'zwem', txt: 'Zij doen om 13.30 uur mee aan de zwemestafette.' }
+    ],
+    F: [
+      { type: 'afterGroup', g: 'F', o: 'B', a: 'speer', txt: 'Zij hebben speerwerpen meteen na groep B.' },
+      { type: 'all', g: 'F', parts: [{ type: 'at', t: 6, a: 'kantine' }, { type: 'sameTime', o: 'C', a: 'kantine' }], txt: 'Om 15.00 uur zijn zij samen met groep C in de kantine.' },
+      { type: 'directBefore', g: 'F', a: 'zwem', b: 'tennis', txt: 'Zij hebben het onderdeel zwemestafette direct voordat ze gaan tennissen.' },
+      { type: 'last', g: 'F', a: 'surv', txt: 'Ze eindigen de middag met het onderdeel survivalparcours.' }
+    ]
+  }
+};
+if (typeof module !== 'undefined') module.exports = SPORTMIDDAG;
+
+
+var GENERATED = [{"id":"sport-1","title":"Sportmiddag (originele opdracht)","theme":"sport","intro":"Je loopt stage bij een sportvereniging. Er is een sportmiddag voor zes groepen kinderen (A t/m F). Jouw stagebegeleider heeft aantekeningen gemaakt. Maak met de regels en de aantekeningen de planning voor de middag.","slotMinutes":30,"times":["12.00","12.30","13.00","13.30","14.00","14.30","15.00","15.30"],"start":2,"cols":[{"id":"doel","name":"doelschieten","label":"doelschieten"},{"id":"surv","name":"survivalparcours","label":"het survivalparcours"},{"id":"speer","name":"speerwerpen","label":"speerwerpen"},{"id":"zwem","name":"zwemestafette","label":"de zwemestafette"},{"id":"bowl","name":"bowlen","label":"bowlen"},{"id":"free","name":"freerunning","label":"freerunning"},{"id":"tennis","name":"tennis","label":"tennis"}],"breakCol":{"id":"kantine","name":"kantine","Name":"De kantine","label":"de kantine","opens":"14.00","cap":2},"groups":["A","B","C","D","E","F"],"perGroup":5,"mandatory":["surv"],"grey":[[2,"free"],[3,"tennis"],[4,"doel"],[4,"tennis"],[5,"speer"],[5,"bowl"],[5,"free"],[6,"bowl"],[6,"tennis"],[7,"doel"],[7,"speer"],[7,"bowl"]],"given":[[2,"tennis","D"],[2,"surv","A"],[3,"surv","C"],[4,"surv","F"],[5,"tennis","F"],[5,"surv","D"],[6,"surv","E"],[7,"tennis","C"],[7,"surv","B"]],"extraRules":[],"clues":{"A":[{"type":"at","g":"A","t":5,"a":"zwem"},{"type":"directBefore","g":"A","a":"doel","b":"free"},{"type":"at","g":"A","t":3,"a":"doel"}],"B":[{"type":"afterGroup","g":"B","o":"E","a":"surv"},{"type":"at","g":"B","t":5,"a":"kantine"},{"type":"firstGroup","g":"B","a":"speer"}],"C":[{"type":"last","g":"C","a":"tennis"},{"type":"notDoes","g":"C","a":"free"},{"type":"at","g":"C","t":4,"a":"speer"}],"D":[{"type":"directBefore","g":"D","a":"doel","b":"kantine"},{"type":"afterGroup","g":"D","o":"F","a":"surv"},{"type":"at","g":"D","t":4,"a":"bowl"}],"E":[{"type":"firstGroup","g":"E","a":"kantine"},{"type":"lastGroup","g":"E","a":"free"},{"type":"directBefore","g":"E","a":"kantine","b":"doel"}],"F":[{"type":"notDoes","g":"F","a":"speer"},{"type":"directBefore","g":"F","a":"free","b":"surv"},{"type":"notDoes","g":"F","a":"doel"}]},"solution":{"A":[null,null,"surv","doel","free","zwem","speer","kantine"],"B":[null,null,"speer","bowl","zwem","kantine","free","surv"],"C":[null,null,"doel","surv","speer","kantine","zwem","tennis"],"D":[null,null,"tennis","zwem","bowl","surv","doel","kantine"],"E":[null,null,"zwem","speer","kantine","doel","surv","free"],"F":[null,null,"bowl","free","surv","tennis","kantine","zwem"]}},{"id":"sport-2","title":"Sportmiddag (originele opdracht)","theme":"sport","intro":"Je loopt stage bij een sportvereniging. Er is een sportmiddag voor zes groepen kinderen (A t/m F). Jouw stagebegeleider heeft aantekeningen gemaakt. Maak met de regels en de aantekeningen de planning voor de middag.","slotMinutes":30,"times":["12.00","12.30","13.00","13.30","14.00","14.30","15.00","15.30"],"start":2,"cols":[{"id":"doel","name":"doelschieten","label":"doelschieten"},{"id":"surv","name":"survivalparcours","label":"het survivalparcours"},{"id":"speer","name":"speerwerpen","label":"speerwerpen"},{"id":"zwem","name":"zwemestafette","label":"de zwemestafette"},{"id":"bowl","name":"bowlen","label":"bowlen"},{"id":"free","name":"freerunning","label":"freerunning"},{"id":"tennis","name":"tennis","label":"tennis"}],"breakCol":{"id":"kantine","name":"kantine","Name":"De kantine","label":"de kantine","opens":"14.00","cap":2},"groups":["A","B","C","D","E","F"],"perGroup":5,"mandatory":["surv"],"grey":[[2,"doel"],[3,"tennis"],[4,"zwem"],[4,"tennis"],[5,"doel"],[5,"zwem"],[5,"free"],[6,"doel"],[6,"speer"],[6,"bowl"],[7,"doel"],[7,"bowl"]],"given":[[2,"surv","D"],[3,"doel","F"],[3,"surv","E"],[4,"doel","A"],[4,"surv","F"],[5,"surv","C"],[6,"surv","B"],[7,"surv","A"]],"extraRules":[],"clues":{"A":[{"type":"at","g":"A","t":5,"a":"speer"},{"type":"first","g":"A","a":"zwem"},{"type":"at","g":"A","t":4,"a":"doel"}],"B":[{"type":"at","g":"B","t":6,"a":"surv"},{"type":"at","g":"B","t":4,"a":"kantine"},{"type":"notDoes","g":"B","a":"doel"}],"C":[{"type":"afterGroup","g":"C","o":"A","a":"free"},{"type":"last","g":"C","a":"speer"},{"type":"at","g":"C","t":4,"a":"free"}],"D":[{"type":"lastGroup","g":"D","a":"tennis"},{"type":"at","g":"D","t":4,"a":"bowl"},{"type":"afterGroup","g":"D","o":"B","a":"speer"}],"E":[{"type":"at","g":"E","t":4,"a":"speer"},{"type":"at","g":"E","t":6,"a":"zwem"},{"type":"firstGroup","g":"E","a":"bowl"}],"F":[{"type":"notDoes","g":"F","a":"speer"},{"type":"last","g":"F","a":"kantine"},{"type":"directBefore","g":"F","a":"surv","b":"bowl"}]},"solution":{"A":[null,null,"zwem","free","doel","speer","kantine","surv"],"B":[null,null,"speer","bowl","kantine","tennis","surv","zwem"],"C":[null,null,"tennis","zwem","free","surv","kantine","speer"],"D":[null,null,"surv","speer","bowl","kantine","free","tennis"],"E":[null,null,"bowl","surv","speer","kantine","zwem","free"],"F":[null,null,"free","doel","surv","bowl","tennis","kantine"]}},{"id":"sport-3","title":"Sportmiddag (originele opdracht)","theme":"sport","intro":"Je loopt stage bij een sportvereniging. Er is een sportmiddag voor zes groepen kinderen (A t/m F). Jouw stagebegeleider heeft aantekeningen gemaakt. Maak met de regels en de aantekeningen de planning voor de middag.","slotMinutes":30,"times":["12.00","12.30","13.00","13.30","14.00","14.30","15.00","15.30"],"start":2,"cols":[{"id":"doel","name":"doelschieten","label":"doelschieten"},{"id":"surv","name":"survivalparcours","label":"het survivalparcours"},{"id":"speer","name":"speerwerpen","label":"speerwerpen"},{"id":"zwem","name":"zwemestafette","label":"de zwemestafette"},{"id":"bowl","name":"bowlen","label":"bowlen"},{"id":"free","name":"freerunning","label":"freerunning"},{"id":"tennis","name":"tennis","label":"tennis"}],"breakCol":{"id":"kantine","name":"kantine","Name":"De kantine","label":"de kantine","opens":"14.00","cap":2},"groups":["A","B","C","D","E","F"],"perGroup":5,"mandatory":["surv"],"grey":[[2,"zwem"],[3,"zwem"],[4,"speer"],[4,"bowl"],[4,"free"],[5,"doel"],[5,"bowl"],[6,"doel"],[6,"speer"],[6,"free"],[7,"doel"],[7,"free"]],"given":[[2,"doel","C"],[2,"free","F"],[3,"doel","E"],[3,"free","C"],[4,"doel","F"],[5,"free","D"]],"extraRules":[],"clues":{"A":[{"type":"afterGroup","g":"A","o":"D","a":"bowl"},{"type":"at","g":"A","t":4,"a":"kantine"},{"type":"at","g":"A","t":5,"a":"speer"}],"B":[{"type":"last","g":"B","a":"bowl"},{"type":"at","g":"B","t":5,"a":"surv"},{"type":"at","g":"B","t":6,"a":"kantine"}],"C":[{"type":"at","g":"C","t":5,"a":"kantine"},{"type":"firstGroup","g":"C","a":"doel"},{"type":"afterGroup","g":"C","o":"F","a":"free"}],"D":[{"type":"directBefore","g":"D","a":"tennis","b":"zwem"},{"type":"at","g":"D","t":5,"a":"free"},{"type":"at","g":"D","t":4,"a":"kantine"}],"E":[{"type":"lastGroup","g":"E","a":"speer"},{"type":"at","g":"E","t":3,"a":"doel"},{"type":"at","g":"E","t":4,"a":"surv"}],"F":[{"type":"lastGroup","g":"F","a":"doel"},{"type":"at","g":"F","t":6,"a":"surv"},{"type":"at","g":"F","t":5,"a":"tennis"}]},"solution":{"A":[null,null,"surv","bowl","kantine","speer","zwem","tennis"],"B":[null,null,"speer","tennis","zwem","surv","kantine","bowl"],"C":[null,null,"doel","free","tennis","kantine","bowl","surv"],"D":[null,null,"bowl","surv","kantine","free","tennis","zwem"],"E":[null,null,"tennis","doel","surv","zwem","kantine","speer"],"F":[null,null,"free","speer","doel","tennis","surv","kantine"]}},{"id":"sport-4","title":"Sportmiddag (originele opdracht)","theme":"sport","intro":"Je loopt stage bij een sportvereniging. Er is een sportmiddag voor zes groepen kinderen (A t/m F). Jouw stagebegeleider heeft aantekeningen gemaakt. Maak met de regels en de aantekeningen de planning voor de middag.","slotMinutes":30,"times":["12.00","12.30","13.00","13.30","14.00","14.30","15.00","15.30"],"start":2,"cols":[{"id":"doel","name":"doelschieten","label":"doelschieten"},{"id":"surv","name":"survivalparcours","label":"het survivalparcours"},{"id":"speer","name":"speerwerpen","label":"speerwerpen"},{"id":"zwem","name":"zwemestafette","label":"de zwemestafette"},{"id":"bowl","name":"bowlen","label":"bowlen"},{"id":"free","name":"freerunning","label":"freerunning"},{"id":"tennis","name":"tennis","label":"tennis"}],"breakCol":{"id":"kantine","name":"kantine","Name":"De kantine","label":"de kantine","opens":"14.00","cap":2},"groups":["A","B","C","D","E","F"],"perGroup":5,"mandatory":["surv"],"grey":[[2,"bowl"],[3,"tennis"],[4,"doel"],[4,"speer"],[4,"zwem"],[5,"doel"],[5,"speer"],[6,"doel"],[6,"speer"],[7,"speer"],[7,"zwem"],[7,"free"]],"given":[[2,"zwem","D"],[3,"bowl","B"],[3,"zwem","E"],[4,"bowl","F"],[5,"bowl","E"],[5,"zwem","B"],[6,"bowl","A"],[6,"zwem","F"],[7,"bowl","D"]],"extraRules":[],"clues":{"A":[{"type":"at","g":"A","t":6,"a":"bowl"},{"type":"notDoes","g":"A","a":"zwem"},{"type":"last","g":"A","a":"kantine"}],"B":[{"type":"at","g":"B","t":6,"a":"free"},{"type":"at","g":"B","t":5,"a":"zwem"},{"type":"notDoes","g":"B","a":"tennis"}],"C":[{"type":"last","g":"C","a":"doel"},{"type":"directBefore","g":"C","a":"surv","b":"tennis"},{"type":"afterGroup","g":"C","o":"B","a":"surv"}],"D":[{"type":"afterGroup","g":"D","o":"A","a":"tennis"},{"type":"directBefore","g":"D","a":"tennis","b":"kantine"},{"type":"at","g":"D","t":5,"a":"tennis"}],"E":[{"type":"at","g":"E","t":5,"a":"bowl"},{"type":"at","g":"E","t":6,"a":"surv"},{"type":"last","g":"E","a":"tennis"}],"F":[{"type":"firstGroup","g":"F","a":"tennis"},{"type":"directBefore","g":"F","a":"doel","b":"bowl"},{"type":"notDoes","g":"F","a":"speer"}]},"solution":{"A":[null,null,"surv","speer","tennis","free","bowl","kantine"],"B":[null,null,"doel","bowl","surv","zwem","free","kantine"],"C":[null,null,"speer","free","kantine","surv","tennis","doel"],"D":[null,null,"zwem","surv","free","tennis","kantine","bowl"],"E":[null,null,"free","zwem","kantine","bowl","surv","tennis"],"F":[null,null,"tennis","doel","bowl","kantine","zwem","surv"]}},{"theme":"zorg","slotMinutes":30,"intro":"Je loopt stage in verpleeghuis De Linde. Vanmiddag is er een activiteitenmiddag voor vijf groepen bewoners (A t/m E). De activiteitenbegeleider heeft aantekeningen gemaakt. Maak met de regels en de aantekeningen het rooster voor de middag.","times":["13.30","14.00","14.30","15.00","15.30"],"start":0,"cols":[{"id":"bingo","name":"bingo","label":"de bingo"},{"id":"sjoel","name":"sjoelen","label":"het sjoelen"},{"id":"zing","name":"zingen","label":"het zingen"},{"id":"wandel","name":"wandelen","label":"de wandeling"},{"id":"beweeg","name":"bewegen op muziek","label":"het bewegen op muziek"},{"id":"knutsel","name":"knutselen","label":"het knutselen"}],"breakCol":{"id":"rest","name":"koffie & thee","Name":"Het restaurant","label":"het restaurant","opens":"14.00","cap":2},"groups":["A","B","C","D","E"],"perGroup":4,"mandatory":["beweeg"],"grey":[[0,"sjoel"],[1,"bingo"],[1,"knutsel"],[2,"zing"],[3,"bingo"],[3,"sjoel"],[3,"wandel"],[4,"sjoel"],[4,"zing"],[4,"wandel"]],"given":[[0,"zing","C"],[1,"zing","B"],[3,"zing","D"]],"extraRules":[],"clues":{"A":[{"type":"directBefore","g":"A","a":"bingo","b":"rest"},{"type":"first","g":"A","a":"beweeg"},{"type":"at","g":"A","t":1,"a":"sjoel"}],"B":[{"type":"lastGroup","g":"B","a":"wandel"},{"type":"afterGroup","g":"B","o":"C","a":"wandel"},{"type":"directBefore","g":"B","a":"knutsel","b":"zing"}],"C":[{"type":"notDoes","g":"C","a":"sjoel"},{"type":"at","g":"C","t":1,"a":"wandel"},{"type":"first","g":"C","a":"zing"}],"D":[{"type":"notDoes","g":"D","a":"sjoel"},{"type":"directBefore","g":"D","a":"rest","b":"beweeg"},{"type":"at","g":"D","t":2,"a":"beweeg"}],"E":[{"type":"afterGroup","g":"E","o":"A","a":"rest"},{"type":"at","g":"E","t":3,"a":"knutsel"},{"type":"afterGroup","g":"E","o":"C","a":"rest"}]},"solution":{"A":["beweeg","sjoel","bingo","rest","knutsel"],"B":["knutsel","zing","wandel","beweeg","rest"],"C":["zing","wandel","knutsel","rest","beweeg"],"D":["wandel","rest","beweeg","zing","bingo"],"E":["bingo","beweeg","sjoel","knutsel","rest"]},"id":"zorg-1"},{"theme":"zorg","slotMinutes":30,"intro":"Je loopt stage in verpleeghuis De Linde. Vanmiddag is er een activiteitenmiddag voor vijf groepen bewoners (A t/m E). De activiteitenbegeleider heeft aantekeningen gemaakt. Maak met de regels en de aantekeningen het rooster voor de middag.","times":["13.30","14.00","14.30","15.00","15.30"],"start":0,"cols":[{"id":"bingo","name":"bingo","label":"de bingo"},{"id":"sjoel","name":"sjoelen","label":"het sjoelen"},{"id":"zing","name":"zingen","label":"het zingen"},{"id":"wandel","name":"wandelen","label":"de wandeling"},{"id":"beweeg","name":"bewegen op muziek","label":"het bewegen op muziek"},{"id":"knutsel","name":"knutselen","label":"het knutselen"}],"breakCol":{"id":"rest","name":"koffie & thee","Name":"Het restaurant","label":"het restaurant","opens":"14.00","cap":2},"groups":["A","B","C","D","E"],"perGroup":4,"mandatory":["beweeg"],"grey":[[0,"bingo"],[1,"knutsel"],[2,"bingo"],[2,"sjoel"],[3,"zing"],[3,"wandel"],[3,"knutsel"],[4,"bingo"],[4,"sjoel"],[4,"zing"]],"given":[[0,"wandel","A"],[1,"wandel","D"],[2,"wandel","B"],[4,"wandel","E"]],"extraRules":[],"clues":{"A":[{"type":"first","g":"A","a":"wandel"},{"type":"at","g":"A","t":3,"a":"sjoel"},{"type":"last","g":"A","a":"rest"}],"B":[{"type":"at","g":"B","t":3,"a":"rest"},{"type":"notDoes","g":"B","a":"sjoel"},{"type":"directBefore","g":"B","a":"bingo","b":"wandel"}],"C":[{"type":"afterGroup","g":"C","o":"B","a":"beweeg"},{"type":"lastGroup","g":"C","a":"rest"},{"type":"directBefore","g":"C","a":"beweeg","b":"knutsel"}],"D":[{"type":"afterGroup","g":"D","o":"E","a":"rest"},{"type":"first","g":"D","a":"sjoel"},{"type":"notDoes","g":"D","a":"knutsel"}],"E":[{"type":"lastGroup","g":"E","a":"wandel"},{"type":"firstGroup","g":"E","a":"knutsel"},{"type":"directBefore","g":"E","a":"beweeg","b":"wandel"}]},"solution":{"A":["wandel","zing","beweeg","sjoel","rest"],"B":["beweeg","bingo","wandel","rest","knutsel"],"C":["zing","beweeg","knutsel","bingo","rest"],"D":["sjoel","wandel","zing","rest","beweeg"],"E":["knutsel","sjoel","rest","beweeg","wandel"]},"id":"zorg-2"},{"theme":"zorg","slotMinutes":30,"intro":"Je loopt stage in verpleeghuis De Linde. Vanmiddag is er een activiteitenmiddag voor vijf groepen bewoners (A t/m E). De activiteitenbegeleider heeft aantekeningen gemaakt. Maak met de regels en de aantekeningen het rooster voor de middag.","times":["13.30","14.00","14.30","15.00","15.30"],"start":0,"cols":[{"id":"bingo","name":"bingo","label":"de bingo"},{"id":"sjoel","name":"sjoelen","label":"het sjoelen"},{"id":"zing","name":"zingen","label":"het zingen"},{"id":"wandel","name":"wandelen","label":"de wandeling"},{"id":"beweeg","name":"bewegen op muziek","label":"het bewegen op muziek"},{"id":"knutsel","name":"knutselen","label":"het knutselen"}],"breakCol":{"id":"rest","name":"koffie & thee","Name":"Het restaurant","label":"het restaurant","opens":"14.00","cap":2},"groups":["A","B","C","D","E"],"perGroup":4,"mandatory":["beweeg"],"grey":[[0,"sjoel"],[1,"bingo"],[1,"wandel"],[2,"zing"],[2,"wandel"],[2,"knutsel"],[3,"bingo"],[3,"zing"],[4,"sjoel"],[4,"zing"]],"given":[[0,"knutsel","A"],[1,"knutsel","B"],[3,"knutsel","D"],[4,"knutsel","C"]],"extraRules":[],"clues":{"A":[{"type":"directBefore","g":"A","a":"rest","b":"wandel"},{"type":"at","g":"A","t":2,"a":"rest"},{"type":"firstGroup","g":"A","a":"knutsel"}],"B":[{"type":"first","g":"B","a":"beweeg"},{"type":"at","g":"B","t":1,"a":"knutsel"},{"type":"afterGroup","g":"B","o":"C","a":"sjoel"}],"C":[{"type":"first","g":"C","a":"bingo"},{"type":"notDoes","g":"C","a":"wandel"},{"type":"firstGroup","g":"C","a":"bingo"}],"D":[{"type":"at","g":"D","t":2,"a":"beweeg"},{"type":"directBefore","g":"D","a":"knutsel","b":"rest"},{"type":"last","g":"D","a":"rest"}],"E":[{"type":"firstGroup","g":"E","a":"wandel"},{"type":"notDoes","g":"E","a":"sjoel"},{"type":"afterGroup","g":"E","o":"D","a":"zing"}]},"solution":{"A":["knutsel","beweeg","rest","wandel","bingo"],"B":["beweeg","knutsel","rest","sjoel","wandel"],"C":["bingo","rest","sjoel","beweeg","knutsel"],"D":["zing","sjoel","beweeg","knutsel","rest"],"E":["wandel","zing","bingo","rest","beweeg"]},"id":"zorg-3"},{"theme":"zorg","slotMinutes":30,"intro":"Je loopt stage in verpleeghuis De Linde. Vanmiddag is er een activiteitenmiddag voor vijf groepen bewoners (A t/m E). De activiteitenbegeleider heeft aantekeningen gemaakt. Maak met de regels en de aantekeningen het rooster voor de middag.","times":["13.30","14.00","14.30","15.00","15.30"],"start":0,"cols":[{"id":"bingo","name":"bingo","label":"de bingo"},{"id":"sjoel","name":"sjoelen","label":"het sjoelen"},{"id":"zing","name":"zingen","label":"het zingen"},{"id":"wandel","name":"wandelen","label":"de wandeling"},{"id":"beweeg","name":"bewegen op muziek","label":"het bewegen op muziek"},{"id":"knutsel","name":"knutselen","label":"het knutselen"}],"breakCol":{"id":"rest","name":"koffie & thee","Name":"Het restaurant","label":"het restaurant","opens":"14.00","cap":2},"groups":["A","B","C","D","E"],"perGroup":4,"mandatory":["beweeg"],"grey":[[0,"knutsel"],[1,"bingo"],[1,"zing"],[2,"sjoel"],[2,"zing"],[3,"sjoel"],[3,"wandel"],[4,"bingo"],[4,"wandel"],[4,"knutsel"]],"given":[[0,"zing","B"],[3,"zing","A"],[4,"zing","C"]],"extraRules":[],"clues":{"A":[{"type":"notDoes","g":"A","a":"wandel"},{"type":"firstGroup","g":"A","a":"rest"},{"type":"at","g":"A","t":1,"a":"rest"}],"B":[{"type":"at","g":"B","t":3,"a":"beweeg"},{"type":"directBefore","g":"B","a":"zing","b":"wandel"},{"type":"at","g":"B","t":2,"a":"knutsel"}],"C":[{"type":"lastGroup","g":"C","a":"wandel"},{"type":"directBefore","g":"C","a":"knutsel","b":"wandel"},{"type":"at","g":"C","t":3,"a":"rest"}],"D":[{"type":"directBefore","g":"D","a":"rest","b":"bingo"},{"type":"at","g":"D","t":3,"a":"bingo"},{"type":"lastGroup","g":"D","a":"bingo"}],"E":[{"type":"last","g":"E","a":"rest"},{"type":"directBefore","g":"E","a":"bingo","b":"knutsel"},{"type":"lastGroup","g":"E","a":"knutsel"}]},"solution":{"A":["bingo","rest","beweeg","zing","sjoel"],"B":["zing","wandel","knutsel","beweeg","rest"],"C":["beweeg","knutsel","wandel","rest","zing"],"D":["wandel","sjoel","rest","bingo","beweeg"],"E":["sjoel","beweeg","bingo","knutsel","rest"]},"id":"zorg-4"},{"theme":"zorg","slotMinutes":30,"intro":"Je loopt stage in verpleeghuis De Linde. Vanmiddag is er een activiteitenmiddag voor vijf groepen bewoners (A t/m E). De activiteitenbegeleider heeft aantekeningen gemaakt. Maak met de regels en de aantekeningen het rooster voor de middag.","times":["13.30","14.00","14.30","15.00","15.30"],"start":0,"cols":[{"id":"bingo","name":"bingo","label":"de bingo"},{"id":"sjoel","name":"sjoelen","label":"het sjoelen"},{"id":"zing","name":"zingen","label":"het zingen"},{"id":"wandel","name":"wandelen","label":"de wandeling"},{"id":"beweeg","name":"bewegen op muziek","label":"het bewegen op muziek"},{"id":"knutsel","name":"knutselen","label":"het knutselen"}],"breakCol":{"id":"rest","name":"koffie & thee","Name":"Het restaurant","label":"het restaurant","opens":"14.00","cap":2},"groups":["A","B","C","D","E"],"perGroup":4,"mandatory":["beweeg"],"grey":[[0,"knutsel"],[1,"sjoel"],[1,"wandel"],[1,"knutsel"],[2,"knutsel"],[3,"bingo"],[3,"sjoel"],[3,"zing"],[4,"zing"],[4,"knutsel"]],"given":[[3,"knutsel","E"]],"extraRules":[],"clues":{"A":[{"type":"at","g":"A","t":2,"a":"zing"},{"type":"afterGroup","g":"A","o":"C","a":"zing"},{"type":"at","g":"A","t":3,"a":"wandel"}],"B":[{"type":"lastGroup","g":"B","a":"sjoel"},{"type":"at","g":"B","t":3,"a":"rest"},{"type":"at","g":"B","t":2,"a":"beweeg"}],"C":[{"type":"at","g":"C","t":3,"a":"rest"},{"type":"directBefore","g":"C","a":"bingo","b":"zing"},{"type":"directBefore","g":"C","a":"zing","b":"wandel"}],"D":[{"type":"last","g":"D","a":"wandel"},{"type":"lastGroup","g":"D","a":"wandel"},{"type":"at","g":"D","t":3,"a":"beweeg"}],"E":[{"type":"firstGroup","g":"E","a":"sjoel"},{"type":"last","g":"E","a":"rest"},{"type":"at","g":"E","t":3,"a":"knutsel"}]},"solution":{"A":["beweeg","rest","zing","wandel","bingo"],"B":["wandel","bingo","beweeg","rest","sjoel"],"C":["bingo","zing","wandel","rest","beweeg"],"D":["zing","rest","sjoel","beweeg","wandel"],"E":["sjoel","beweeg","bingo","knutsel","rest"]},"id":"zorg-5"},{"theme":"bso","slotMinutes":30,"intro":"Je loopt stage bij BSO De Speeltuin. Het is een vrije middag en er zijn vier groepen kinderen (A t/m D). De pedagogisch medewerker heeft aantekeningen gemaakt. Maak met de regels en de aantekeningen de planning voor de middag.","times":["14.00","14.30","15.00","15.30"],"start":0,"cols":[{"id":"schmink","name":"schminken","label":"schminken"},{"id":"spring","name":"springkussen","label":"het springkussen"},{"id":"speur","name":"speurtocht","label":"de speurtocht"},{"id":"knutsel","name":"knutselen","label":"knutselen"},{"id":"voetbal","name":"voetbal","label":"voetbal"}],"breakCol":{"id":"fruit","name":"fruitpauze","Name":"De keuken","label":"de keuken","opens":"14.30","cap":2,"dur":"half uur voor de fruitpauze"},"groups":["A","B","C","D"],"perGroup":3,"mandatory":["spring"],"grey":[[0,"voetbal"],[1,"speur"],[1,"knutsel"],[2,"schmink"],[2,"speur"],[3,"schmink"],[3,"speur"],[3,"knutsel"]],"given":[[1,"voetbal","B"],[2,"voetbal","D"],[3,"voetbal","C"]],"extraRules":[],"clues":{"A":[{"type":"at","g":"A","t":1,"a":"schmink"},{"type":"directBefore","g":"A","a":"speur","b":"schmink"}],"B":[{"type":"first","g":"B","a":"knutsel"},{"type":"at","g":"B","t":2,"a":"fruit"}],"C":[{"type":"first","g":"C","a":"spring"},{"type":"at","g":"C","t":2,"a":"knutsel"}],"D":[{"type":"afterGroup","g":"D","o":"C","a":"spring"},{"type":"lastGroup","g":"D","a":"fruit"}]},"solution":{"A":["speur","schmink","spring","fruit"],"B":["knutsel","voetbal","fruit","spring"],"C":["spring","fruit","knutsel","voetbal"],"D":["schmink","spring","voetbal","fruit"]},"id":"bso-1"},{"theme":"bso","slotMinutes":30,"intro":"Je loopt stage bij BSO De Speeltuin. Het is een vrije middag en er zijn vier groepen kinderen (A t/m D). De pedagogisch medewerker heeft aantekeningen gemaakt. Maak met de regels en de aantekeningen de planning voor de middag.","times":["14.00","14.30","15.00","15.30"],"start":0,"cols":[{"id":"schmink","name":"schminken","label":"schminken"},{"id":"spring","name":"springkussen","label":"het springkussen"},{"id":"speur","name":"speurtocht","label":"de speurtocht"},{"id":"knutsel","name":"knutselen","label":"knutselen"},{"id":"voetbal","name":"voetbal","label":"voetbal"}],"breakCol":{"id":"fruit","name":"fruitpauze","Name":"De keuken","label":"de keuken","opens":"14.30","cap":2,"dur":"half uur voor de fruitpauze"},"groups":["A","B","C","D"],"perGroup":3,"mandatory":["spring"],"grey":[[0,"schmink"],[1,"speur"],[1,"knutsel"],[2,"schmink"],[2,"knutsel"],[2,"voetbal"],[3,"schmink"],[3,"speur"]],"given":[[1,"schmink","D"]],"extraRules":[],"clues":{"A":[{"type":"notDoes","g":"A","a":"schmink"},{"type":"lastGroup","g":"A","a":"spring"}],"B":[{"type":"notDoes","g":"B","a":"speur"},{"type":"notDoes","g":"B","a":"schmink"}],"C":[{"type":"directBefore","g":"C","a":"fruit","b":"voetbal"},{"type":"at","g":"C","t":1,"a":"spring"}],"D":[{"type":"at","g":"D","t":2,"a":"fruit"},{"type":"at","g":"D","t":1,"a":"schmink"}]},"solution":{"A":["voetbal","fruit","speur","spring"],"B":["knutsel","voetbal","spring","fruit"],"C":["speur","spring","fruit","voetbal"],"D":["spring","schmink","fruit","knutsel"]},"id":"bso-2"},{"theme":"bso","slotMinutes":30,"intro":"Je loopt stage bij BSO De Speeltuin. Het is een vrije middag en er zijn vier groepen kinderen (A t/m D). De pedagogisch medewerker heeft aantekeningen gemaakt. Maak met de regels en de aantekeningen de planning voor de middag.","times":["14.00","14.30","15.00","15.30"],"start":0,"cols":[{"id":"schmink","name":"schminken","label":"schminken"},{"id":"spring","name":"springkussen","label":"het springkussen"},{"id":"speur","name":"speurtocht","label":"de speurtocht"},{"id":"knutsel","name":"knutselen","label":"knutselen"},{"id":"voetbal","name":"voetbal","label":"voetbal"}],"breakCol":{"id":"fruit","name":"fruitpauze","Name":"De keuken","label":"de keuken","opens":"14.30","cap":2,"dur":"half uur voor de fruitpauze"},"groups":["A","B","C","D"],"perGroup":3,"mandatory":["spring"],"grey":[[0,"knutsel"],[1,"schmink"],[1,"knutsel"],[1,"voetbal"],[2,"knutsel"],[2,"voetbal"],[3,"speur"],[3,"voetbal"]],"given":[[3,"knutsel","B"]],"extraRules":[],"clues":{"A":[{"type":"at","g":"A","t":1,"a":"spring"},{"type":"lastGroup","g":"A","a":"fruit"}],"B":[{"type":"at","g":"B","t":2,"a":"schmink"},{"type":"at","g":"B","t":1,"a":"fruit"}],"C":[{"type":"at","g":"C","t":2,"a":"spring"},{"type":"afterGroup","g":"C","o":"B","a":"schmink"}],"D":[{"type":"notDoes","g":"D","a":"schmink"},{"type":"at","g":"D","t":2,"a":"fruit"}]},"solution":{"A":["schmink","spring","speur","fruit"],"B":["spring","fruit","schmink","knutsel"],"C":["speur","fruit","spring","schmink"],"D":["voetbal","speur","fruit","spring"]},"id":"bso-3"},{"theme":"bso","slotMinutes":30,"intro":"Je loopt stage bij BSO De Speeltuin. Het is een vrije middag en er zijn vier groepen kinderen (A t/m D). De pedagogisch medewerker heeft aantekeningen gemaakt. Maak met de regels en de aantekeningen de planning voor de middag.","times":["14.00","14.30","15.00","15.30"],"start":0,"cols":[{"id":"schmink","name":"schminken","label":"schminken"},{"id":"spring","name":"springkussen","label":"het springkussen"},{"id":"speur","name":"speurtocht","label":"de speurtocht"},{"id":"knutsel","name":"knutselen","label":"knutselen"},{"id":"voetbal","name":"voetbal","label":"voetbal"}],"breakCol":{"id":"fruit","name":"fruitpauze","Name":"De keuken","label":"de keuken","opens":"14.30","cap":2,"dur":"half uur voor de fruitpauze"},"groups":["A","B","C","D"],"perGroup":3,"mandatory":["spring"],"grey":[[0,"knutsel"],[1,"speur"],[2,"schmink"],[2,"knutsel"],[2,"voetbal"],[3,"schmink"],[3,"speur"],[3,"knutsel"]],"given":[[0,"spring","C"],[1,"spring","B"],[2,"spring","D"],[3,"spring","A"]],"extraRules":[],"clues":{"A":[{"type":"at","g":"A","t":1,"a":"schmink"},{"type":"firstGroup","g":"A","a":"voetbal"}],"B":[{"type":"notDoes","g":"B","a":"knutsel"},{"type":"at","g":"B","t":1,"a":"spring"}],"C":[{"type":"first","g":"C","a":"spring"},{"type":"directBefore","g":"C","a":"speur","b":"fruit"}],"D":[{"type":"directBefore","g":"D","a":"speur","b":"knutsel"},{"type":"first","g":"D","a":"speur"}]},"solution":{"A":["voetbal","schmink","fruit","spring"],"B":["schmink","spring","fruit","voetbal"],"C":["spring","voetbal","speur","fruit"],"D":["speur","knutsel","spring","fruit"]},"id":"bso-4"},{"theme":"bso","slotMinutes":30,"intro":"Je loopt stage bij BSO De Speeltuin. Het is een vrije middag en er zijn vier groepen kinderen (A t/m D). De pedagogisch medewerker heeft aantekeningen gemaakt. Maak met de regels en de aantekeningen de planning voor de middag.","times":["14.00","14.30","15.00","15.30"],"start":0,"cols":[{"id":"schmink","name":"schminken","label":"schminken"},{"id":"spring","name":"springkussen","label":"het springkussen"},{"id":"speur","name":"speurtocht","label":"de speurtocht"},{"id":"knutsel","name":"knutselen","label":"knutselen"},{"id":"voetbal","name":"voetbal","label":"voetbal"}],"breakCol":{"id":"fruit","name":"fruitpauze","Name":"De keuken","label":"de keuken","opens":"14.30","cap":2,"dur":"half uur voor de fruitpauze"},"groups":["A","B","C","D"],"perGroup":3,"mandatory":["spring"],"grey":[[0,"knutsel"],[1,"speur"],[1,"voetbal"],[2,"schmink"],[2,"voetbal"],[3,"schmink"],[3,"speur"],[3,"knutsel"]],"given":[[0,"schmink","B"],[1,"schmink","D"]],"extraRules":[],"clues":{"A":[{"type":"at","g":"A","t":1,"a":"knutsel"},{"type":"at","g":"A","t":2,"a":"fruit"}],"B":[{"type":"notDoes","g":"B","a":"voetbal"},{"type":"afterGroup","g":"B","o":"A","a":"knutsel"}],"C":[{"type":"last","g":"C","a":"spring"},{"type":"at","g":"C","t":1,"a":"fruit"}],"D":[{"type":"at","g":"D","t":1,"a":"schmink"},{"type":"at","g":"D","t":2,"a":"spring"}]},"solution":{"A":["spring","knutsel","fruit","voetbal"],"B":["schmink","spring","knutsel","fruit"],"C":["voetbal","fruit","speur","spring"],"D":["speur","schmink","spring","fruit"]},"id":"bso-5"}];
+
+GENERATED = GENERATED.concat([{"theme":"boerderij","slotMinutes":30,"intro":"Je loopt stage op zorgboerderij De Werkbij. Er is een open middag voor vijf groepen kinderen van groep 5 (A t/m E). Je stagebegeleider heeft aantekeningen gemaakt. Maak met de regels en de aantekeningen de planning voor de middag.","times":["13.00","13.30","14.00","14.30","15.00"],"start":0,"cols":[{"id":"voer","name":"dieren voeren","label":"het dieren voeren"},{"id":"eier","name":"eieren rapen","label":"het eieren rapen"},{"id":"hooi","name":"hooiberg","label":"de hooiberg"},{"id":"trek","name":"trekkertocht","label":"de trekkertocht"},{"id":"brood","name":"broodjes bakken","label":"het broodjes bakken"},{"id":"kaas","name":"kaas maken","label":"het kaas maken"}],"breakCol":{"id":"pick","name":"picknick","Name":"De picknickplek","label":"de picknickplek","prep":"op","opens":"13.30","cap":2},"groups":["A","B","C","D","E"],"perGroup":4,"mandatory":["voer"],"grey":[[0,"trek"],[1,"eier"],[1,"brood"],[2,"eier"],[2,"kaas"],[3,"eier"],[3,"hooi"],[3,"kaas"],[4,"trek"],[4,"brood"]],"given":[[0,"hooi","D"],[1,"hooi","E"],[2,"hooi","A"],[4,"hooi","B"]],"extraRules":[],"clues":{"A":[{"type":"sameTime","g":"A","o":"B","a":"pick"},{"type":"at","g":"A","t":2,"a":"hooi"},{"type":"notDoes","g":"A","a":"eier"}],"B":[{"type":"directBefore","g":"B","a":"voer","b":"trek"},{"type":"at","g":"B","t":1,"a":"trek"},{"type":"first","g":"B","a":"voer"}],"C":[{"type":"at","g":"C","t":3,"a":"trek"},{"type":"at","g":"C","t":2,"a":"voer"},{"type":"directBefore","g":"C","a":"eier","b":"pick"}],"D":[{"type":"directBefore","g":"D","a":"hooi","b":"voer"},{"type":"at","g":"D","t":3,"a":"brood"},{"type":"firstGroup","g":"D","a":"hooi"}],"E":[{"type":"notDoes","g":"E","a":"trek"},{"type":"directBefore","g":"E","a":"voer","b":"eier"},{"type":"at","g":"E","t":1,"a":"hooi"}]},"solution":{"A":["brood","kaas","hooi","pick","voer"],"B":["voer","trek","brood","pick","hooi"],"C":["eier","pick","voer","trek","kaas"],"D":["hooi","voer","trek","brood","pick"],"E":["kaas","hooi","pick","voer","eier"]},"id":"boerderij-1"},{"theme":"boerderij","slotMinutes":30,"intro":"Je loopt stage op zorgboerderij De Werkbij. Er is een open middag voor vijf groepen kinderen van groep 5 (A t/m E). Je stagebegeleider heeft aantekeningen gemaakt. Maak met de regels en de aantekeningen de planning voor de middag.","times":["13.00","13.30","14.00","14.30","15.00"],"start":0,"cols":[{"id":"voer","name":"dieren voeren","label":"het dieren voeren"},{"id":"eier","name":"eieren rapen","label":"het eieren rapen"},{"id":"hooi","name":"hooiberg","label":"de hooiberg"},{"id":"trek","name":"trekkertocht","label":"de trekkertocht"},{"id":"brood","name":"broodjes bakken","label":"het broodjes bakken"},{"id":"kaas","name":"kaas maken","label":"het kaas maken"}],"breakCol":{"id":"pick","name":"picknick","Name":"De picknickplek","label":"de picknickplek","prep":"op","opens":"13.30","cap":2},"groups":["A","B","C","D","E"],"perGroup":4,"mandatory":["voer"],"grey":[[0,"brood"],[1,"eier"],[1,"trek"],[1,"kaas"],[2,"trek"],[2,"brood"],[2,"kaas"],[3,"hooi"],[4,"eier"],[4,"kaas"]],"given":[[0,"trek","E"],[3,"trek","A"],[4,"trek","C"]],"extraRules":[],"clues":{"A":[{"type":"at","g":"A","t":3,"a":"trek"},{"type":"lastGroup","g":"A","a":"voer"},{"type":"last","g":"A","a":"voer"}],"B":[{"type":"at","g":"B","t":2,"a":"pick"},{"type":"at","g":"B","t":3,"a":"eier"},{"type":"directBefore","g":"B","a":"voer","b":"pick"}],"C":[{"type":"directBefore","g":"C","a":"pick","b":"brood"},{"type":"first","g":"C","a":"voer"},{"type":"at","g":"C","t":3,"a":"brood"}],"D":[{"type":"at","g":"D","t":1,"a":"brood"},{"type":"notDoes","g":"D","a":"eier"},{"type":"first","g":"D","a":"hooi"}],"E":[{"type":"directBefore","g":"E","a":"voer","b":"brood"},{"type":"at","g":"E","t":3,"a":"voer"},{"type":"notDoes","g":"E","a":"kaas"}]},"solution":{"A":["eier","pick","hooi","trek","voer"],"B":["kaas","voer","pick","eier","hooi"],"C":["voer","hooi","pick","brood","trek"],"D":["hooi","brood","voer","kaas","pick"],"E":["trek","pick","eier","voer","brood"]},"id":"boerderij-2"},{"theme":"boerderij","slotMinutes":30,"intro":"Je loopt stage op zorgboerderij De Werkbij. Er is een open middag voor vijf groepen kinderen van groep 5 (A t/m E). Je stagebegeleider heeft aantekeningen gemaakt. Maak met de regels en de aantekeningen de planning voor de middag.","times":["13.00","13.30","14.00","14.30","15.00"],"start":0,"cols":[{"id":"voer","name":"dieren voeren","label":"het dieren voeren"},{"id":"eier","name":"eieren rapen","label":"het eieren rapen"},{"id":"hooi","name":"hooiberg","label":"de hooiberg"},{"id":"trek","name":"trekkertocht","label":"de trekkertocht"},{"id":"brood","name":"broodjes bakken","label":"het broodjes bakken"},{"id":"kaas","name":"kaas maken","label":"het kaas maken"}],"breakCol":{"id":"pick","name":"picknick","Name":"De picknickplek","label":"de picknickplek","prep":"op","opens":"13.30","cap":2},"groups":["A","B","C","D","E"],"perGroup":4,"mandatory":["voer"],"grey":[[0,"trek"],[1,"hooi"],[1,"brood"],[1,"kaas"],[2,"eier"],[3,"hooi"],[3,"trek"],[4,"eier"],[4,"hooi"],[4,"kaas"]],"given":[[0,"eier","B"],[1,"eier","A"],[3,"eier","E"]],"extraRules":[],"clues":{"A":[{"type":"directBefore","g":"A","a":"kaas","b":"eier"},{"type":"notDoes","g":"A","a":"hooi"},{"type":"at","g":"A","t":3,"a":"pick"}],"B":[{"type":"afterGroup","g":"B","o":"A","a":"pick"},{"type":"directBefore","g":"B","a":"brood","b":"voer"},{"type":"firstGroup","g":"B","a":"eier"}],"C":[{"type":"lastGroup","g":"C","a":"kaas"},{"type":"notDoes","g":"C","a":"trek"},{"type":"at","g":"C","t":2,"a":"hooi"}],"D":[{"type":"at","g":"D","t":2,"a":"kaas"},{"type":"firstGroup","g":"D","a":"pick"},{"type":"at","g":"D","t":3,"a":"brood"}],"E":[{"type":"notDoes","g":"E","a":"brood"},{"type":"lastGroup","g":"E","a":"voer"},{"type":"firstGroup","g":"E","a":"pick"}]},"solution":{"A":["kaas","eier","voer","pick","brood"],"B":["eier","trek","brood","voer","pick"],"C":["brood","voer","hooi","kaas","pick"],"D":["voer","pick","kaas","brood","trek"],"E":["hooi","pick","trek","eier","voer"]},"id":"boerderij-3"},{"theme":"boerderij","slotMinutes":30,"intro":"Je loopt stage op zorgboerderij De Werkbij. Er is een open middag voor vijf groepen kinderen van groep 5 (A t/m E). Je stagebegeleider heeft aantekeningen gemaakt. Maak met de regels en de aantekeningen de planning voor de middag.","times":["13.00","13.30","14.00","14.30","15.00"],"start":0,"cols":[{"id":"voer","name":"dieren voeren","label":"het dieren voeren"},{"id":"eier","name":"eieren rapen","label":"het eieren rapen"},{"id":"hooi","name":"hooiberg","label":"de hooiberg"},{"id":"trek","name":"trekkertocht","label":"de trekkertocht"},{"id":"brood","name":"broodjes bakken","label":"het broodjes bakken"},{"id":"kaas","name":"kaas maken","label":"het kaas maken"}],"breakCol":{"id":"pick","name":"picknick","Name":"De picknickplek","label":"de picknickplek","prep":"op","opens":"13.30","cap":2},"groups":["A","B","C","D","E"],"perGroup":4,"mandatory":["voer"],"grey":[[0,"eier"],[1,"eier"],[1,"brood"],[2,"trek"],[2,"brood"],[2,"kaas"],[3,"trek"],[3,"brood"],[4,"eier"],[4,"hooi"]],"given":[[2,"eier","E"],[3,"eier","D"]],"extraRules":[],"clues":{"A":[{"type":"firstGroup","g":"A","a":"pick"},{"type":"lastGroup","g":"A","a":"trek"},{"type":"notDoes","g":"A","a":"eier"}],"B":[{"type":"sameTime","g":"B","o":"D","a":"pick"},{"type":"at","g":"B","t":2,"a":"pick"},{"type":"directBefore","g":"B","a":"kaas","b":"hooi"}],"C":[{"type":"first","g":"C","a":"brood"},{"type":"afterGroup","g":"C","o":"E","a":"pick"},{"type":"notDoes","g":"C","a":"kaas"}],"D":[{"type":"directBefore","g":"D","a":"pick","b":"eier"},{"type":"at","g":"D","t":3,"a":"eier"},{"type":"firstGroup","g":"D","a":"trek"}],"E":[{"type":"first","g":"E","a":"hooi"},{"type":"at","g":"E","t":3,"a":"pick"},{"type":"lastGroup","g":"E","a":"kaas"}]},"solution":{"A":["voer","pick","hooi","kaas","trek"],"B":["kaas","hooi","pick","voer","brood"],"C":["brood","trek","voer","hooi","pick"],"D":["trek","kaas","pick","eier","voer"],"E":["hooi","voer","eier","pick","kaas"]},"id":"boerderij-4"},{"theme":"dagbesteding","slotMinutes":30,"intro":"Je loopt stage bij dagbesteding De Brug voor mensen met een verstandelijke beperking. Vanochtend zijn er vier groepen cliënten (A t/m D). De begeleider heeft aantekeningen gemaakt. Maak met de regels en de aantekeningen het rooster voor de ochtend.","times":["10.00","10.30","11.00","11.30","12.00"],"start":0,"cols":[{"id":"kook","name":"koken","label":"het koken"},{"id":"tuin","name":"tuinieren","label":"het tuinieren"},{"id":"muz","name":"muziek maken","label":"het muziek maken"},{"id":"schil","name":"schilderen","label":"het schilderen"},{"id":"fiets","name":"duofiets","label":"de duofiets"}],"breakCol":{"id":"koffie","name":"koffie","Name":"De huiskamer","label":"de huiskamer","opens":"10.30","cap":2,"dur":"half uur voor koffie"},"groups":["A","B","C","D"],"perGroup":4,"mandatory":["fiets"],"dayPart":"ochtend","grey":[[0,"tuin"],[1,"kook"],[1,"tuin"],[1,"fiets"],[2,"schil"],[3,"tuin"],[3,"muz"],[4,"kook"],[4,"muz"]],"given":[[2,"tuin","B"],[4,"tuin","A"]],"extraRules":[],"clues":{"A":[{"type":"first","g":"A","a":"muz"},{"type":"at","g":"A","t":1,"a":"koffie"}],"B":[{"type":"last","g":"B","a":"koffie"},{"type":"at","g":"B","t":3,"a":"kook"}],"C":[{"type":"firstGroup","g":"C","a":"koffie"},{"type":"lastGroup","g":"C","a":"schil"}],"D":[{"type":"notDoes","g":"D","a":"tuin"},{"type":"lastGroup","g":"D","a":"fiets"}]},"solution":{"A":["muz","koffie","fiets","schil","tuin"],"B":["fiets","schil","tuin","kook","koffie"],"C":["kook","koffie","muz","fiets","schil"],"D":["schil","muz","kook","koffie","fiets"]},"id":"dagbesteding-1"},{"theme":"dagbesteding","slotMinutes":30,"intro":"Je loopt stage bij dagbesteding De Brug voor mensen met een verstandelijke beperking. Vanochtend zijn er vier groepen cliënten (A t/m D). De begeleider heeft aantekeningen gemaakt. Maak met de regels en de aantekeningen het rooster voor de ochtend.","times":["10.00","10.30","11.00","11.30","12.00"],"start":0,"cols":[{"id":"kook","name":"koken","label":"het koken"},{"id":"tuin","name":"tuinieren","label":"het tuinieren"},{"id":"muz","name":"muziek maken","label":"het muziek maken"},{"id":"schil","name":"schilderen","label":"het schilderen"},{"id":"fiets","name":"duofiets","label":"de duofiets"}],"breakCol":{"id":"koffie","name":"koffie","Name":"De huiskamer","label":"de huiskamer","opens":"10.30","cap":2,"dur":"half uur voor koffie"},"groups":["A","B","C","D"],"perGroup":4,"mandatory":["fiets"],"dayPart":"ochtend","grey":[[0,"tuin"],[1,"kook"],[1,"schil"],[2,"kook"],[3,"kook"],[3,"fiets"],[4,"kook"],[4,"tuin"],[4,"muz"]],"given":[[0,"schil","D"],[2,"schil","B"],[3,"schil","C"],[4,"schil","A"]],"extraRules":[],"clues":{"A":[{"type":"at","g":"A","t":1,"a":"koffie"},{"type":"directBefore","g":"A","a":"fiets","b":"muz"}],"B":[{"type":"at","g":"B","t":1,"a":"tuin"},{"type":"notDoes","g":"B","a":"kook"}],"C":[{"type":"directBefore","g":"C","a":"fiets","b":"muz"},{"type":"at","g":"C","t":1,"a":"muz"}],"D":[{"type":"at","g":"D","t":1,"a":"fiets"},{"type":"at","g":"D","t":3,"a":"tuin"}]},"solution":{"A":["kook","koffie","fiets","muz","schil"],"B":["muz","tuin","schil","koffie","fiets"],"C":["fiets","muz","tuin","schil","koffie"],"D":["schil","fiets","muz","tuin","koffie"]},"id":"dagbesteding-2"},{"theme":"dagbesteding","slotMinutes":30,"intro":"Je loopt stage bij dagbesteding De Brug voor mensen met een verstandelijke beperking. Vanochtend zijn er vier groepen cliënten (A t/m D). De begeleider heeft aantekeningen gemaakt. Maak met de regels en de aantekeningen het rooster voor de ochtend.","times":["10.00","10.30","11.00","11.30","12.00"],"start":0,"cols":[{"id":"kook","name":"koken","label":"het koken"},{"id":"tuin","name":"tuinieren","label":"het tuinieren"},{"id":"muz","name":"muziek maken","label":"het muziek maken"},{"id":"schil","name":"schilderen","label":"het schilderen"},{"id":"fiets","name":"duofiets","label":"de duofiets"}],"breakCol":{"id":"koffie","name":"koffie","Name":"De huiskamer","label":"de huiskamer","opens":"10.30","cap":2,"dur":"half uur voor koffie"},"groups":["A","B","C","D"],"perGroup":4,"mandatory":["fiets"],"dayPart":"ochtend","grey":[[0,"muz"],[1,"muz"],[2,"tuin"],[3,"kook"],[3,"tuin"],[3,"schil"],[4,"kook"],[4,"muz"],[4,"fiets"]],"given":[[0,"tuin","D"],[1,"tuin","C"],[4,"tuin","A"]],"extraRules":[],"clues":{"A":[{"type":"directBefore","g":"A","a":"fiets","b":"koffie"},{"type":"firstGroup","g":"A","a":"kook"}],"B":[{"type":"lastGroup","g":"B","a":"fiets"},{"type":"firstGroup","g":"B","a":"schil"}],"C":[{"type":"directBefore","g":"C","a":"tuin","b":"schil"},{"type":"at","g":"C","t":3,"a":"muz"}],"D":[{"type":"directBefore","g":"D","a":"koffie","b":"schil"},{"type":"at","g":"D","t":3,"a":"koffie"}]},"solution":{"A":["kook","schil","fiets","koffie","tuin"],"B":["schil","kook","muz","fiets","koffie"],"C":["fiets","tuin","schil","muz","koffie"],"D":["tuin","fiets","kook","koffie","schil"]},"id":"dagbesteding-3"},{"theme":"dagbesteding","slotMinutes":30,"intro":"Je loopt stage bij dagbesteding De Brug voor mensen met een verstandelijke beperking. Vanochtend zijn er vier groepen cliënten (A t/m D). De begeleider heeft aantekeningen gemaakt. Maak met de regels en de aantekeningen het rooster voor de ochtend.","times":["10.00","10.30","11.00","11.30","12.00"],"start":0,"cols":[{"id":"kook","name":"koken","label":"het koken"},{"id":"tuin","name":"tuinieren","label":"het tuinieren"},{"id":"muz","name":"muziek maken","label":"het muziek maken"},{"id":"schil","name":"schilderen","label":"het schilderen"},{"id":"fiets","name":"duofiets","label":"de duofiets"}],"breakCol":{"id":"koffie","name":"koffie","Name":"De huiskamer","label":"de huiskamer","opens":"10.30","cap":2,"dur":"half uur voor koffie"},"groups":["A","B","C","D"],"perGroup":4,"mandatory":["fiets"],"dayPart":"ochtend","grey":[[0,"schil"],[1,"kook"],[1,"tuin"],[2,"kook"],[2,"tuin"],[3,"muz"],[3,"fiets"],[4,"kook"],[4,"muz"]],"given":[[0,"fiets","B"],[1,"fiets","A"],[2,"fiets","D"],[4,"fiets","C"]],"extraRules":[],"clues":{"A":[{"type":"lastGroup","g":"A","a":"tuin"},{"type":"afterGroup","g":"A","o":"D","a":"schil"}],"B":[{"type":"firstGroup","g":"B","a":"fiets"},{"type":"directBefore","g":"B","a":"muz","b":"koffie"}],"C":[{"type":"at","g":"C","t":2,"a":"muz"},{"type":"directBefore","g":"C","a":"kook","b":"koffie"}],"D":[{"type":"afterGroup","g":"D","o":"A","a":"koffie"},{"type":"directBefore","g":"D","a":"kook","b":"koffie"}]},"solution":{"A":["muz","fiets","schil","koffie","tuin"],"B":["fiets","muz","koffie","tuin","schil"],"C":["kook","koffie","muz","schil","fiets"],"D":["tuin","schil","fiets","kook","koffie"]},"id":"dagbesteding-4"}]);
+</script>
+<script>
+(function () {
+  'use strict';
+  var E = window.RoosterEngine;
+
+  // ---------- opdrachten ----------
+  var THEMES = {
+    origineel: { name: 'Sportmiddag – originele opdracht', level: 'Moeilijk', note: 'Dit is de opdracht uit de uitwerkbijlage.' },
+    bso: { name: 'BSO-middag (4 groepen)', level: 'Makkelijk – begin hier', note: '' },
+    zorg: { name: 'Activiteitenmiddag verpleeghuis (5 groepen)', level: 'Gemiddeld', note: '' },
+    dagbesteding: { name: 'Ochtend dagbesteding De Brug (4 groepen)', level: 'Makkelijk', note: '' },
+    boerderij: { name: 'Open middag zorgboerderij (5 groepen)', level: 'Gemiddeld', note: '' },
+    sport: { name: 'Sportmiddag – oefenvarianten (6 groepen)', level: 'Moeilijk', note: '' }
+  };
+  var SETS = {
+    origineel: [SPORTMIDDAG],
+    bso: GENERATED.filter(function (v) { return v.theme === 'bso'; }),
+    zorg: GENERATED.filter(function (v) { return v.theme === 'zorg'; }),
+    dagbesteding: GENERATED.filter(function (v) { return v.theme === 'dagbesteding'; }),
+    boerderij: GENERATED.filter(function (v) { return v.theme === 'boerderij'; }),
+    sport: GENERATED.filter(function (v) { return v.theme === 'sport'; })
+  };
+  var ORDER = ['bso', 'dagbesteding', 'zorg', 'boerderij', 'sport', 'origineel'];
+
+  // ---------- opslag (alleen in deze browser) ----------
+  function load(key, def) { try { var v = localStorage.getItem(APP.prefix + key); return v ? JSON.parse(v) : def; } catch (e) { return def; } }
+  function save(key, val) { try { localStorage.setItem(APP.prefix + key, JSON.stringify(val)); } catch (e) { /* geen opslag */ } }
+
+  var state = { theme: 'bso', vi: 0, sc: null, grid: null, pen: null, hints: 0, hinted: {}, started: null, checks: 0, solvedAt: null, showSol: false };
+  var $ = function (id) { return document.getElementById(id); };
+
+  // ---------- opbouw ----------
+  $('scenario').addEventListener('change', function () { openScenario(this.value, 0); });
+
+  // ---------- niveau basis / kader ----------
+  var BASIS_THEMES = ['bso', 'dagbesteding', 'zorg', 'boerderij'];
+  var nivListeners = [];
+  window.Niveau = {
+    get: function () { var v = load('niveau', 'kader'); return v === 'basis' ? 'basis' : 'kader'; },
+    basis: function () { return this.get() === 'basis'; },
+    on: function (fn) { nivListeners.push(fn); }
+  };
+  $('niveau').value = Niveau.get();
+  $('niveau').disabled = APP.locked();
+  $('niveau').addEventListener('change', function () {
+    if (APP.locked()) { this.value = Niveau.get(); return; }
+    save('niveau', this.value);
+    fillThemes();
+    if (!EX && Niveau.basis() && BASIS_THEMES.indexOf(state.theme) < 0) openScenario('bso', 0); else openScenario(state.theme, state.vi);
+    nivListeners.forEach(function (fn) { fn(); });
+  });
+  function fillThemes() {
+    var sel = $('scenario'); sel.innerHTML = '';
+    ORDER.forEach(function (k) {
+      if (Niveau.basis() && BASIS_THEMES.indexOf(k) < 0) return;
+      var o = document.createElement('option'); o.value = k; o.textContent = THEMES[k].name; sel.appendChild(o);
+    });
+  }
+  $('naam').value = load('naam', '');
+  $('naam').addEventListener('input', function () { save('naam', this.value); });
+  $('klas').value = load('klas', '');
+  $('klas').addEventListener('input', function () { save('klas', this.value); });
+  if (!load('startedAt', null)) save('startedAt', Date.now());
+  var EX = APP.mode === 'examen';
+  if (EX) {
+    document.querySelector('#view-rooster .picker').hidden = true;
+    ['btn-check', 'btn-hint', 'btn-sol'].forEach(function (id) { $(id).hidden = true; });
+    $('clue-help').hidden = true;
+    $('btn-reset').textContent = 'Rooster leegmaken';
+  }
+
+  function solvedList() { return load('solved', {}); }
+  function pkey() { return 'p:' + state.sc.id + (Niveau.basis() ? ':basis' : ''); }
+  // Basis: per groep één extra vak uit de oplossing alvast ingevuld
+  function withHelp(sc) {
+    if (!Niveau.basis()) return sc;
+    var extra = [], given = sc.given || [];
+    sc.groups.forEach(function (g, gi) {
+      var order = []; for (var t = sc.times.length - 1; t >= sc.start; t--) order.push(t);
+      if (gi % 2) order.reverse();
+      for (var i = 0; i < order.length; i++) {
+        var t2 = order[i], c = sc.solution[g][t2];
+        if (!c || given.some(function (x) { return x[0] === t2 && x[2] === g; })) continue;
+        extra.push([t2, c, g]); break;
+      }
+    });
+    return Object.assign({}, sc, { given: given.concat(extra) });
+  }
+
+  function openScenario(theme, vi) {
+    state.theme = theme; state.vi = vi;
+    var sc = SETS[theme][vi];
+    if (!sc.solution) {
+      var r = E.solve(sc, sc.clues, sc.extraRules, { max: 1, collect: true });
+      sc.solution = r.solutions[0];
+    }
+    state.sc = withHelp(sc);
+    sc = state.sc;
+    var saved = load(pkey(), null);
+    state.grid = E.emptyGrid(sc);
+    state.hinted = {}; state.hints = 0; state.checks = 0; state.solvedAt = null; state.showSol = false;
+    state.started = Date.now();
+    (sc.given || []).forEach(function (x) { state.grid[x[0]][x[1]].push(x[2]); });
+    if (saved) {
+      saved.cells.forEach(function (x) { if (!isGiven(x[0], x[1], x[2])) state.grid[x[0]][x[1]].push(x[2]); });
+      state.hints = saved.hints || 0; state.hinted = saved.hinted || {}; state.checks = saved.checks || 0;
+      state.started = saved.started || Date.now(); state.solvedAt = saved.solvedAt || null;
+    }
+    state.pen = sc.groups[0];
+    save('last', { theme: theme, vi: vi });
+    $('scenario').value = theme;
+    $('feedback').innerHTML = ''; $('confirm').hidden = true; $('toast').textContent = '';
+    renderAll();
+    if (state.solvedAt) showDone(false);
+  }
+
+  function persist() {
+    var cells = [];
+    state.grid.forEach(function (row, t) { Object.keys(row).forEach(function (c) { row[c].forEach(function (g) { if (!isGiven(t, c, g)) cells.push([t, c, g]); }); }); });
+    save(pkey(), { cells: cells, hints: state.hints, hinted: state.hinted, checks: state.checks, started: state.started, solvedAt: state.solvedAt });
+  }
+  function isGiven(t, c, g) { return (state.sc.given || []).some(function (x) { return x[0] === t && x[1] === c && x[2] === g; }); }
+
+  function renderAll() { renderVariants(); renderIntro(); renderTools(); renderGrid(); renderRules(); renderClues(null); }
+
+  function renderVariants() {
+    var box = $('variants'); box.innerHTML = '';
+    var list = SETS[state.theme], solved = solvedList();
+    if (list.length < 2) return;
+    list.forEach(function (v, i) {
+      var b = document.createElement('button');
+      b.textContent = i + 1; b.setAttribute('aria-pressed', i === state.vi ? 'true' : 'false');
+      b.setAttribute('aria-label', 'Variant ' + (i + 1) + (solved[v.id] ? ' (opgelost)' : ''));
+      if (solved[v.id]) b.className = 'solved';
+      b.addEventListener('click', function () { openScenario(state.theme, i); });
+      box.appendChild(b);
+    });
+  }
+
+  function renderIntro() {
+    var th = THEMES[state.theme], sc = state.sc, list = SETS[state.theme];
+    var title = th.name.replace(/ \(.*\)$/, '') + (list.length > 1 && !EX ? ' · variant ' + (state.vi + 1) : '');
+    $('intro').innerHTML = '';
+    var h = document.createElement('h2'); h.textContent = title;
+    var lv = document.createElement('span'); lv.className = 'lvl'; lv.textContent = th.level;
+    var p = document.createElement('p'); p.textContent = sc.intro + (th.note ? ' ' + th.note : '');
+    if (Niveau.basis()) p.textContent += ' Hulp: bij elke groep staat al één vak extra ingevuld.';
+    if (EX) $('intro').append(h, p); else $('intro').append(lv, h, p);
+  }
+
+  function countPlaced(g) {
+    var n = 0; state.grid.forEach(function (row) { Object.keys(row).forEach(function (c) { if (row[c].indexOf(g) >= 0) n++; }); }); return n;
+  }
+
+  function renderTools() {
+    var box = $('tools'); box.innerHTML = '';
+    var sc = state.sc, need = sc.times.length - sc.start;
+    var lab = document.createElement('span'); lab.className = 'lab'; lab.textContent = 'Groep:'; box.appendChild(lab);
+    sc.groups.forEach(function (g) {
+      var b = document.createElement('button'); b.className = 'pen';
+      var n = countPlaced(g);
+      if (n === need) b.classList.add('full');
+      b.setAttribute('aria-pressed', state.pen === g ? 'true' : 'false');
+      b.innerHTML = '<span class="dot" style="background:var(--g-' + g + ')">' + g + '</span><span class="cnt">' + n + '/' + need + '</span>';
+      b.setAttribute('aria-label', 'Groep ' + g + ', ' + n + ' van ' + need + ' ingepland');
+      b.addEventListener('click', function () { state.pen = g; renderTools(); renderGrid(); renderClues(lastCheck); });
+      box.appendChild(b);
+    });
+  }
+
+  function cols() { return state.sc.cols.concat([state.sc.breakCol]); }
+
+  function renderGrid() {
+    var sc = state.sc, tb = $('rooster'), bc = sc.breakCol.id, open = sc.times.indexOf(sc.breakCol.opens);
+    tb.innerHTML = '';
+    tb.classList.toggle('dim', !!state.pen);
+    var thead = document.createElement('thead'), tr = document.createElement('tr');
+    var th0 = document.createElement('th'); th0.className = 'time'; th0.textContent = 'tijd'; tr.appendChild(th0);
+    cols().forEach(function (c) {
+      var th = document.createElement('th'); th.textContent = c.name; th.scope = 'col';
+      if (c.id === bc) { th.className = 'brk'; th.title = 'Pauze – max ' + sc.breakCol.cap + ' groepen'; th.textContent = c.name + ' (max ' + sc.breakCol.cap + ')'; }
+      tr.appendChild(th);
+    });
+    thead.appendChild(tr); tb.appendChild(thead);
+    var body = document.createElement('tbody');
+    sc.times.forEach(function (time, t) {
+      var row = document.createElement('tr'); if (t < sc.start) row.className = 'pre';
+      var th = document.createElement('th'); th.className = 'time'; th.scope = 'row'; th.textContent = time; row.appendChild(th);
+      cols().forEach(function (c) {
+        var td = document.createElement('td');
+        var grey = E.isGrey(sc, t, c.id);
+        if (grey) td.className = 'grey';
+        else if (c.id === bc) td.className = t < open ? 'closed' : 'brk';
+        var b = document.createElement('button'); b.className = 'cellbtn';
+        var gs = state.showSol ? solGroups(t, c.id) : state.grid[t][c.id];
+        gs.forEach(function (g) {
+          var s = document.createElement('span'); s.className = 'tok'; s.textContent = g;
+          s.style.background = 'var(--g-' + g + ')'; s.style.color = '#fff';
+          if (isGiven(t, c.id, g)) { s.classList.add('given'); s.style.boxShadow = '0 0 0 2px var(--paper), 0 0 0 3.5px var(--g-' + g + ')'; }
+          if (state.hinted[t + '|' + c.id + '|' + g]) s.classList.add('hinted');
+          if (g === state.pen) s.classList.add('on');
+          b.appendChild(s);
+        });
+        b.setAttribute('aria-label', time + ' uur, ' + c.name + (grey ? ', grijs vak' : '') + (gs.length ? ', groep ' + gs.join(' en ') : ', leeg'));
+        b.addEventListener('click', function () { clickCell(t, c.id, td); });
+        td.appendChild(b); row.appendChild(td);
+      });
+      body.appendChild(row);
+    });
+    tb.appendChild(body);
+  }
+  function solGroups(t, c) { var sc = state.sc; return sc.groups.filter(function (g) { return sc.solution[g][t] === c; }); }
+
+  function say(msg, bad) { var el = $('toast'); el.textContent = msg; el.className = 'toast' + (bad ? ' bad' : ''); }
+  function shake(td) { td.classList.remove('shake'); void td.offsetWidth; td.classList.add('shake'); }
+
+  function clickCell(t, c, td) {
+    var sc = state.sc, g = state.pen, bc = sc.breakCol.id;
+    if (APP.locked()) { say('Je hebt het examen ingeleverd. Je kunt niets meer veranderen.', true); return; }
+    if (state.showSol) { say('Je kijkt naar de oplossing. Klik op "Verberg oplossing" om verder te gaan.', true); return; }
+    if (state.solvedAt) { say('Dit rooster is al goed! Kies een andere variant of begin opnieuw.'); return; }
+    var cell = state.grid[t][c];
+    if (E.isGrey(sc, t, c)) { say('In een grijs vak mag geen groep.', true); shake(td); return; }
+    // vaste invulling niet aanpassen
+    if (cell.some(function (x) { return isGiven(t, c, x); }) && (c !== bc || cell.indexOf(g) >= 0)) { say('Dit vak was al ingevuld. Dat mag je niet veranderen.', true); shake(td); return; }
+    if (!g) return;
+    var i = cell.indexOf(g);
+    if (i >= 0) { cell.splice(i, 1); delete state.hinted[t + '|' + c + '|' + g]; say('Groep ' + g + ' weggehaald om ' + sc.times[t] + ' uur.'); }
+    else if (c === bc) {
+      if (cell.length >= sc.breakCol.cap) { say('Er kunnen maximaal ' + sc.breakCol.cap + ' groepen tegelijk ' + (sc.breakCol.prep || 'in') + ' ' + sc.breakCol.label + '.', true); shake(td); return; }
+      cell.push(g); say('Groep ' + g + ' om ' + sc.times[t] + ' uur ' + (sc.breakCol.prep || 'in') + ' ' + sc.breakCol.label + '.');
+    } else {
+      if (cell.length) {
+        var old = cell[0]; cell.length = 0; delete state.hinted[t + '|' + c + '|' + old];
+        say('Groep ' + old + ' vervangen door groep ' + g + '.');
+      } else say('Groep ' + g + ' om ' + sc.times[t] + ' uur bij ' + E.colById(sc, c).name + '.');
+      cell.push(g);
+    }
+    persist(); renderTools(); renderGrid();
+    if (lastCheck) { lastCheck = E.check(sc, state.grid); renderClues(lastCheck); }
+  }
+
+  function renderRules() {
+    var ul = $('rules'); ul.innerHTML = '';
+    E.ruleTexts(state.sc).forEach(function (r) { var li = document.createElement('li'); li.textContent = r; ul.appendChild(li); });
+  }
+
+  var lastCheck = null;
+  function renderClues(res) {
+    var sc = state.sc, box = $('clues'); box.innerHTML = '';
+    sc.groups.forEach(function (g) {
+      var d = document.createElement('div'); d.className = 'cluegroup' + (state.pen === g ? ' on' : '');
+      var h = document.createElement('h3');
+      h.innerHTML = '<span class="tok" style="background:var(--g-' + g + ')">' + g + '</span>Groep ' + g;
+      d.appendChild(h);
+      var ol = document.createElement('ol');
+      (sc.clues[g] || []).forEach(function (k, i) {
+        var li = document.createElement('li'); li.textContent = E.clueText(sc, k);
+        if (res) {
+          var v = res.clues[g + i], s = document.createElement('span');
+          s.className = 'st ' + (v === true ? 'ok' : v === false ? 'bad' : 'open');
+          s.textContent = v === true ? '✓' : v === false ? '✗' : '–';
+          s.setAttribute('aria-label', v === true ? 'klopt' : v === false ? 'klopt niet' : 'nog niet ingevuld');
+          li.appendChild(s);
+        }
+        ol.appendChild(li);
+      });
+      d.appendChild(ol);
+      box.appendChild(d);
+    });
+  }
+
+  // ---------- knoppen ----------
+  $('btn-check').addEventListener('click', function () {
+    if (state.showSol) return;
+    var res = E.check(state.sc, state.grid); lastCheck = res; state.checks++;
+    renderClues(res);
+    var fb = $('feedback'); fb.innerHTML = '';
+    var box = document.createElement('div');
+    var extraBad = (state.sc.extraRules || []).some(function (k, i) { return res.clues['R' + i] === false; });
+    var badClues = Object.keys(res.clues).filter(function (k) { return res.clues[k] === false; }).length;
+    if (res.done) { state.solvedAt = Date.now(); persist(); var sl = solvedList(); sl[state.sc.id] = true; save('solved', sl); renderVariants(); showDone(true); return; }
+    if (res.errors.length || badClues) {
+      box.className = 'feedback bad';
+      var html = '<strong>Er klopt nog iets niet.</strong>';
+      var msgs = res.errors.map(function (e) { return e.msg; });
+      // dubbele meldingen samenvoegen
+      msgs = msgs.filter(function (m, i) { return msgs.indexOf(m) === i; });
+      if (extraBad) msgs.push((state.sc.extraRules || []).map(function (k) { return E.clueText(state.sc, k); }).join(' ') + ' Dat klopt nog niet.');
+      if (badClues) msgs.push(badClues + (badClues === 1 ? ' aanwijzing klopt' : ' aanwijzingen kloppen') + ' niet. Kijk bij de aantekeningen naar de ✗.');
+      box.innerHTML = html + '<ul>' + msgs.map(function (m) { return '<li>' + esc(m) + '</li>'; }).join('') + '</ul>';
+    } else {
+      box.className = 'feedback info';
+      box.innerHTML = '<strong>Tot nu toe geen fouten gevonden.</strong><div>Je hebt ' + res.filled + ' van de ' + res.total + ' vakken ingevuld. Ga zo door.</div>';
+    }
+    fb.appendChild(box); persist();
+  });
+
+  $('btn-hint').addEventListener('click', function () {
+    if (state.showSol || state.solvedAt) return;
+    var sc = state.sc, bc = sc.breakCol.id;
+    // 1) eerst een fout geplaatste groep weghalen, 2) anders een goed vak invullen
+    for (var t = 0; t < sc.times.length; t++) {
+      var row = state.grid[t];
+      var keys = Object.keys(row);
+      for (var j = 0; j < keys.length; j++) {
+        var c = keys[j], cell = row[c];
+        for (var k = 0; k < cell.length; k++) {
+          var g = cell[k];
+          if (sc.solution[g][t] !== c) {
+            cell.splice(k, 1); state.hints++; persist(); renderTools(); renderGrid();
+            say('Hint: groep ' + g + ' hoort om ' + sc.times[t] + ' uur niet bij ' + E.colById(sc, c).name + '. Die heb ik weggehaald.');
+            return;
+          }
+        }
+      }
+    }
+    var empty = [];
+    sc.groups.forEach(function (g) {
+      for (var t2 = sc.start; t2 < sc.times.length; t2++) { var c2 = sc.solution[g][t2]; if (state.grid[t2][c2].indexOf(g) < 0) empty.push([t2, c2, g]); }
+    });
+    if (!empty.length) { say('Je rooster is helemaal ingevuld. Klik op Controleer.'); return; }
+    // voorkeur: groep die nu gekozen is
+    var pick = empty.filter(function (x) { return x[2] === state.pen; });
+    var x = (pick.length ? pick : empty)[Math.floor(Math.random() * (pick.length ? pick.length : empty.length))];
+    state.grid[x[0]][x[1]].push(x[2]); state.hinted[x[0] + '|' + x[1] + '|' + x[2]] = 1; state.hints++;
+    persist(); renderTools(); renderGrid();
+    say('Hint: groep ' + x[2] + ' heeft om ' + sc.times[x[0]] + ' uur ' + E.colById(sc, x[1]).name + '. (gestippeld omrand)');
+    if (lastCheck) { lastCheck = E.check(sc, state.grid); renderClues(lastCheck); }
+  });
+
+  $('btn-reset').addEventListener('click', function () {
+    if (APP.locked()) { say('Je hebt het examen ingeleverd. Je kunt niets meer veranderen.', true); return; }
+    askConfirm('Weet je het zeker? Je ingevulde rooster wordt gewist.', 'Ja, opnieuw beginnen', function () {
+      try { localStorage.removeItem(APP.prefix + pkey()); } catch (e) {}
+      var sl = solvedList(); delete sl[state.sc.id]; save('solved', sl);
+      lastCheck = null; openScenario(state.theme, state.vi);
+      say('Het rooster is leeg gemaakt.');
+    });
+  });
+
+  $('btn-sol').addEventListener('click', function () {
+    if (state.showSol) { state.showSol = false; this.textContent = 'Oplossing (docent)'; renderGrid(); say(''); return; }
+    var btn = this;
+    askConfirm('De oplossing is bedoeld voor de docent of om na te kijken. Wil je hem echt zien?', 'Toon oplossing', function () {
+      state.showSol = true; btn.textContent = 'Verberg oplossing'; renderGrid(); say('Je ziet nu de oplossing. Je eigen rooster is bewaard.');
+    });
+  });
+
+  function askConfirm(text, yes, fn) {
+    var box = $('confirm'); box.innerHTML = ''; box.className = 'confirm'; box.hidden = false;
+    var p = document.createElement('p'); p.textContent = text;
+    var a = document.createElement('div'); a.className = 'actions';
+    var y = document.createElement('button'); y.className = 'btn primary'; y.textContent = yes;
+    var n = document.createElement('button'); n.className = 'btn'; n.textContent = 'Annuleren';
+    y.addEventListener('click', function () { box.hidden = true; fn(); });
+    n.addEventListener('click', function () { box.hidden = true; });
+    a.append(y, n); box.append(p, a); y.focus();
+  }
+
+  function showDone(fresh) {
+    var fb = $('feedback'); fb.innerHTML = '';
+    var mins = Math.max(1, Math.round(((state.solvedAt || Date.now()) - state.started) / 60000));
+    var d = document.createElement('div'); d.className = 'done-card';
+    var naam = $('naam').value.trim();
+    d.innerHTML = '<h2>Top' + (naam ? ', ' + esc(naam) : '') + '! Het rooster klopt.</h2>' +
+      '<dl><dt>Opdracht</dt><dd>' + esc(THEMES[state.theme].name) + (SETS[state.theme].length > 1 ? ' · variant ' + (state.vi + 1) : '') + '</dd>' +
+      '<dt>Tijd</dt><dd>ongeveer ' + mins + ' min</dd>' +
+      '<dt>Hints gebruikt</dt><dd>' + state.hints + '</dd>' +
+      '<dt>Keer gecontroleerd</dt><dd>' + state.checks + '</dd></dl>' +
+      (Niveau.basis()
+        ? '<div><b>Denk na:</b><ol><li>Welke aanwijzing was het makkelijkst? Welke het moeilijkst?</li><li>Wat deed je als je niet verder kwam?</li></ol></div>'
+        : '<div><b>Denk na:</b><ol>' +
+          '<li>Met welke aanwijzing ben je begonnen? Waarom juist die?</li>' +
+          '<li>Welke regel hielp je het meest om fouten te vinden?</li>' +
+          '<li>Waarom is het in een zorginstelling of op een BSO belangrijk dat een rooster goed klopt?</li></ol></div>') +
+      '<p class="hint-line">Laat dit scherm zien aan je docent, of maak een schermafbeelding.</p>';
+    fb.appendChild(d);
+    lastCheck = E.check(state.sc, state.grid); renderClues(lastCheck);
+    if (fresh) d.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'nearest' });
+  }
+
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+
+  function findScenario(id) {
+    var out = null;
+    Object.keys(SETS).forEach(function (th) { SETS[th].forEach(function (v, i) { if (v.id === id) out = [th, i]; }); });
+    return out;
+  }
+  fillThemes();
+  if (EX) {
+    var f = findScenario(APP.exam.rooster) || ['zorg', 0];
+    openScenario(f[0], f[1]);
+  } else {
+    var last = load('last', null);
+    if (last && SETS[last.theme] && SETS[last.theme][last.vi] && !(Niveau.basis() && BASIS_THEMES.indexOf(last.theme) < 0)) openScenario(last.theme, last.vi); else openScenario('bso', 0);
+  }
+
+  // ---------- gegevens voor het resultatenoverzicht ----------
+  window.RoosterAPI = {
+    report: function () {
+      var sc = state.sc, s = E.schedFromGrid(sc, state.grid).sched, good = 0, max = 0, filled = 0;
+      sc.groups.forEach(function (g) {
+        for (var t = sc.start; t < sc.times.length; t++) {
+          if ((sc.given || []).some(function (x) { return x[0] === t && x[2] === g; })) continue;
+          max++;
+          if (s[g][t] !== null) filled++;
+          if (s[g][t] === sc.solution[g][t]) good++;
+        }
+      });
+      // vóór de starttijd ingeplande groepen tellen als fout: haal punten niet weg, wel tonen
+      var cols = sc.cols.concat([sc.breakCol]);
+      var html = '<div class="grid-scroll"><table class="rep-grid"><thead><tr><th>tijd</th>' + cols.map(function (c) { return '<th>' + esc(c.name) + '</th>'; }).join('') + '</tr></thead><tbody>' +
+        sc.times.map(function (time, t) {
+          return '<tr><th>' + time + '</th>' + cols.map(function (c) {
+            var grey = E.isGrey(sc, t, c.id);
+            var gs = state.grid[t][c.id].map(function (g) {
+              var giv = isGiven(t, c.id, g), ok = sc.solution[g][t] === c.id;
+              return '<span class="rg ' + (giv ? 'giv' : ok ? 'ok' : 'bad') + '">' + g + '</span>';
+            }).join(' ');
+            return '<td class="' + (grey ? 'grey' : '') + '">' + gs + '</td>';
+          }).join('') + '</tr>';
+        }).join('') + '</tbody></table></div>';
+      var title = THEMES[state.theme].name.replace(/ \(.*\)$/, '');
+      return { title: title, score: good, max: max, filled: filled, html: html, note: 'Per groep per tijdvak 1 punt (vooraf ingevulde vakken tellen niet mee). Groen = goed, rood = fout, grijs omrand = was al ingevuld.' };
+    },
+    progress: function () { var r = this.report(); return { filled: r.filled, max: r.max }; },
+    refresh: function () { renderGrid(); }
+  };
+})();
+</script>
+<script>/* Oefenexamen Mens & Activiteit – onderdelen: activiteiten beoordelen, kostenoverzicht, objectief/subjectief, overzicht + tabbladen */
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  function load(key, def) { try { var v = localStorage.getItem(APP.prefix + key); return v ? JSON.parse(v) : def; } catch (e) { return def; } }
+  function save(key, val) { try { localStorage.setItem(APP.prefix + key, JSON.stringify(val)); } catch (e) { /* geen opslag */ } }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function el(tag, cls, html) { var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
+  function euro(n) { return '€ ' + n.toFixed(2).replace('.', ','); }
+  function num(s) {
+    if (s == null) return null; s = String(s).replace(/€|\s/g, '');
+    if (!s) return null;
+    if (s.indexOf(',') >= 0) s = s.replace(/\./g, '').replace(',', '.');
+    var n = Number(s); return isFinite(n) ? n : NaN;
+  }
+  function confirmBox(box, text, yes, fn) {
+    box.innerHTML = ''; box.className = 'confirm'; box.hidden = false;
+    var p = el('p', null); p.textContent = text;
+    var a = el('div', 'actions');
+    var y = el('button', 'btn primary'); y.textContent = yes;
+    var n = el('button', 'btn'); n.textContent = 'Annuleren';
+    y.addEventListener('click', function () { box.hidden = true; fn(); });
+    n.addEventListener('click', function () { box.hidden = true; });
+    a.append(y, n); box.append(p, a); y.focus();
+  }
+  var EX = APP.mode === 'examen';
+  function KADER() { return !(window.Niveau && Niveau.basis()); }
+  function NIV() { return KADER() ? 'Kader' : 'Basis'; }
+  function byId(list, id) { for (var i = 0; i < list.length; i++) if (list[i].id === id) return i; return 0; }
+  function setScore(part, key, score, max) { var s = load('scores', {}); s[part] = s[part] || {}; s[part][key] = { score: score, max: max, at: Date.now() }; save('scores', s); }
+
+  // =====================================================================
+  // 1. OBJECTIEF / SUBJECTIEF
+  // =====================================================================
+  var OS_SETS = [
+    {
+      id: 'os-eekhoorn', title: 'Oefenblad 2 – Sandra op BSO de Eekhoorn',
+      intro: 'Sandra Visser is op woensdag stagiaire bij BSO de Eekhoorn. Ze heeft een verslag geschreven van haar eerste stagedag.',
+      items: [
+        ['Mijn naam is Sandra, ik ben bijna 18 jaar en sinds kort stagiaire pedagogisch medewerker.', 'o', 'Naam, leeftijd en functie zijn feiten. Die kun je controleren.'],
+        ['Ik werd vandaag om 7.00 uur ontvangen door Dien en Sharon.', 'o', 'Een tijd en namen zijn feiten.'],
+        ['Dien en Sharon zijn twee leuke medewerkers van BSO de Eekhoorn.', 's', '"Leuke" is de mening van Sandra.'],
+        ['Om half acht werden er vier kinderen gebracht.', 'o', 'De tijd en het aantal kinderen kun je zien en tellen.'],
+        ['Ik heb thee gezet voor de kinderen.', 'o', 'Dit is wat ze gedaan heeft. Iedereen kan dat zien.'],
+        ['Het was al snel tijd om de kinderen naar school te brengen.', 's', '"Al snel" is hoe Sandra de tijd beleefde. Voor iemand anders duurde het misschien lang.'],
+        ['Dien gaf mij een rondleiding door het gebouw en over het speelterrein.', 'o', 'Dit is wat er gebeurde.'],
+        ['Na de rondleiding had ik een gesprek met Dien en Sharon.', 'o', 'Dit is wat er gebeurde.'],
+        ['Ze vroegen aan mij wat ik wilde leren.', 'o', 'Dit is wat ze vroegen. Je kunt het horen.'],
+        ['Tijdens het gesprek dronken we koffie met een lekker koekje.', 's', '"Lekker" is een mening. Een ander vindt het koekje misschien niet lekker.'],
+        ['De afstand tussen de BSO en school is ongeveer 3 minuten lopen.', 'o', 'De afstand kun je meten met een klok.'],
+        ['Ik liep met drie kinderen onder één paraplu en we werden nat.', 'o', 'Dit kun je zien: drie kinderen, één paraplu, natte kleren.'],
+        ['Het bleef de hele middag een beetje regenen.', 'o', 'Dat het regent kun je zien. Je beschrijft het weer.'],
+        ['De kinderen speelden dierenmemory op de computer.', 'o', 'Dit kun je zien.'],
+        ['Ik heb een goede indruk gekregen van BSO de Eekhoorn.', 's', 'Een indruk is een gevoel of mening.']
+      ]
+    },
+    {
+      id: 'os-linde', title: 'Mohammed in verpleeghuis De Linde',
+      intro: 'Mohammed loopt stage in verpleeghuis De Linde. Hij schrijft in het dossier over zijn ochtend met de bewoners.',
+      items: [
+        ['Om 8.00 uur begon mijn dienst op afdeling 2.', 'o', 'Tijd en plaats zijn feiten.'],
+        ['Mevrouw Jansen zat al aangekleed in haar stoel.', 'o', 'Dit kun je zien.'],
+        ['Mevrouw Jansen zag er moe uit.', 's', 'Dit is wat Mohammed denkt. Beter: wat zag hij precies? Bijvoorbeeld: ze gaapte en haar ogen vielen dicht.'],
+        ['Ze at een halve boterham met kaas.', 'o', 'Dit kun je zien en tellen.'],
+        ['Het ontbijt zag er niet lekker uit.', 's', '"Niet lekker" is een mening.'],
+        ['Meneer De Vries is een gezellige man.', 's', '"Gezellig" is een mening over iemand.'],
+        ['Meneer De Vries zei: "Ik heb slecht geslapen."', 'o', 'Dit is letterlijk wat hij zei, tussen aanhalingstekens. Dat is objectief.'],
+        ['Hij had volgens mij pijn.', 's', '"Volgens mij" laat zien dat het een mening is.'],
+        ['Om 10.30 uur hebben we met vijf bewoners gesjoeld.', 'o', 'Tijd en aantal kun je controleren.'],
+        ['Het sjoelen was het leukste moment van de ochtend.', 's', '"Het leukste" is een mening.'],
+        ['Meneer De Vries gooide drie schijven in vak 4.', 'o', 'Dit kun je zien en tellen.'],
+        ['De bewoners hadden het naar hun zin.', 's', 'Dit is een gevoel dat Mohammed invult. Beter: beschrijf wat je zag, bijvoorbeeld: ze lachten.']
+      ]
+    },
+    {
+      id: 'os-lisa', title: 'Observatie van Lisa (7 jaar) op de BSO',
+      intro: 'Je observeert Lisa (7 jaar) op de BSO. Je schrijft op wat je ziet en hoort.',
+      items: [
+        ['Lisa kwam om 14.15 uur binnen met haar moeder.', 'o', 'Tijd en wat er gebeurde zijn feiten.'],
+        ['Ze was verdrietig.', 's', 'Je kunt niet in haar hoofd kijken. Schrijf op wat je ziet.'],
+        ['Ze huilde en hield de hand van haar moeder vast.', 'o', 'Dit kun je zien.'],
+        ['Lisa is een verlegen meisje.', 's', '"Verlegen" is een oordeel over Lisa.'],
+        ['Lisa ging aan tafel zitten en pakte een kleurplaat.', 'o', 'Dit kun je zien.'],
+        ['Ze kleurde heel mooi.', 's', '"Heel mooi" is een mening.'],
+        ['Na tien minuten ging Tim naast haar zitten.', 'o', 'Tijd en wat er gebeurde kun je zien.'],
+        ['Tim is altijd druk.', 's', '"Altijd druk" is een oordeel. Beschrijf liever wat Tim deed.'],
+        ['Lisa zei tegen Tim: "Wil je ook een kleurplaat?"', 'o', 'Letterlijk wat ze zei. Dat is objectief.'],
+        ['Ze hadden het heel gezellig samen.', 's', '"Gezellig" is jouw mening.']
+      ]
+    },
+    {
+      id: 'os-knutsel', title: 'Verslag knutselmiddag in De Linde',
+      intro: 'Noor loopt stage bij de activiteitenbegeleiding van verpleeghuis De Linde. Ze schrijft een verslag van de knutselmiddag.',
+      items: [
+        ['Om 14.00 uur kwamen zes bewoners naar de activiteitenruimte.', 'o', 'Tijd en aantal kun je controleren.'],
+        ['We gingen kerststukjes maken.', 'o', 'Dit is wat er gebeurde.'],
+        ['De activiteitenruimte was heel gezellig versierd.', 's', '"Heel gezellig" is een mening.'],
+        ['Mevrouw Bakker zei: "Dit heb ik vroeger ook altijd gedaan."', 'o', 'Letterlijk wat ze zei, tussen aanhalingstekens.'],
+        ['Mevrouw Bakker vond het een hele leuke middag.', 's', 'Noor weet niet zeker wat mevrouw Bakker vond. Dat vult ze zelf in.'],
+        ['Meneer Smit heeft na tien minuten zijn schaar neergelegd.', 'o', 'Dit kun je zien.'],
+        ['Meneer Smit had geen zin.', 's', 'Dit is een gedachte van Noor. Beter: beschrijf wat hij deed of zei.'],
+        ['Ik heb meneer Smit geholpen met het vasthouden van het groen.', 'o', 'Dit is wat Noor deed.'],
+        ['Het kerststukje van mevrouw De Groot was het mooiste.', 's', '"Het mooiste" is een mening.'],
+        ['Om 15.30 uur hebben we samen de tafels opgeruimd.', 'o', 'Tijd en wat er gebeurde zijn feiten.'],
+        ['Ik ben trots op wat we gemaakt hebben.', 's', 'Trots is een gevoel.'],
+        ['Vijf van de zes bewoners namen hun kerststukje mee naar hun kamer.', 'o', 'Dit kun je tellen.']
+      ]
+    },
+    {
+      id: 'os-kees', title: 'Observatie van Kees op de dagbesteding',
+      intro: 'Je loopt stage bij dagbesteding De Brug. Je observeert Kees (45 jaar) tijdens het koken en schrijft op wat je ziet en hoort.',
+      items: [
+        ['Kees kwam om 9.15 uur binnen.', 'o', 'Een tijd is een feit.'],
+        ['Hij was in een slecht humeur.', 's', 'Je kunt niet in zijn hoofd kijken. Beschrijf wat je zag.'],
+        ['Hij gaf de begeleider geen hand en ging meteen zitten.', 'o', 'Dit kun je zien.'],
+        ['Kees sneed vier uien in kleine stukjes.', 'o', 'Dit kun je zien en tellen.'],
+        ['Hij is heel handig in de keuken.', 's', '"Heel handig" is een oordeel.'],
+        ['Hij vroeg twee keer: "Hoe laat gaan we eten?"', 'o', 'Letterlijk wat hij vroeg, en hoe vaak.'],
+        ['Kees had waarschijnlijk honger.', 's', '"Waarschijnlijk" laat zien dat het een gok is.'],
+        ['De soep was heerlijk.', 's', '"Heerlijk" is een mening.'],
+        ['Om 12.00 uur at Kees twee kommen soep.', 'o', 'Tijd en aantal kun je zien.'],
+        ['Na het eten lachte Kees en zei: "Lekker!"', 'o', 'Dit kun je zien en horen. "Lekker" is hier wat Kees zelf zei.']
+      ]
+    },
+    {
+      id: 'os-boerderij', title: 'Stageverslag zorgboerderij De Werkbij',
+      intro: 'Daan loopt stage op zorgboerderij De Werkbij. Hij schrijft een verslag van zijn stagedag met een groep kinderen.',
+      items: [
+        ['Ik begon om 8.30 uur met het voeren van de geiten.', 'o', 'Tijd en wat hij deed zijn feiten.'],
+        ['De geiten zijn de leukste dieren van de boerderij.', 's', '"De leukste" is een mening.'],
+        ['Om 10.00 uur kwam een groep van twaalf kinderen.', 'o', 'Tijd en aantal kun je controleren.'],
+        ['De kinderen waren erg enthousiast.', 's', 'Dit is een oordeel. Beter: wat zag je? Bijvoorbeeld: ze renden naar het hok.'],
+        ['Twee kinderen durfden de kippen niet te aaien.', 'o', 'Dit kun je zien: ze aaiden de kippen niet.'],
+        ['Sem zei: "Ik vind kippen eng."', 'o', 'Letterlijk wat Sem zei.'],
+        ['Het was een drukke ochtend.', 's', '"Druk" is hoe Daan het beleefde.'],
+        ['We hebben samen 23 eieren geraapt.', 'o', 'Dit kun je tellen.'],
+        ['Het regende om 11.00 uur.', 'o', 'Het weer op een tijdstip kun je zien.'],
+        ['Ik denk dat de kinderen veel geleerd hebben.', 's', '"Ik denk" laat zien dat het een mening is.'],
+        ['Om 12.00 uur gingen de kinderen met de bus terug naar school.', 'o', 'Tijd en wat er gebeurde zijn feiten.']
+      ]
+    }
+  ];
+
+  var OS = { set: 0 };
+  function renderOS() {
+    var root = $('view-objectief'); root.innerHTML = '';
+    if (EX) OS.set = byId(OS_SETS, APP.exam.objectief);
+    var set = OS_SETS[OS.set], L = APP.locked();
+    var st = load('os:' + set.id, {});
+    var head = el('div', 'part-head');
+    head.appendChild(el('div', 'ttl', '<span class="eyebrow">Onderdeel 4</span><h2>Objectief of subjectief</h2>'));
+    var pick = el('div', 'variants'); pick.setAttribute('role', 'group'); pick.setAttribute('aria-label', 'Oefenblad');
+    OS_SETS.forEach(function (s, i) {
+      var b = el('button'); b.textContent = i + 1; b.setAttribute('aria-pressed', i === OS.set ? 'true' : 'false'); b.title = s.title;
+      b.addEventListener('click', function () { OS.set = i; save('os:last', i); renderOS(); });
+      pick.appendChild(b);
+    });
+    if (!EX) head.appendChild(pick);
+    root.appendChild(head);
+
+    var intro = el('section', 'intro');
+    intro.innerHTML = '<h3>' + esc(set.title) + '</h3><p>' + esc(set.intro) + '</p>' +
+      '<p><b>Objectief</b> = wat je ziet, hoort, meet of telt (een feit). <b>Subjectief</b> = een mening, gevoel of oordeel.</p>' +
+      '<p>Kies per zin: objectief of subjectief.' + (KADER() ? ' <b>Kies je subjectief?</b> Schrijf de zin dan opnieuw, maar nu objectief: wat zie, hoor of tel je precies?' : '') + '</p>';
+    root.appendChild(intro);
+
+    var panel = el('section', 'panel');
+    var scroll = el('div', 'grid-scroll');
+    var tbl = el('table', 'os-table');
+    tbl.innerHTML = '<thead><tr><th class="left">Zin</th><th>objectief</th><th>subjectief</th></tr></thead>';
+    var tb = el('tbody');
+    set.items.forEach(function (it, i) {
+      var tr = el('tr'); tr.id = 'os-row-' + i;
+      var td = el('td', 'left'); td.innerHTML = '<span class="nr">' + (i + 1) + '</span> ' + esc(it[0]);
+      var rw = el('div', 'rewrite'); rw.id = 'os-rw-' + i;
+      rw.innerHTML = '<label for="os-rwi-' + i + '">Schrijf deze zin objectief</label><input type="text" class="in" id="os-rwi-' + i + '" value="' + esc(st['r' + i] || '') + '" placeholder="Wat zie, hoor of tel je precies?"' + (L ? ' readonly' : '') + '>';
+      rw.hidden = !(KADER() && st[i] === 's');
+      rw.querySelector('input').addEventListener('input', function () { st['r' + i] = this.value; save('os:' + set.id, st); });
+      td.appendChild(rw);
+      var fb = el('div', 'os-fb'); fb.id = 'os-fb-' + i; td.appendChild(fb);
+      tr.appendChild(td);
+      ['o', 's'].forEach(function (v) {
+        var c = el('td', 'pick');
+        var id = 'os-' + set.id + '-' + i + '-' + v;
+        c.innerHTML = '<input type="radio" name="os-' + i + '" id="' + id + '" value="' + v + '"' + (st[i] === v ? ' checked' : '') + (L ? ' disabled' : '') + '><label for="' + id + '" class="box" aria-label="Zin ' + (i + 1) + ' ' + (v === 'o' ? 'objectief' : 'subjectief') + '">✕</label>';
+        c.querySelector('input').addEventListener('change', function () { st[i] = v; save('os:' + set.id, st); $('os-rw-' + i).hidden = !(KADER() && v === 's'); });
+        tr.appendChild(c);
+      });
+      tb.appendChild(tr);
+    });
+    tbl.appendChild(tb); scroll.appendChild(tbl); panel.appendChild(scroll);
+
+    var actions = el('div', 'actions');
+    var bc = el('button', 'btn primary'); bc.textContent = 'Controleer';
+    var br = el('button', 'btn'); br.textContent = EX ? 'Wis mijn antwoorden' : 'Opnieuw beginnen';
+    if (!EX) actions.append(bc);
+    if (!L) actions.append(br);
+    panel.appendChild(actions);
+    if (L) panel.appendChild(el('div', 'lock-note', 'Je hebt ingeleverd. Je antwoorden staan vast.'));
+    var conf = el('div'); conf.hidden = true; panel.appendChild(conf);
+    var res = el('div'); res.setAttribute('aria-live', 'polite'); panel.appendChild(res);
+    root.appendChild(panel);
+
+    bc.addEventListener('click', function () {
+      var good = 0, open = 0;
+      set.items.forEach(function (it, i) {
+        var row = $('os-row-' + i), fb = $('os-fb-' + i);
+        row.classList.remove('ok', 'bad');
+        if (!st[i]) { open++; fb.innerHTML = ''; return; }
+        if (st[i] === it[1]) { good++; row.classList.add('ok'); fb.innerHTML = '<span class="st ok">✓</span> ' + esc(it[2]); }
+        else { row.classList.add('bad'); fb.innerHTML = '<span class="st bad">✗</span> Kijk nog eens goed. Is dit een feit of een mening?'; }
+      });
+      var n = set.items.length;
+      var noRw = KADER() ? set.items.filter(function (it, i) { return st[i] === 's' && !(st['r' + i] || '').trim(); }).length : 0;
+      res.className = 'feedback ' + (good === n && !noRw ? 'ok' : 'info');
+      res.innerHTML = '<strong>' + good + ' van de ' + n + ' goed.</strong>' + (open ? ' Je hebt nog ' + open + ' zin(nen) niet ingevuld.' : '') +
+        (good === n ? ' Goed gedaan!' : ' Bij een fout zie je alleen een ✗. Denk zelf na en verbeter het.') +
+        (noRw ? ' Je moet nog ' + noRw + ' subjectieve zin(nen) objectief opschrijven.' : '');
+      setScore('objectief', set.id, good, n);
+    });
+    br.addEventListener('click', function () {
+      confirmBox(conf, 'Je antwoorden bij dit oefenblad worden gewist.', 'Ja, wissen', function () { save('os:' + set.id, {}); renderOS(); });
+    });
+  }
+
+  // =====================================================================
+  // 2. ACTIVITEITEN BEOORDELEN
+  // =====================================================================
+  var ACTS = {
+    memory: { name: 'Jonge dierenmemory', desc: 'Leg alle kaartjes met de afbeelding naar beneden op tafel. Alle spelers proberen zo veel mogelijk 2 dezelfde jonge dieren bij elkaar te zoeken.', duur: '15 tot 20 minuten', spelers: '2 – 4', leeftijd: '3 – 5 jaar', icon: 'cards' },
+    landleven: { name: 'Landleven (computerspel)', desc: 'In dit computerspel kun je leren hoe je boer moet worden. Zorg goed voor de dieren en planten van de boerderij, dan verdien je veel punten.', duur: 'ongeveer 15 minuten', spelers: '1', leeftijd: '7+', icon: 'screen' },
+    koe: { name: 'Koe knutselen', desc: 'Maak van vouwblaadjes een koe. Knip vlekken uit een andere kleur papier en plak ze op jouw koe.', duur: 'ongeveer 20 minuten', spelers: 'onbeperkt', leeftijd: '6+', icon: 'scissors' },
+    kralen: { name: 'Strijkkralen', desc: 'Bedenk zelf een leuk patroon van strijkkralen. In de kleine bakjes zitten kralen in verschillende kleuren. Het ontwerp wordt later door de begeleider gestreken.', duur: 'ongeveer 20 minuten', spelers: 'onbeperkt', leeftijd: '5+', icon: 'beads' },
+    boeket: { name: 'Veldboeketje samenstellen', desc: 'Op het grasveld van de zorgboerderij zijn wilde bloemen ingezaaid. Die bloemen mogen worden geplukt. Wie maakt het mooiste veldboeketje? Natuurlijk mag het boeket mee naar huis.', duur: 'ongeveer 20 minuten', spelers: 'onbeperkt', leeftijd: '5+', icon: 'flower' },
+    twister: { name: 'Twister', desc: 'Een gezelschapsspel waarbij een doek met vakken hoort. Elk vak staat voor een lichaamsdeel. De spelleider roept op welke kleur je je linkerhand, rechterhand, linkervoet of rechtervoet moet zetten. Als je omvalt ben je af.', duur: '± 10 minuten, kan een aantal keren na elkaar', spelers: '2 – 4', leeftijd: '6+', icon: 'dots' },
+    kegel: { name: 'Houten kegelspel', desc: 'Wie kan in één keer alle kegels omgooien met de bal? Spel voor binnen en buiten.', duur: 'ongeveer 15 minuten, kan vaker na elkaar', spelers: '2 – 4', leeftijd: '3+', icon: 'pins' },
+    ballon: { name: 'Een ballon scheren', desc: 'Blaas een ballon op en smeer de ballon in met scheerschuim. Probeer met een (wegwerp)scheermesje de ballon te scheren zonder de ballon te laten knappen.', duur: '10 minuten', spelers: '1 of meer', leeftijd: '10+', icon: 'balloon' },
+    quiz: { name: 'Muziekquiz met oude liedjes', desc: 'De begeleider laat liedjes van vroeger horen, bijvoorbeeld van Johnny Jordaan en Willeke Alberti. Wie weet de titel? Daarna zingen jullie samen het refrein.', duur: 'ongeveer 30 minuten', spelers: '2 – 10', leeftijd: 'volwassenen', icon: 'note' },
+    foto: { name: 'Fotoboek "Gouda vroeger"', desc: 'Bekijk samen een groot fotoboek met oude foto\'s van de stad: de markt, de kaaswaag en oude winkels. Wie herkent iets? Vertel erover.', duur: '20 tot 30 minuten', spelers: 'onbeperkt', leeftijd: 'volwassenen', icon: 'photo' },
+    vroeger: { name: 'Wat is dit? Spullen van vroeger', desc: 'Op tafel liggen voorwerpen van vroeger, zoals een wasbord, een koffiemolen en een strijkijzer. Raad wat het is en vertel hoe je het vroeger gebruikte.', duur: 'ongeveer 30 minuten', spelers: 'onbeperkt', leeftijd: 'volwassenen', icon: 'box' },
+    puzzel: { name: 'Legpuzzel van 1000 stukjes', desc: 'Maak een grote legpuzzel van 1000 stukjes met een plaatje van een molen.', duur: '2 tot 3 uur', spelers: '1 – 2', leeftijd: '12+', icon: 'puzzle' },
+    speur: { name: 'Speurtocht in het park', desc: 'In teams zoeken de kinderen met een kaart naar opdrachten die in het park verstopt zijn. Bij elke opdracht moet het team samen een vraag oplossen.', duur: 'ongeveer 30 minuten', spelers: '4 – 12 (in teams)', leeftijd: '8+', icon: 'map' },
+    water: { name: 'Waterestafette', desc: 'Twee teams vullen om de beurt een beker met water en rennen naar een emmer aan de overkant. Welk team heeft als eerste de emmer vol?', duur: 'ongeveer 30 minuten', spelers: '2 teams van 4 of meer', leeftijd: '7+', icon: 'drop' },
+    blind: { name: 'Blind parcours', desc: 'Eén kind is geblinddoekt. Een teamgenoot leidt het kind met alleen zijn stem door een parcours met pionnen en hoepels. Daarna wisselen jullie.', duur: '20 tot 30 minuten', spelers: '6 – 12 (in tweetallen)', leeftijd: '9+', icon: 'eye' },
+    lego: { name: 'Een toren van legoblokjes', desc: 'Wie bouwt samen met zijn of haar groepje in 20 minuten de hoogste toren? Zorg er wel voor dat jullie toren stevig staat. Veel succes.', duur: '20 minuten', spelers: 'onbeperkt', leeftijd: '4+', icon: 'blocks' }
+  };
+  var ICONS = {
+    cards: '<rect x="8" y="12" width="20" height="26" rx="3"/><rect x="20" y="8" width="20" height="26" rx="3"/>',
+    screen: '<rect x="6" y="9" width="36" height="24" rx="3"/><path d="M18 40h12M24 33v7"/>',
+    scissors: '<circle cx="14" cy="34" r="5"/><circle cx="14" cy="14" r="5"/><path d="M18 17l22 15M18 31l22-15"/>',
+    beads: '<circle cx="12" cy="12" r="4"/><circle cx="24" cy="12" r="4"/><circle cx="36" cy="12" r="4"/><circle cx="12" cy="24" r="4"/><circle cx="24" cy="24" r="4"/><circle cx="36" cy="24" r="4"/><circle cx="12" cy="36" r="4"/><circle cx="24" cy="36" r="4"/><circle cx="36" cy="36" r="4"/>',
+    flower: '<circle cx="24" cy="16" r="4"/><circle cx="17" cy="12" r="4"/><circle cx="31" cy="12" r="4"/><circle cx="19" cy="21" r="4"/><circle cx="29" cy="21" r="4"/><path d="M24 22v20M24 32c-5 0-8-3-9-6M24 36c5 0 8-3 9-6"/>',
+    dots: '<circle cx="12" cy="12" r="5"/><circle cx="24" cy="12" r="5"/><circle cx="36" cy="12" r="5"/><circle cx="12" cy="24" r="5"/><circle cx="24" cy="24" r="5"/><circle cx="36" cy="24" r="5"/><circle cx="12" cy="36" r="5"/><circle cx="24" cy="36" r="5"/><circle cx="36" cy="36" r="5"/>',
+    pins: '<path d="M12 40c-3 0-3-8 0-14-2-4-1-8 0-10 1 2 2 6 0 10 3 6 3 14 0 14zM24 40c-3 0-3-8 0-14-2-4-1-8 0-10 1 2 2 6 0 10 3 6 3 14 0 14zM36 40c-3 0-3-8 0-14-2-4-1-8 0-10 1 2 2 6 0 10 3 6 3 14 0 14z"/>',
+    balloon: '<ellipse cx="24" cy="18" rx="11" ry="13"/><path d="M24 31l-2 3h4zM24 34c0 4-4 5-2 10"/>',
+    note: '<path d="M18 36V12l20-4v24"/><circle cx="14" cy="36" r="5"/><circle cx="34" cy="32" r="5"/>',
+    photo: '<rect x="6" y="10" width="36" height="28" rx="3"/><circle cx="17" cy="20" r="4"/><path d="M8 36l12-10 8 6 6-4 8 7"/>',
+    box: '<path d="M8 18l16-8 16 8v18l-16 8-16-8z"/><path d="M8 18l16 8 16-8M24 26v18"/>',
+    puzzle: '<path d="M8 8h12a4 4 0 1 1 8 0h12v12a4 4 0 1 0 0 8v12H28a4 4 0 1 0-8 0H8V28a4 4 0 1 1 0-8z"/>',
+    map: '<path d="M6 12l11-4 14 4 11-4v28l-11 4-14-4-11 4z"/><path d="M17 8v28M31 12v28"/>',
+    drop: '<path d="M24 6c8 12 13 18 13 25a13 13 0 0 1-26 0c0-7 5-13 13-25z"/>',
+    eye: '<path d="M4 24c6-9 13-13 20-13s14 4 20 13c-6 9-13 13-20 13S10 33 4 24z"/><circle cx="24" cy="24" r="6"/><path d="M8 8l32 32"/>',
+    blocks: '<rect x="8" y="30" width="32" height="10" rx="1"/><rect x="12" y="20" width="24" height="10" rx="1"/><rect x="16" y="10" width="16" height="10" rx="1"/>'
+  };
+  var CASES = [
+    {
+      id: 'werkbij', title: 'Verjaardag op zorgboerderij De Werkbij',
+      intro: 'Eline (6 jaar) gaat haar verjaardag vieren op zorgboerderij De Werkbij. In totaal komen er twaalf kinderen van 6 jaar op het verjaardagsfeestje. Jouw stagebegeleider vraagt of je activiteiten wilt uitzoeken waarbij de <b>fijne motoriek</b> en de <b>creativiteit</b> gestimuleerd worden.',
+      intro2: 'Er wordt steeds in een groepje van <b>vier kinderen</b> een activiteit gedaan en na <b>ongeveer 20 minuten</b> wordt er gewisseld van activiteit.',
+      reasons: [
+        ['leeftijd_ok', 'Past bij de leeftijd (6 jaar)'], ['leeftijd_nok', 'Past niet bij de leeftijd'],
+        ['spelers_ok', 'Kan met een groepje van 4'], ['spelers_nok', 'Kan niet met een groepje van 4'],
+        ['duur_ok', 'Duurt ongeveer 20 minuten'], ['duur_nok', 'Duurt te kort'],
+        ['fijn_ok', 'Stimuleert de fijne motoriek'], ['fijn_nok', 'Stimuleert de fijne motoriek niet'],
+        ['creatief_ok', 'Stimuleert de creativiteit'], ['creatief_nok', 'Stimuleert de creativiteit niet'],
+        ['onveilig', 'Niet veilig voor deze kinderen']
+      ],
+      answers: {
+        memory: ['n', ['leeftijd_nok', 'creatief_nok', 'fijn_nok'], 'Memory is voor kinderen van 3 tot 5 jaar. Je zoekt plaatjes; je maakt zelf niets.'],
+        landleven: ['n', ['spelers_nok', 'leeftijd_nok', 'creatief_nok', 'fijn_nok'], 'Er kan maar 1 kind tegelijk spelen en het spel is pas vanaf 7 jaar.'],
+        koe: ['j', ['leeftijd_ok', 'spelers_ok', 'duur_ok', 'fijn_ok', 'creatief_ok'], 'Knippen, vouwen en plakken is fijne motoriek. Je maakt je eigen koe: creatief.'],
+        kralen: ['j', ['leeftijd_ok', 'spelers_ok', 'duur_ok', 'fijn_ok', 'creatief_ok'], 'Kleine kralen pakken is fijne motoriek. Zelf een patroon bedenken is creatief. Let op: de begeleider strijkt.'],
+        boeket: ['j', ['leeftijd_ok', 'spelers_ok', 'duur_ok', 'fijn_ok', 'creatief_ok'], 'Bloemen plukken en schikken is fijne motoriek. Zelf een mooi boeket maken is creatief.'],
+        twister: ['n', ['fijn_nok', 'creatief_nok', 'duur_nok'], 'Bij Twister gebruik je je hele lijf (grove motoriek). Je maakt niets zelf.'],
+        kegel: ['n', ['fijn_nok', 'creatief_nok'], 'Kegelen is grove motoriek en je maakt niets zelf.'],
+        ballon: ['n', ['leeftijd_nok', 'onveilig', 'duur_nok', 'creatief_nok'], 'Pas vanaf 10 jaar en een scheermesje is niet veilig voor kinderen van 6.'],
+        lego: ['j', ['leeftijd_ok', 'spelers_ok', 'duur_ok', 'fijn_ok', 'creatief_ok'], 'Blokjes op elkaar zetten is fijne motoriek. Samen een toren bedenken is creatief.']
+      }
+    },
+    {
+      id: 'regen', title: 'Regenmiddag op BSO De Speeltuin',
+      intro: 'Het regent de hele middag. Op BSO De Speeltuin zijn vier kinderen van 7 jaar. Je stagebegeleider vraagt of je <b>binnen</b> activiteiten wilt uitzoeken waarbij de kinderen veel <b>bewegen</b> (grove motoriek).',
+      intro2: 'De vier kinderen doen alles samen. Elke activiteit duurt ongeveer <b>10 tot 15 minuten</b>, daarna gaan ze iets anders doen.',
+      reasons: [
+        ['leeftijd_ok', 'Past bij de leeftijd (7 jaar)'], ['leeftijd_nok', 'Past niet bij de leeftijd'],
+        ['spelers_ok', 'Kan met 4 kinderen samen'], ['spelers_nok', 'Kan niet met 4 kinderen samen'],
+        ['duur_ok', 'Duurt 10 tot 15 minuten'], ['duur_nok', 'Duurt te lang'],
+        ['beweeg_ok', 'De kinderen bewegen veel'], ['beweeg_nok', 'De kinderen bewegen weinig'],
+        ['binnen_ok', 'Kan binnen'], ['binnen_nok', 'Moet buiten (het regent)'],
+        ['onveilig', 'Niet veilig voor deze kinderen']
+      ],
+      answers: {
+        memory: ['n', ['leeftijd_nok', 'beweeg_nok'], 'Memory is voor 3 tot 5 jaar en je zit stil aan tafel.'],
+        landleven: ['n', ['spelers_nok', 'beweeg_nok'], 'Er speelt maar 1 kind en je zit stil achter de computer.'],
+        koe: ['n', ['beweeg_nok', 'duur_nok'], 'Knutselen is fijne motoriek; je zit stil. Het duurt ook 20 minuten.'],
+        kralen: ['n', ['beweeg_nok', 'duur_nok'], 'Je zit stil aan tafel en het duurt 20 minuten.'],
+        boeket: ['n', ['binnen_nok', 'duur_nok'], 'De bloemen staan buiten en het regent. Het duurt ook 20 minuten.'],
+        twister: ['j', ['leeftijd_ok', 'spelers_ok', 'duur_ok', 'beweeg_ok', 'binnen_ok'], 'Je beweegt met je hele lijf, het kan binnen en past bij 4 kinderen van 7.'],
+        kegel: ['j', ['leeftijd_ok', 'spelers_ok', 'duur_ok', 'beweeg_ok', 'binnen_ok'], 'Gooien is bewegen, het spel kan binnen en duurt ongeveer 15 minuten.'],
+        ballon: ['n', ['leeftijd_nok', 'onveilig', 'beweeg_nok'], 'Pas vanaf 10 jaar en een scheermesje is niet veilig.'],
+        lego: ['n', ['beweeg_nok', 'duur_nok'], 'Bouwen is fijne motoriek, je beweegt weinig. Het duurt 20 minuten.']
+      }
+    },
+    {
+      id: 'dementie', title: 'Ochtend op de afdeling dementie in De Linde',
+      acts: ['quiz', 'foto', 'vroeger', 'puzzel', 'twister', 'landleven', 'memory', 'kegel', 'lego'],
+      intro: 'Je loopt stage in verpleeghuis De Linde op een afdeling voor ouderen met <b>dementie</b>. De activiteitenbegeleider vraagt of je activiteiten wilt uitzoeken die helpen om <b>herinneringen op te halen</b>.',
+      intro2: 'Er doen <b>zes bewoners</b> mee. Een paar bewoners zitten in een rolstoel, dus de activiteit moet <b>zittend</b> kunnen. Elke activiteit duurt ongeveer <b>30 minuten</b>.',
+      reasons: [
+        ['doel_ok', 'Past bij ouderen met dementie'], ['doel_nok', 'Past niet bij ouderen met dementie'],
+        ['groep_ok', 'Kan met een groep van 6'], ['groep_nok', 'Kan niet met een groep van 6'],
+        ['duur_ok', 'Duurt ongeveer 30 minuten'], ['duur_nok', 'Duurt te kort of te lang'],
+        ['geheugen_ok', 'Helpt om herinneringen op te halen'], ['geheugen_nok', 'Helpt niet om herinneringen op te halen'],
+        ['zit_ok', 'Kan zittend'], ['zit_nok', 'Je moet staan of bewegen'],
+        ['onveilig', 'Niet veilig voor deze bewoners']
+      ],
+      answers: {
+        quiz: ['j', ['doel_ok', 'groep_ok', 'duur_ok', 'geheugen_ok', 'zit_ok'], 'Oude liedjes roepen herinneringen op. Samen zingen kan zittend met de hele groep.'],
+        foto: ['j', ['doel_ok', 'groep_ok', 'duur_ok', 'geheugen_ok', 'zit_ok'], 'Foto\'s van vroeger helpen om herinneringen op te halen en erover te praten.'],
+        vroeger: ['j', ['doel_ok', 'groep_ok', 'duur_ok', 'geheugen_ok', 'zit_ok'], 'Voorwerpen van vroeger kun je vasthouden en herkennen. Dat roept herinneringen op.'],
+        puzzel: ['n', ['doel_nok', 'groep_nok', 'duur_nok', 'geheugen_nok'], '1000 stukjes is te moeilijk, het duurt uren en het kan maar met 1 of 2 personen.'],
+        twister: ['n', ['doel_nok', 'zit_nok', 'onveilig', 'groep_nok', 'geheugen_nok'], 'Je moet staan en buigen. Bewoners kunnen vallen. Het kan ook maar met 2 tot 4 spelers.'],
+        landleven: ['n', ['groep_nok', 'geheugen_nok', 'doel_nok'], 'Er kan maar 1 persoon spelen en een computerspel helpt niet om herinneringen op te halen.'],
+        memory: ['n', ['doel_nok', 'groep_nok'], 'Dit is een spel voor kinderen van 3 tot 5 jaar, met 2 tot 4 spelers.'],
+        kegel: ['n', ['zit_nok', 'groep_nok', 'geheugen_nok'], 'Je moet staan en gooien, met maar 2 tot 4 spelers. Het helpt niet bij herinneringen.'],
+        lego: ['n', ['doel_nok', 'geheugen_nok'], 'Een toren bouwen is een kinderspel. Het helpt niet om herinneringen op te halen.']
+      }
+    },
+    {
+      id: 'buiten', title: 'Buitenspeelmiddag BSO De Speeltuin',
+      acts: ['speur', 'water', 'blind', 'kralen', 'landleven', 'ballon', 'boeket', 'kegel', 'twister'],
+      intro: 'Het is mooi weer. Op BSO De Speeltuin zijn acht kinderen van <b>9 en 10 jaar</b>. Je stagebegeleider vraagt of je activiteiten wilt uitzoeken waarbij de kinderen <b>buiten</b> spelen en moeten <b>samenwerken</b>.',
+      intro2: 'De <b>acht kinderen</b> doen alles samen. Elke activiteit duurt ongeveer <b>30 minuten</b>.',
+      reasons: [
+        ['leeftijd_ok', 'Past bij de leeftijd (9 en 10 jaar)'], ['leeftijd_nok', 'Past niet bij de leeftijd'],
+        ['groep_ok', 'Kan met 8 kinderen samen'], ['groep_nok', 'Kan niet met 8 kinderen samen'],
+        ['duur_ok', 'Duurt ongeveer 30 minuten'], ['duur_nok', 'Duurt te kort'],
+        ['samen_ok', 'De kinderen moeten samenwerken'], ['samen_nok', 'De kinderen werken niet samen'],
+        ['buiten_ok', 'Kan buiten'], ['buiten_nok', 'Moet binnen'],
+        ['onveilig', 'Niet veilig voor deze kinderen']
+      ],
+      answers: {
+        speur: ['j', ['leeftijd_ok', 'groep_ok', 'duur_ok', 'samen_ok', 'buiten_ok'], 'In teams samen opdrachten oplossen in het park: buiten en samenwerken.'],
+        water: ['j', ['leeftijd_ok', 'groep_ok', 'duur_ok', 'samen_ok', 'buiten_ok'], 'Een teamspel buiten. Het team moet samen de emmer vullen.'],
+        blind: ['j', ['leeftijd_ok', 'groep_ok', 'duur_ok', 'samen_ok', 'buiten_ok'], 'Je moet je teamgenoot vertrouwen en goed samenwerken. Het parcours kan buiten.'],
+        kralen: ['n', ['samen_nok', 'buiten_nok', 'duur_nok'], 'Ieder kind werkt alleen aan tafel binnen. Het duurt ook maar 20 minuten.'],
+        landleven: ['n', ['groep_nok', 'samen_nok', 'buiten_nok'], 'Er kan maar 1 kind spelen, binnen achter de computer.'],
+        ballon: ['n', ['samen_nok', 'duur_nok'], 'Iedereen scheert zijn eigen ballon en het duurt maar 10 minuten.'],
+        boeket: ['n', ['samen_nok', 'duur_nok'], 'Ieder kind maakt een eigen boeket. Het duurt 20 minuten.'],
+        kegel: ['n', ['groep_nok', 'duur_nok', 'samen_nok'], 'Het kan met 2 tot 4 spelers en je speelt tegen elkaar, niet samen.'],
+        twister: ['n', ['groep_nok', 'duur_nok', 'samen_nok'], 'Het kan met 2 tot 4 spelers, duurt 10 minuten en je speelt tegen elkaar.']
+      }
+    }
+  ];
+  var ACT_ORDER = ['memory', 'landleven', 'koe', 'kralen', 'boeket', 'twister', 'kegel', 'ballon', 'lego'];
+  var AB = { ci: 0 };
+
+  function renderAB() {
+    var root = $('view-beoordelen'); root.innerHTML = '';
+    if (EX) AB.ci = byId(CASES, APP.exam.beoordelen);
+    var cs = CASES[AB.ci], L = APP.locked();
+    var st = load('ab:' + cs.id, {});
+    var head = el('div', 'part-head');
+    head.appendChild(el('div', 'ttl', '<span class="eyebrow">Onderdeel 2</span><h2>Activiteiten beoordelen</h2>'));
+    var pick = el('div', 'variants'); pick.setAttribute('role', 'group'); pick.setAttribute('aria-label', 'Casus');
+    CASES.forEach(function (c, i) {
+      var b = el('button'); b.textContent = i + 1; b.title = c.title; b.setAttribute('aria-pressed', i === AB.ci ? 'true' : 'false');
+      b.addEventListener('click', function () { AB.ci = i; save('ab:last', i); renderAB(); });
+      pick.appendChild(b);
+    });
+    if (!EX) head.appendChild(pick);
+    root.appendChild(head);
+
+    var intro = el('section', 'intro');
+    intro.innerHTML = '<h3>' + esc(cs.title) + '</h3><p>' + cs.intro + '</p><p>' + cs.intro2 + '</p>' +
+      '<p><b>Opdracht:</b> kies bij elke activiteit <b>geschikt</b> of <b>ongeschikt</b>. Kies daarna <b>' + (KADER() ? 'twee redenen' : 'één reden') + '</b> waarom.</p>';
+    root.appendChild(intro);
+
+    var list = el('div', 'act-list');
+    (cs.acts || ACT_ORDER).forEach(function (aid) {
+      var a = ACTS[aid], s = st[aid] || { k: null, r: [] }, need = KADER() ? 2 : 1;
+      if (s.r.length > need) s.r = s.r.slice(0, need);
+      var card = el('article', 'act'); card.id = 'act-' + aid;
+      card.innerHTML =
+        '<div class="act-top"><svg class="act-ic" viewBox="0 0 48 48" aria-hidden="true">' + ICONS[a.icon] + '</svg>' +
+        '<div class="act-txt"><h3>' + esc(a.name) + '</h3><p>' + esc(a.desc) + '</p></div></div>' +
+        '<dl class="act-facts"><dt>speelduur</dt><dd>' + esc(a.duur) + '</dd><dt>aantal spelers</dt><dd>' + esc(a.spelers) + '</dd><dt>leeftijd</dt><dd>' + esc(a.leeftijd) + '</dd></dl>';
+      var choice = el('div', 'seg'); choice.setAttribute('role', 'group'); choice.setAttribute('aria-label', 'Keuze voor ' + a.name);
+      [['j', 'geschikt'], ['n', 'ongeschikt']].forEach(function (o) {
+        var b = el('button', 'seg-btn'); b.textContent = o[1]; b.setAttribute('aria-pressed', s.k === o[0] ? 'true' : 'false'); b.disabled = L;
+        b.addEventListener('click', function () { s.k = o[0]; st[aid] = s; save('ab:' + cs.id, st); renderAB(); });
+        choice.appendChild(b);
+      });
+      card.appendChild(choice);
+      var rl = el('div', 'reasons'); rl.setAttribute('role', 'group'); rl.setAttribute('aria-label', 'Redenen voor ' + a.name);
+      rl.appendChild(el('span', 'lab', (need === 2 ? 'Reden 1 en 2' : 'Reden') + ' <small>(' + s.r.length + '/' + need + ' gekozen)</small>'));
+      var chips = el('div', 'chips');
+      cs.reasons.forEach(function (r) {
+        var b = el('button', 'chip'); b.textContent = r[1];
+        var on = s.r.indexOf(r[0]) >= 0;
+        b.setAttribute('aria-pressed', on ? 'true' : 'false'); b.disabled = L;
+        b.addEventListener('click', function () {
+          var i = s.r.indexOf(r[0]);
+          if (i >= 0) s.r.splice(i, 1);
+          else { if (s.r.length >= need) s.r.shift(); s.r.push(r[0]); }
+          st[aid] = s; save('ab:' + cs.id, st); renderAB();
+        });
+        chips.appendChild(b);
+      });
+      rl.appendChild(chips); card.appendChild(rl);
+      var fb = el('div', 'act-fb'); fb.id = 'abfb-' + aid; card.appendChild(fb);
+      list.appendChild(card);
+    });
+    root.appendChild(list);
+
+    var panel = el('section', 'panel');
+    var actions = el('div', 'actions');
+    var bc = el('button', 'btn primary'); bc.textContent = 'Controleer';
+    var bs = el('button', 'btn ghost'); bs.textContent = 'Antwoorden (docent)';
+    var br = el('button', 'btn'); br.textContent = EX ? 'Wis mijn keuzes' : 'Opnieuw beginnen';
+    if (!EX) actions.append(bc);
+    if (!L) actions.append(br);
+    /* oplossingknop uitgeschakeld: antwoorden staan in het antwoordenboek voor de docent */
+    panel.appendChild(actions);
+    if (L) panel.appendChild(el('div', 'lock-note', 'Je hebt ingeleverd. Je keuzes staan vast.'));
+    var conf = el('div'); conf.hidden = true; panel.appendChild(conf);
+    var res = el('div'); res.setAttribute('aria-live', 'polite'); panel.appendChild(res);
+    root.appendChild(panel);
+
+    function check(showAll) {
+      var LIST = cs.acts || ACT_ORDER, need = KADER() ? 2 : 1;
+      var pts = 0, max = LIST.length * (1 + need);
+      LIST.forEach(function (aid) {
+        var ans = cs.answers[aid], s = st[aid] || { k: null, r: [] }, fb = $('abfb-' + aid), card = $('act-' + aid);
+        card.classList.remove('ok', 'bad');
+        var lab = function (id) { return cs.reasons.filter(function (r) { return r[0] === id; })[0][1]; };
+        if (showAll) {
+          fb.className = 'act-fb show';
+          fb.innerHTML = '<b>' + (ans[0] === 'j' ? 'Geschikt' : 'Ongeschikt') + '.</b> ' + esc(ans[2]) + '<br><span class="muted">Goede redenen: ' + ans[1].map(lab).map(esc).join(' · ') + '</span>';
+          return;
+        }
+        var p = 0, msg = [];
+        if (!s.k) { fb.className = 'act-fb show'; fb.innerHTML = '<span class="st open">–</span> Nog geen keuze gemaakt.'; return; }
+        var kOk = s.k === ans[0];
+        if (kOk) p++;
+        var rOk = s.r.slice(0, need).filter(function (r) { return ans[1].indexOf(r) >= 0; }).length;
+        if (kOk) p += rOk;
+        pts += p;
+        if (!kOk) msg.push('<span class="st bad">✗</span> Je keuze klopt niet. Kijk nog eens naar de leeftijd, de speelduur, het aantal spelers en het doel.');
+        else {
+          msg.push('<span class="st ok">✓</span> Je keuze klopt.');
+          if (s.r.length < need) msg.push('Kies nog ' + (need - s.r.length) + ' reden(en).');
+          else if (rOk < need) msg.push('<span class="st bad">✗</span> ' + (need === 1 ? 'Je reden past niet.' : (need - rOk) + ' reden(en) passen niet.') + ' Een reden moet kloppen én je keuze ondersteunen.');
+          else msg.push('<span class="st ok">✓</span> ' + (need === 1 ? 'Je reden klopt.' : 'Beide redenen kloppen.'));
+        }
+        card.classList.add(p === 1 + need ? 'ok' : 'bad');
+        fb.className = 'act-fb show'; fb.innerHTML = msg.join(' ');
+      });
+      if (!showAll) {
+        res.className = 'feedback ' + (pts === max ? 'ok' : 'info');
+        res.innerHTML = '<strong>' + pts + ' van de ' + max + ' punten.</strong> Per activiteit: 1 punt voor de keuze en 1 punt ' + (need === 2 ? 'per goede reden.' : 'voor een goede reden.');
+        setScore('beoordelen', cs.id, pts, max);
+      }
+    }
+    bc.addEventListener('click', function () { check(false); });
+    bs.addEventListener('click', function () { confirmBox(conf, 'De antwoorden zijn bedoeld voor de docent of om na te kijken. Wil je ze zien?', 'Toon antwoorden', function () { check(true); }); });
+    br.addEventListener('click', function () { confirmBox(conf, 'Je keuzes bij deze casus worden gewist.', 'Ja, wissen', function () { save('ab:' + cs.id, {}); renderAB(); }); });
+  }
+
+  // =====================================================================
+  // 3. KOSTENOVERZICHT
+  // =====================================================================
+  function r2(n) { return Math.round(n * 100) / 100; }
+  function f2(n) { return n.toFixed(2).replace('.', ','); }
+  // Aanbiedingen: pct = % korting, bundle = k stuks voor een vaste prijs, bulk = meer dan 'over' stuks: lagere prijs per stuk
+  var PRICESETS = {
+    spel: {
+      A: { title: 'Prijslijst verhuur spellen', col: 'materiaal', head: 'huur materiaal', sum: 'totale kosten', del: 'kosten bezorgen en ophalen', tot: 'totaal huur materialen',
+        list: [
+          { id: 'spring', name: 'springkussen', price: 80, deal: '15% korting', rule: { type: 'pct', pct: 15 } },
+          { id: 'blik', name: 'tafel met blikgooien', price: 5 },
+          { id: 'sjoel', name: 'sjoelbak', price: 7.8 },
+          { id: 'goal', name: 'voetbalgoal', price: 9 },
+          { id: 'tvoet', name: 'tafelvoetbalspel', price: 20, deal: '2 voor € 37,50', rule: { type: 'bundle', k: 2, price: 37.5 } },
+          { id: 'lego', name: 'kist met grote legoblokken', price: 35 }
+        ],
+        delivery: { base: 18.5, reduced: 7.5, over: 175, text: 'Het bezorgen en ophalen kost € 18,50. Wanneer er meer dan € 175,00 aan materialen gehuurd wordt, dan zijn de kosten € 7,50.' } },
+      B: { title: 'Prijslijst barbecue', col: 'product', head: 'barbecueproducten', tot: 'totale kosten BBQ',
+        list: [
+          { id: 'volw', name: 'BBQ pakket volwassene', price: 14.5, deal: 'meer dan 20 personen € 13,00 per persoon', rule: { type: 'bulk', over: 20, price: 13 } },
+          { id: 'veg', name: 'BBQ pakket vegetarisch', price: 12.75 },
+          { id: 'kind', name: 'BBQ pakket kinderen', price: 7.95, deal: 'meer dan 18 kinderen € 6,95 per kind', rule: { type: 'bulk', over: 18, price: 6.95 } },
+          { id: 'huur', name: 'huur BBQ', price: 15 }
+        ] },
+      event: 'activiteitenmiddag'
+    },
+    koffie: {
+      A: { title: 'Prijslijst verhuur', col: 'materiaal', head: 'huur materiaal', sum: 'totale kosten huur', del: 'kosten bezorgen en ophalen', tot: 'totaal huur',
+        list: [
+          { id: 'orgel', name: 'draaiorgel met orgelman', price: 95, deal: '10% korting', rule: { type: 'pct', pct: 10 } },
+          { id: 'ksjoel', name: 'sjoelbak', price: 7.8 },
+          { id: 'bingo', name: 'bingomolen met kaarten', price: 12.5 },
+          { id: 'tent', name: 'partytent', price: 45, deal: '2 voor € 80,00', rule: { type: 'bundle', k: 2, price: 80 } },
+          { id: 'sta', name: 'statafel', price: 6.5 }
+        ],
+        delivery: { base: 15, reduced: 5, over: 150, text: 'Het bezorgen en ophalen kost € 15,00. Wanneer er meer dan € 150,00 gehuurd wordt, dan kost het € 5,00.' } },
+      B: { title: 'Prijslijst koffie en gebak', col: 'product', head: 'koffie en gebak', tot: 'totale kosten koffie en gebak',
+        list: [
+          { id: 'kop', name: 'kopje koffie of thee', price: 1.25, deal: 'meer dan 40 kopjes € 1,00 per kopje', rule: { type: 'bulk', over: 40, price: 1 } },
+          { id: 'taart', name: 'punt appeltaart', price: 2.75, deal: '6 punten voor € 15,00', rule: { type: 'bundle', k: 6, price: 15 } },
+          { id: 'petit', name: 'petitfour', price: 1.4 },
+          { id: 'limo', name: 'glas limonade', price: 0.9 }
+        ] },
+      event: 'muziekmiddag'
+    },
+    workshop: {
+      A: { title: 'Prijslijst materialen', col: 'materiaal', head: 'materialen', sum: 'totale kosten materialen', del: 'kosten bezorgen', tot: 'totaal materialen',
+        list: [
+          { id: 'ezel', name: 'schildersezel (huur)', price: 4.5, deal: '3 voor € 12,00', rule: { type: 'bundle', k: 3, price: 12 } },
+          { id: 'canvas', name: 'canvasdoek', price: 6.95 },
+          { id: 'verf', name: 'verfset', price: 12.5, deal: '20% korting', rule: { type: 'pct', pct: 20 } },
+          { id: 'penseel', name: 'set penselen', price: 3.25 },
+          { id: 'schort', name: 'schort', price: 2.5 }
+        ],
+        delivery: { base: 12.5, reduced: 0, over: 100, text: 'Bezorgen kost € 12,50. Bij een bestelling van meer dan € 100,00 is bezorgen gratis.' } },
+      B: { title: 'Prijslijst lunch', col: 'product', head: 'lunch', tot: 'totale kosten lunch',
+        list: [
+          { id: 'kaas', name: 'broodje kaas', price: 2.95, deal: 'meer dan 15 broodjes € 2,50 per broodje', rule: { type: 'bulk', over: 15, price: 2.5 } },
+          { id: 'soep', name: 'kop soep', price: 3.5 },
+          { id: 'fruit', name: 'stuk fruit', price: 0.75 },
+          { id: 'melk', name: 'pakje melk of karnemelk', price: 0.95 }
+        ] },
+      event: 'workshop'
+    }
+  };
+  function PSet(k) { return PRICESETS[k.set || 'spel']; }
+  function rowCalc(it, n) {
+    var r = it.rule;
+    if (r && r.type === 'pct') { var each = r2(it.price * (100 - r.pct) / 100); return { p: r2(n * each), b: f2(it.price) + ' − ' + r.pct + '% = ' + f2(each) + ' × ' + n }; }
+    if (r && r.type === 'bundle') { var sets = Math.floor(n / r.k), rest = n % r.k; return { p: r2(sets * r.price + rest * it.price), b: (sets ? sets + ' × ' + f2(r.price) + ' (' + r.k + ' voor ' + f2(r.price) + ')' : '') + (sets && rest ? ' + ' : '') + (rest ? rest + ' × ' + f2(it.price) : '') + (!sets && !rest ? '0' : '') }; }
+    if (r && r.type === 'bulk' && n > r.over) return { p: r2(n * r.price), b: n + ' × ' + f2(r.price) + ' (meer dan ' + r.over + ')' };
+    return { p: r2(n * it.price), b: n + ' × ' + f2(it.price) };
+  }
+  var KS = [
+    { id: 'klimop', title: 'Speeltuinvereniging De Klimop',
+      intro: 'Speeltuinvereniging De Klimop houdt een activiteitenmiddag voor kinderen uit de buurt en hun ouders. Jij maakt het kostenoverzicht. Je stagebegeleider heeft dit opgeschreven:',
+      notes: ['We huren 1 springkussen, 2 tafels met blikgooien, 1 sjoelbak, 2 voetbalgoals, 2 tafelvoetbalspellen en 1 kist met grote legoblokken.',
+        'Bij de barbecue eten 16 volwassenen vlees en 3 volwassenen vegetarisch. Er eten 22 kinderen mee.', 'We hebben 2 BBQ\'s nodig.',
+        'De gemeente geeft een bijdrage van € 400,00. De vereniging heeft € 200,00 spaargeld.'],
+      n: { spring: 1, blik: 2, sjoel: 1, goal: 2, tvoet: 2, lego: 1, volw: 16, veg: 3, kind: 22, huur: 2 }, budget: [400, 200] },
+    { id: 'zonnebloem', title: 'Wijkcentrum De Zonnebloem',
+      intro: 'Wijkcentrum De Zonnebloem organiseert een zomerfeest. Jij maakt het kostenoverzicht. Dit staat in de mail van je stagebegeleider:',
+      notes: ['Huren: 2 springkussens, 1 tafel met blikgooien, 2 sjoelbakken en 3 tafelvoetbalspellen. Voetbalgoals en lego hebben we zelf.',
+        'Er komen 24 volwassenen die vlees eten. 4 volwassenen eten vegetarisch. Er eten 15 kinderen mee.', 'Er zijn 3 BBQ\'s nodig.',
+        'De gemeente betaalt € 500,00. In de spaarpot zit € 275,00.'],
+      n: { spring: 2, blik: 1, sjoel: 2, goal: 0, tvoet: 3, lego: 0, volw: 24, veg: 4, kind: 15, huur: 3 }, budget: [500, 275] },
+    { id: 'werkbij', title: 'Zorgboerderij De Werkbij',
+      intro: 'Zorgboerderij De Werkbij houdt een open middag voor de deelnemers en hun familie. Jij maakt het kostenoverzicht. Je stagebegeleider heeft een lijstje gemaakt:',
+      notes: ['Van elk spel huren we er 1: springkussen, tafel met blikgooien, sjoelbak, voetbalgoal, tafelvoetbalspel en kist met grote legoblokken.',
+        'Er eten 12 volwassenen vlees en 2 volwassenen vegetarisch. Er komen 19 kinderen.', '1 BBQ is genoeg.',
+        'De gemeente geeft € 350,00. De zorgboerderij heeft € 150,00 gespaard.'],
+      n: { spring: 1, blik: 1, sjoel: 1, goal: 1, tvoet: 1, lego: 1, volw: 12, veg: 2, kind: 19, huur: 1 }, budget: [350, 150] },
+    { id: 'ster', title: 'Buurthuis De Ster',
+      intro: 'Buurthuis De Ster viert het einde van de zomer met een activiteitenmiddag. Jij maakt het kostenoverzicht. Je stagebegeleider heeft dit genoteerd:',
+      notes: ['Huren: 1 springkussen, 3 tafels met blikgooien, 2 voetbalgoals, 4 tafelvoetbalspellen en 1 kist met grote legoblokken. Een sjoelbak hebben we zelf.',
+        'Bij de barbecue: 21 volwassenen eten vlees en 5 volwassenen eten vegetarisch. Er komen precies 18 kinderen.', 'We hebben 2 BBQ\'s nodig.',
+        'De gemeente geeft € 450,00. Het buurthuis heeft € 250,00 spaargeld.'],
+      n: { spring: 1, blik: 3, sjoel: 0, goal: 2, tvoet: 4, lego: 1, volw: 21, veg: 5, kind: 18, huur: 2 }, budget: [450, 250] },
+    { id: 'linde', set: 'koffie', title: 'Verpleeghuis De Linde – muziekmiddag',
+      intro: 'Verpleeghuis De Linde houdt een muziekmiddag in de tuin voor de bewoners en hun familie. Jij maakt het kostenoverzicht. De activiteitenbegeleider heeft dit opgeschreven:',
+      notes: ['We huren 1 draaiorgel met orgelman, 3 sjoelbakken, 1 bingomolen met kaarten, 2 partytenten en 4 statafels.',
+        'We bestellen 48 kopjes koffie of thee, 13 punten appeltaart, 20 petitfours en 15 glazen limonade.',
+        'Het activiteitenbudget van De Linde is € 220,00. De familievereniging geeft € 100,00.'],
+      n: { orgel: 1, ksjoel: 3, bingo: 1, tent: 2, sta: 4, kop: 48, taart: 13, petit: 20, limo: 15 }, budget: [220, 100],
+      q: 'Kan de muziekmiddag betaald worden van het activiteitenbudget en de bijdrage van de familievereniging?', ph: 'bijv. 220,00 + 100,00 = …' },
+    { id: 'linde2', set: 'koffie', title: 'Verpleeghuis De Linde – bingomiddag',
+      intro: 'Op afdeling 3 van verpleeghuis De Linde is een bingomiddag met muziek. Jij maakt het kostenoverzicht. Dit staat in de mail van de activiteitenbegeleider:',
+      notes: ['Huren: 1 bingomolen met kaarten, 1 draaiorgel met orgelman en 3 statafels. Sjoelbakken en tenten hebben we niet nodig.',
+        'Bestellen: 30 kopjes koffie of thee, 6 punten appeltaart, 10 petitfours en 8 glazen limonade.',
+        'Er is € 150,00 in het afdelingsbudget. De familievereniging geeft € 75,00.'],
+      n: { orgel: 1, ksjoel: 0, bingo: 1, tent: 0, sta: 3, kop: 30, taart: 6, petit: 10, limo: 8 }, budget: [150, 75],
+      q: 'Kan de bingomiddag betaald worden van het afdelingsbudget en de bijdrage van de familievereniging?', ph: 'bijv. 150,00 + 75,00 = …' },
+    { id: 'brug', set: 'workshop', title: 'Dagbesteding De Brug – schilderworkshop',
+      intro: 'Dagbesteding De Brug organiseert een schilderworkshop met lunch voor de cliënten. Jij maakt het kostenoverzicht. Je begeleider heeft een lijstje gemaakt:',
+      notes: ['Materialen: 8 schildersezels, 10 canvasdoeken, 3 verfsets, 5 sets penselen en 10 schorten.',
+        'Lunch: 16 broodjes kaas, 12 koppen soep, 12 stuks fruit en 12 pakjes melk of karnemelk.',
+        'De dagbesteding heeft € 150,00 budget. Een sponsor geeft € 150,00.'],
+      n: { ezel: 8, canvas: 10, verf: 3, penseel: 5, schort: 10, kaas: 16, soep: 12, fruit: 12, melk: 12 }, budget: [150, 150],
+      q: 'Kan de workshop betaald worden van het budget en de bijdrage van de sponsor?', ph: 'bijv. 150,00 + 150,00 = …' }
+  ];
+  function kostenModel(k) {
+    var m = { rows: {}, mat: 0, bbq: 0 }, P = PSet(k), dl = P.A.delivery;
+    P.A.list.forEach(function (x) { var c = rowCalc(x, k.n[x.id]); m.rows[x.id] = c; m.mat = r2(m.mat + c.p); });
+    m.bezorg = m.mat > dl.over ? dl.reduced : dl.base;
+    m.huur = r2(m.mat + m.bezorg);
+    P.B.list.forEach(function (x) { var c = rowCalc(x, k.n[x.id]); m.rows[x.id] = c; m.bbq = r2(m.bbq + c.p); });
+    m.totaal = r2(m.huur + m.bbq);
+    m.budget = r2(k.budget[0] + k.budget[1]);
+    m.verschil = r2(Math.abs(m.budget - m.totaal));
+    m.ja = m.budget >= m.totaal;
+    return m;
+  }
+  var KO = { ki: 0, help: false };
+  function kostenTips(P) {
+    var t = [];
+    P.A.list.concat(P.B.list).forEach(function (x) {
+      var r = x.rule; if (!r) return;
+      if (r.type === 'pct') t.push(x.name + ': trek eerst ' + r.pct + '% van € ' + f2(x.price) + ' af. Doe daarna keer het aantal.');
+      if (r.type === 'bundle') t.push(x.name + ': ' + r.k + ' stuks kosten samen € ' + f2(r.price) + '. Kijk hoeveel groepjes van ' + r.k + ' je hebt. Wat overblijft, betaal je los (€ ' + f2(x.price) + ' per stuk).');
+      if (r.type === 'bulk') t.push(x.name + ': alleen bij méér dan ' + r.over + ' betaal je € ' + f2(r.price) + ' per stuk. Precies ' + r.over + ' is niet meer dan ' + r.over + '.');
+    });
+    var d = P.A.delivery;
+    t.push('Bezorgen: zijn de ' + P.A.sum + ' meer dan € ' + f2(d.over) + '? Dan betaal je € ' + f2(d.reduced) + ', anders € ' + f2(d.base) + '.');
+    t.push('Totaal: tel ' + P.A.tot + ' en ' + P.B.tot + ' bij elkaar op. Vergelijk dat met het geld dat er is.');
+    return t;
+  }
+  function renderKosten() {
+    var root = $('view-kosten'); root.innerHTML = '';
+    if (EX) KO.ki = byId(KS, APP.exam.kosten);
+    var k = KS[KO.ki], m = kostenModel(k), L = APP.locked(), P = PSet(k), MAT = P.A.list, BBQ = P.B.list;
+    var st = load('ko:' + k.id, {});
+    KO.help = !KADER();
+    var head = el('div', 'part-head');
+    head.appendChild(el('div', 'ttl', '<span class="eyebrow">Onderdeel 3</span><h2>Kostenoverzicht</h2>'));
+    var pick = el('div', 'variants'); pick.setAttribute('role', 'group'); pick.setAttribute('aria-label', 'Casus');
+    KS.forEach(function (c, i) {
+      var b = el('button'); b.textContent = i + 1; b.title = c.title; b.setAttribute('aria-pressed', i === KO.ki ? 'true' : 'false');
+      b.addEventListener('click', function () { KO.ki = i; save('ko:last', i); renderKosten(); });
+      pick.appendChild(b);
+    });
+    if (!EX) head.appendChild(pick);
+    root.appendChild(head);
+
+    var top = el('div', 'ko-top');
+    var intro = el('section', 'intro');
+    intro.innerHTML = '<h3>' + esc(k.title) + '</h3><p>' + esc(k.intro) + '</p><ul class="notes">' + k.notes.map(function (n) { return '<li>' + esc(n) + '</li>'; }).join('') + '</ul>' +
+      (KO.help ? '<div class="tipbox"><b>Hulp (basis): de aantallen staan al ingevuld. Let op deze aanbiedingen:</b><ul class="tips">' + kostenTips(P).map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul></div>'
+        : '<p class="hint-line"><b>Kader:</b> haal de aantallen zelf uit de tekst en schrijf bij elke regel je berekening op.</p>');
+    top.appendChild(intro);
+    var prices = el('section', 'intro prices');
+    prices.innerHTML = '<h3>' + esc(P.A.title) + '</h3><div class="grid-scroll"><table class="plain"><thead><tr><th>' + P.A.col + '</th><th class="num">prijs €</th><th>aanbieding</th></tr></thead><tbody>' +
+      MAT.map(function (x) { return '<tr><td>' + esc(x.name) + '</td><td class="num">' + f2(x.price) + '</td><td>' + esc(x.deal || '') + '</td></tr>'; }).join('') +
+      '</tbody></table></div><p class="small">' + esc(P.A.delivery.text) + '</p>' +
+      '<h3>' + esc(P.B.title) + '</h3><div class="grid-scroll"><table class="plain"><thead><tr><th>' + P.B.col + '</th><th class="num">prijs €</th><th>aanbieding</th></tr></thead><tbody>' +
+      BBQ.map(function (x) { return '<tr><td>' + esc(x.name) + '</td><td class="num">' + f2(x.price) + '</td><td>' + esc(x.deal || '') + '</td></tr>'; }).join('') +
+      '</tbody></table></div>';
+    top.appendChild(prices);
+    root.appendChild(top);
+
+    var panel = el('section', 'panel');
+    function inp(key, cls, ph, lab) {
+      var v = st[key] != null ? st[key] : '';
+      var aid = key.split(':')[1], typ = key.split(':')[0];
+      if (KO.help && typ === 'n' && k.n[aid] != null) v = String(k.n[aid]);
+      return '<input type="text" inputmode="decimal" class="' + cls + '" id="ko-' + key.replace(':', '-') + '" data-k="' + key + '" value="' + esc(v) + '" placeholder="' + (ph || '') + '" aria-label="' + esc(lab) + '"' + ((KO.help && typ === 'n') || L ? ' readonly' : '') + '>';
+    }
+    function rowsHtml(list) {
+      return list.map(function (x) {
+        return '<tr><td>' + inp('n:' + x.id, 'in n', '', 'aantal ' + x.name) + '</td><td class="left">' + esc(x.name) + '</td><td>' + inp('b:' + x.id, 'in b', 'bijv. 2 × 5,00', 'berekening ' + x.name) + '</td><td>' + inp('p:' + x.id, 'in p', '0,00', 'prijs ' + x.name) + '</td></tr>';
+      }).join('');
+    }
+    function sumRow(label, key) { return '<tr class="sum"><td colspan="3" class="right">' + label + '</td><td>' + inp(key, 'in p', '0,00', label) + '</td></tr>'; }
+    panel.innerHTML =
+      '<h3>Kostenoverzicht</h3><p class="hint-line">Vul per regel het aantal, je berekening en de prijs in. Gebruik de prijslijsten en let op de aanbiedingen.</p>' +
+      '<div class="grid-scroll"><table class="ko"><colgroup><col class="c-n"><col class="c-name"><col class="c-b"><col class="c-p"></colgroup>' +
+      '<thead><tr><th>aantal</th><th class="left">' + P.A.head + '</th><th>berekening</th><th>prijs in €</th></tr></thead><tbody>' +
+      rowsHtml(MAT) + sumRow(P.A.sum, 's:mat') + sumRow(P.A.del, 's:bezorg') + sumRow(P.A.tot, 's:huur') +
+      '</tbody><tbody class="gap"><tr><td colspan="4"></td></tr></tbody>' +
+      '<thead><tr><th>aantal</th><th class="left">' + P.B.head + '</th><th>berekening</th><th>prijs in €</th></tr></thead><tbody>' +
+      rowsHtml(BBQ) + sumRow(P.B.tot, 's:bbq') +
+      '</tbody></table></div>' +
+      '<div class="grid-scroll"><table class="ko totals"><tbody>' +
+      sumRow(P.A.tot + ' €', 's:huur2') + sumRow(P.B.tot + ' €', 's:bbq2') + sumRow('totale kosten ' + P.event + ' €', 's:totaal') +
+      '</tbody></table></div>' +
+      '<div class="concl"><h3>Conclusie</h3><p>' + esc(k.q || 'Kan de activiteitenmiddag betaald worden van de bijdrage van de gemeente en het spaargeld?') + '</p>' +
+      '<label for="ko-calc" class="lab">Noteer je berekening</label>' + '<input type="text" id="ko-calc" data-k="calc" class="in wide" value="' + esc(st.calc || '') + '" placeholder="' + esc(k.ph || 'bijv. 400,00 + 200,00 = …') + '"' + (L ? ' readonly' : '') + '>' +
+      '<div class="concl-opts">' +
+      '<label class="radio"><input type="radio" name="ko-jn" value="j"' + (st.jn === 'j' ? ' checked' : '') + (L ? ' disabled' : '') + '> <b>Ja</b>, er blijft € ' + inp('s:over', 'in p', '0,00', 'bedrag over') + ' over.</label>' +
+      '<label class="radio"><input type="radio" name="ko-jn" value="n"' + (st.jn === 'n' ? ' checked' : '') + (L ? ' disabled' : '') + '> <b>Nee</b>, er is € ' + inp('s:tekort', 'in p', '0,00', 'bedrag tekort') + ' tekort.</label>' +
+      '</div></div>';
+    var actions = el('div', 'actions');
+    var bc = el('button', 'btn primary'); bc.textContent = 'Controleer';
+    var br = el('button', 'btn'); br.textContent = EX ? 'Wis mijn bedragen' : 'Opnieuw beginnen';
+    var bs = el('button', 'btn ghost'); bs.textContent = 'Uitwerking (docent)';
+    if (!EX) actions.append(bc);
+    if (!L) actions.append(br);
+    /* oplossingknop uitgeschakeld: antwoorden staan in het antwoordenboek voor de docent */
+    panel.appendChild(actions);
+    if (L) panel.appendChild(el('div', 'lock-note', 'Je hebt ingeleverd. Je bedragen staan vast.'));
+    var conf = el('div'); conf.hidden = true; panel.appendChild(conf);
+    var res = el('div'); res.setAttribute('aria-live', 'polite'); panel.appendChild(res);
+    root.appendChild(panel);
+
+    panel.querySelectorAll('input[data-k]').forEach(function (i) {
+      i.addEventListener('input', function () { st[i.dataset.k] = i.value; save('ko:' + k.id, st); i.classList.remove('ok', 'bad'); });
+    });
+    panel.querySelectorAll('input[name=ko-jn]').forEach(function (r) {
+      r.addEventListener('change', function () { st.jn = r.value; save('ko:' + k.id, st); });
+    });
+
+    function expected() {
+      var e = {};
+      MAT.concat(BBQ).forEach(function (x) { e['n:' + x.id] = k.n[x.id]; e['p:' + x.id] = m.rows[x.id].p; });
+      e['s:mat'] = m.mat; e['s:bezorg'] = m.bezorg; e['s:huur'] = m.huur; e['s:bbq'] = m.bbq;
+      e['s:huur2'] = m.huur; e['s:bbq2'] = m.bbq; e['s:totaal'] = m.totaal;
+      return e;
+    }
+    bc.addEventListener('click', function () {
+      var e = expected(), good = 0, max = 0, wrong = [];
+      Object.keys(e).forEach(function (key) {
+        var input = $('ko-' + key.replace(':', '-')); if (!input) return;
+        if (KO.help && key.indexOf('n:') === 0) return; // aantallen niet meetellen bij hulp
+        max++;
+        var v = num(input.value), want = e[key];
+        input.classList.remove('ok', 'bad');
+        var ok = (v === null && want === 0) || (v !== null && !isNaN(v) && Math.abs(v - want) < 0.005);
+        if (ok) { good++; if (v !== null) input.classList.add('ok'); }
+        else { input.classList.add('bad'); }
+      });
+      // kader: berekening opschrijven (telt niet mee in de score)
+      var noCalc = 0;
+      if (!KO.help) P.A.list.concat(P.B.list).forEach(function (x) {
+        var bi = $('ko-b-' + x.id); if (!bi) return;
+        bi.classList.remove('bad');
+        if (k.n[x.id] > 0 && !bi.value.trim()) { noCalc++; bi.classList.add('bad'); }
+      });
+      // conclusie
+      max += 2;
+      var jnOk = st.jn === (m.ja ? 'j' : 'n'); if (jnOk) good++;
+      var amtIn = $(m.ja ? 'ko-s-over' : 'ko-s-tekort'), other = $(m.ja ? 'ko-s-tekort' : 'ko-s-over');
+      var av = num(amtIn.value); amtIn.classList.remove('ok', 'bad'); other.classList.remove('ok', 'bad');
+      if (av !== null && !isNaN(av) && Math.abs(av - m.verschil) < 0.005 && jnOk) { good++; amtIn.classList.add('ok'); }
+      else if (st.jn) (jnOk ? amtIn : $(st.jn === 'j' ? 'ko-s-over' : 'ko-s-tekort')).classList.add('bad');
+      res.className = 'feedback ' + (good === max ? 'ok' : 'info');
+      res.innerHTML = '<strong>' + good + ' van de ' + max + ' vakken goed.</strong> ' +
+        (good === max ? 'Alles klopt. Goed gerekend!' : 'Rode vakken kloppen nog niet. Tip: let op de aanbiedingen, de bezorgkosten en reken de totalen opnieuw na.' +
+        (!jnOk && st.jn ? ' Kijk ook nog eens naar je conclusie.' : '')) +
+        (noCalc ? ' Je hebt bij ' + noCalc + ' regel(s) nog geen berekening opgeschreven.' : '');
+      setScore('kosten', k.id, good, max);
+    });
+    bs.addEventListener('click', function () {
+      confirmBox(conf, 'De uitwerking is bedoeld voor de docent of om na te kijken. Wil je hem zien?', 'Toon uitwerking', function () {
+        var rows = MAT.concat(BBQ).map(function (x) { var c = m.rows[x.id]; return '<tr><td class="num">' + k.n[x.id] + '</td><td class="left">' + esc(x.name) + '</td><td class="left">' + (k.n[x.id] ? esc(c.b) : '–') + '</td><td class="num">' + f2(c.p) + '</td></tr>'; });
+        rows.splice(MAT.length, 0,
+          '<tr class="sum"><td colspan="3" class="right">' + P.A.sum + '</td><td class="num">' + f2(m.mat) + '</td></tr>',
+          '<tr class="sum"><td colspan="3" class="right">' + P.A.del + ' (' + (m.mat > P.A.delivery.over ? 'meer dan ' : 'niet meer dan ') + euro(P.A.delivery.over) + ')</td><td class="num">' + f2(m.bezorg) + '</td></tr>',
+          '<tr class="sum"><td colspan="3" class="right">' + P.A.tot + '</td><td class="num">' + f2(m.huur) + '</td></tr>');
+        rows.push('<tr class="sum"><td colspan="3" class="right">' + P.B.tot + '</td><td class="num">' + f2(m.bbq) + '</td></tr>');
+        rows.push('<tr class="sum"><td colspan="3" class="right">totale kosten ' + P.event + ' (' + f2(m.huur) + ' + ' + f2(m.bbq) + ')</td><td class="num">' + f2(m.totaal) + '</td></tr>');
+        res.className = 'feedback info';
+        res.innerHTML = '<strong>Uitwerking</strong><div class="grid-scroll"><table class="plain"><tbody>' + rows.join('') + '</tbody></table></div>' +
+          '<p>Budget: ' + f2(k.budget[0]) + ' + ' + f2(k.budget[1]) + ' = ' + euro(m.budget) + '. ' +
+          (m.ja ? '<b>Ja</b>, er blijft ' + euro(m.verschil) + ' over (' + f2(m.budget) + ' − ' + f2(m.totaal) + ').' : '<b>Nee</b>, er is ' + euro(m.verschil) + ' tekort (' + f2(m.totaal) + ' − ' + f2(m.budget) + ').') + '</p>';
+      });
+    });
+    br.addEventListener('click', function () { confirmBox(conf, 'Alle ingevulde bedragen bij deze casus worden gewist.', 'Ja, wissen', function () { save('ko:' + k.id, {}); renderKosten(); }); });
+  }
+
+  // =====================================================================
+  // OVERZICHT + TABBLADEN
+  // =====================================================================
+  var PARTS = [
+    { id: 'rooster', nr: 1, name: 'Rooster maken', desc: 'Plan groepen in met regels en aanwijzingen.' },
+    { id: 'beoordelen', nr: 2, name: 'Activiteiten beoordelen', desc: 'Geschikt of ongeschikt? Geef je redenen.' },
+    { id: 'kosten', nr: 3, name: 'Kostenoverzicht', desc: 'Reken de kosten van een activiteitenmiddag uit.' },
+    { id: 'objectief', nr: 4, name: 'Objectief of subjectief', desc: 'Feit of mening? Beoordeel zinnen uit een verslag.' }
+  ];
+  function renderOverview() {
+    var root = $('view-overzicht'); root.innerHTML = '';
+    var scores = load('scores', {}), solved = load('solved', {});
+    var naam = ($('naam').value || '').trim();
+    var intro = el('section', 'intro');
+    intro.innerHTML = '<h2>Oefenexamen periode 2' + (naam ? ' · ' + esc(naam) : '') + '</h2><p>Dit oefenexamen heeft vier onderdelen. Je mag in elke volgorde werken. Bij elk onderdeel kun je je werk controleren. Je resultaten zie je hieronder.</p>';
+    root.appendChild(intro);
+    var grid = el('div', 'ov-grid');
+    PARTS.forEach(function (p) {
+      var card = el('a', 'ov-card'); card.href = '#' + p.id;
+      var stat = '';
+      if (p.id === 'rooster') {
+        var n = Object.keys(solved).filter(function (k) { return solved[k]; }).length;
+        stat = n ? n + ' rooster' + (n === 1 ? '' : 's') + ' goed opgelost' : 'Nog niet gedaan';
+      } else {
+        var s = scores[p.id] || {}, keys = Object.keys(s);
+        if (!keys.length) stat = 'Nog niet gedaan';
+        else stat = keys.map(function (k) { return s[k].score + '/' + s[k].max; }).join(' · ') + ' (laatste controle per casus)';
+      }
+      card.innerHTML = '<span class="ov-nr">' + p.nr + '</span><span class="ov-body"><b>' + esc(p.name) + '</b><span>' + esc(p.desc) + '</span><span class="ov-stat">' + esc(stat) + '</span></span>';
+      grid.appendChild(card);
+    });
+    root.appendChild(grid);
+    var reset = el('div', 'panel');
+    reset.innerHTML = '<p class="hint-line">Wil je met een schone lei beginnen (bijvoorbeeld op een gedeelde computer)?</p>';
+    var b = el('button', 'btn'); b.textContent = 'Alles wissen';
+    var conf = el('div'); conf.hidden = true;
+    b.addEventListener('click', function () {
+      confirmBox(conf, 'Alle antwoorden en scores van alle onderdelen worden gewist.', 'Ja, alles wissen', function () {
+        try { Object.keys(localStorage).forEach(function (k) { if (k.indexOf(APP.prefix) === 0) localStorage.removeItem(k); }); } catch (e) {}
+        location.hash = '#overzicht'; location.reload();
+      });
+    });
+    var a = el('div', 'actions'); a.appendChild(b); reset.append(a, conf);
+    root.appendChild(reset);
+  }
+
+
+  // =====================================================================
+  // RESULTATEN (voor het overzicht om in te leveren)
+  // =====================================================================
+  function mk(ok) { return ok ? '<span class="mk ok">✓</span>' : '<span class="mk bad">✗</span>'; }
+  function reportOS() {
+    var set = OS_SETS[byId(OS_SETS, APP.exam.objectief)], st = load('os:' + set.id, {}), good = 0, filled = 0, noRw = 0, K = KADER();
+    var rows = set.items.map(function (it, i) {
+      var a = st[i], ok = a === it[1]; if (ok) good++; if (a) filled++;
+      var rw = (st['r' + i] || '').trim();
+      if (K && a === 's' && !rw) noRw++;
+      var w = function (v) { return v === 'o' ? 'objectief' : v === 's' ? 'subjectief' : '–'; };
+      return '<tr><td class="num">' + (i + 1) + '</td><td>' + esc(it[0]) + (K && a === 's' ? '<br><i>Objectief geschreven: ' + (rw ? esc(rw) : '–') + '</i>' : '') + '</td><td>' + w(a) + '</td><td>' + w(it[1]) + '</td><td>' + mk(ok) + '</td></tr>';
+    });
+    return { title: set.title, score: good, max: set.items.length, filled: filled, noRw: noRw,
+      html: '<div class="grid-scroll"><table class="rep"><thead><tr><th class="num">nr</th><th>zin</th><th>antwoord leerling</th><th>juist</th><th></th></tr></thead><tbody>' + rows.join('') + '</tbody></table></div>',
+      note: '1 punt per goede zin.' + (K ? ' Kader: de objectief herschreven zinnen (cursief) beoordeelt de docent zelf; die tellen niet mee in de score.' : '') };
+  }
+  function reportAB() {
+    var cs = CASES[byId(CASES, APP.exam.beoordelen)], st = load('ab:' + cs.id, {}), pts = 0, filled = 0;
+    var lab = function (id) { var r = cs.reasons.filter(function (x) { return x[0] === id; })[0]; return r ? r[1] : id; };
+    var LIST = cs.acts || ACT_ORDER, need = KADER() ? 2 : 1;
+    var rows = LIST.map(function (aid) {
+      var ans = cs.answers[aid], s = st[aid] || { k: null, r: [] };
+      s.r = s.r.slice(0, need);
+      if (s.k && s.r.length === need) filled++;
+      var kOk = s.k === ans[0], rOk = kOk ? s.r.filter(function (r) { return ans[1].indexOf(r) >= 0; }).length : 0;
+      var p = (kOk ? 1 : 0) + rOk; pts += p;
+      var kw = function (v) { return v === 'j' ? 'geschikt' : v === 'n' ? 'ongeschikt' : '–'; };
+      var reasons = s.r.length ? s.r.map(function (r) { return (kOk && ans[1].indexOf(r) >= 0 ? mk(true) : mk(false)) + ' ' + esc(lab(r)); }).join('<br>') : '–';
+      return '<tr><td>' + esc(ACTS[aid].name) + '</td><td>' + mk(kOk) + ' ' + kw(s.k) + '</td><td>' + reasons + '</td><td>' + kw(ans[0]) + '</td><td class="num">' + p + '/' + (1 + need) + '</td></tr>';
+    });
+    return { title: cs.title, score: pts, max: LIST.length * (1 + need), filled: filled, count: LIST.length, need: need,
+      html: '<div class="grid-scroll"><table class="rep"><thead><tr><th>activiteit</th><th>keuze leerling</th><th>redenen leerling</th><th>juist</th><th class="num">punten</th></tr></thead><tbody>' + rows.join('') + '</tbody></table></div>',
+      note: 'Per activiteit 1 punt voor de keuze en ' + (need === 2 ? '1 punt per goede reden (2 redenen, kader)' : '1 punt voor een goede reden (1 reden, basis)') + ', alleen als de keuze goed is.' };
+  }
+  function reportKO() {
+    var k = KS[byId(KS, APP.exam.kosten)], m = kostenModel(k), st = load('ko:' + k.id, {}), help = !KADER(), P = PSet(k), MAT = P.A.list, BBQ = P.B.list;
+    var good = 0, max = 0, filled = 0, rows = [], noCalc = 0;
+    function line(label, key, want, isCount) {
+      if (isCount && help) { rows.push('<tr><td>' + esc(label) + '</td><td class="num">' + want + ' (hulp)</td><td class="num">' + want + '</td><td></td></tr>'); return; }
+      max++;
+      var raw = st[key], v = num(raw);
+      if (raw != null && String(raw).trim() !== '') filled++;
+      var ok = (v === null && want === 0) || (v !== null && !isNaN(v) && Math.abs(v - want) < 0.005);
+      if (ok) good++;
+      var calc = '';
+      if (!help && key.indexOf('p:') === 0) {
+        var id = key.slice(2), b = (st['b:' + id] || '').trim();
+        if (k.n[id] > 0 && !b) noCalc++;
+        if (k.n[id] > 0) calc = '<br><i>berekening: ' + (b ? esc(b) : '–') + '</i>';
+      }
+      rows.push('<tr><td>' + esc(label) + calc + '</td><td class="num">' + (raw != null && String(raw).trim() !== '' ? esc(raw) : '–') + '</td><td class="num">' + (isCount ? want : f2(want)) + '</td><td>' + mk(ok) + '</td></tr>');
+    }
+    MAT.forEach(function (x) { line('aantal ' + x.name, 'n:' + x.id, k.n[x.id], true); line('prijs ' + x.name, 'p:' + x.id, m.rows[x.id].p); });
+    line(P.A.sum, 's:mat', m.mat); line(P.A.del, 's:bezorg', m.bezorg); line(P.A.tot, 's:huur', m.huur);
+    BBQ.forEach(function (x) { line('aantal ' + x.name, 'n:' + x.id, k.n[x.id], true); line('prijs ' + x.name, 'p:' + x.id, m.rows[x.id].p); });
+    line(P.B.tot, 's:bbq', m.bbq);
+    line(P.A.tot + ' (samenvatting)', 's:huur2', m.huur); line(P.B.tot + ' (samenvatting)', 's:bbq2', m.bbq); line('totale kosten ' + P.event, 's:totaal', m.totaal);
+    max += 2;
+    var jnOk = st.jn === (m.ja ? 'j' : 'n'); if (jnOk) good++;
+    if (st.jn) filled++;
+    var amRaw = st[st.jn === 'n' ? 's:tekort' : 's:over']; if (st.jn && amRaw != null && String(amRaw).trim() !== '') filled++;
+    var av = num(st[m.ja ? 's:over' : 's:tekort']), amOk = jnOk && av !== null && !isNaN(av) && Math.abs(av - m.verschil) < 0.005; if (amOk) good++;
+    var given = st.jn ? (st.jn === 'j' ? 'Ja, € ' + esc(st['s:over'] || '…') + ' over' : 'Nee, € ' + esc(st['s:tekort'] || '…') + ' tekort') : '–';
+    rows.push('<tr><td>conclusie</td><td class="num">' + given + '</td><td class="num">' + (m.ja ? 'Ja, ' + euro(m.verschil) + ' over' : 'Nee, ' + euro(m.verschil) + ' tekort') + '</td><td>' + mk(jnOk) + ' ' + mk(amOk) + '</td></tr>');
+    rows.push('<tr><td>berekening budget</td><td colspan="3">' + (st.calc ? esc(st.calc) : '–') + '</td></tr>');
+    return { title: k.title + (help ? ' (basis: aantallen ingevuld)' : ''), score: good, max: max, filled: filled, noCalc: noCalc,
+      html: '<div class="grid-scroll"><table class="rep"><thead><tr><th>vak</th><th class="num">ingevuld</th><th class="num">juist</th><th></th></tr></thead><tbody>' + rows.join('') + '</tbody></table></div>',
+      note: '1 punt per goed vak. Conclusie: 1 punt voor ja/nee en 1 punt voor het bedrag.' + (help ? ' Basis: de aantallen stonden al ingevuld en tellen niet mee.' : ' Kader: de berekeningen (cursief) beoordeelt de docent zelf; die tellen niet mee in de score.') };
+  }
+  function progressAll() {
+    var r = window.RoosterAPI ? window.RoosterAPI.report() : { filled: 0, max: 0 };
+    var os = reportOS(), ab = reportAB(), ko = reportKO();
+    return [
+      { id: 'rooster', left: r.max - r.filled, unit: 'lege vak(ken) in het rooster' },
+      { id: 'beoordelen', left: ab.count - ab.filled, unit: 'activiteit(en) zonder keuze of zonder ' + (ab.need === 2 ? '2 redenen' : 'reden') },
+      { id: 'kosten', left: ko.max - ko.filled + (ko.noCalc || 0), unit: 'lege vak(ken) in het kostenoverzicht' + (KADER() ? ' (ook berekeningen)' : '') },
+      { id: 'objectief', left: os.max - os.filled + (os.noRw || 0), unit: 'zin(nen) zonder antwoord' + (KADER() ? ' of zonder objectieve zin' : '') }
+    ];
+  }
+  function fmtDate(t) { var d = new Date(t); return d.toLocaleDateString('nl-NL', { day: 'numeric', month: 'long', year: 'numeric' }) + ', ' + d.toLocaleTimeString('nl-NL', { hour: '2-digit', minute: '2-digit' }); }
+
+  function buildReport(sub) {
+    var parts = [
+      ['Rooster maken', window.RoosterAPI.report()],
+      ['Activiteiten beoordelen', reportAB()],
+      ['Kostenoverzicht', reportKO()],
+      ['Objectief of subjectief', reportOS()]
+    ];
+    var tot = 0, max = 0; parts.forEach(function (p) { tot += p[1].score; max += p[1].max; });
+    var mins = Math.max(1, Math.round((sub.at - (load('startedAt', sub.at))) / 60000));
+    var html = '<h2>Resultaten oefenexamen Mens &amp; Activiteit – periode 2</h2>' +
+      '<dl class="rep-meta"><dt>Naam</dt><dd>' + esc(sub.naam) + '</dd><dt>Klas</dt><dd>' + esc(sub.klas) + '</dd><dt>Niveau</dt><dd>' + (sub.niveau || NIV()) + '</dd>' +
+      '<dt>Ingeleverd</dt><dd>' + fmtDate(sub.at) + '</dd><dt>Tijd bezig</dt><dd>ongeveer ' + mins + ' minuten</dd>' +
+      '<dt>Totaal</dt><dd>' + tot + ' van de ' + max + ' punten (' + Math.round(tot / max * 100) + '%)</dd></dl>' +
+      '<table class="rep"><thead><tr><th>onderdeel</th><th>opdracht</th><th class="num">punten</th></tr></thead><tbody>' +
+      parts.map(function (p, i) { return '<tr><td>' + (i + 1) + '. ' + p[0] + '</td><td>' + esc(p[1].title) + '</td><td class="num">' + p[1].score + ' / ' + p[1].max + '</td></tr>'; }).join('') +
+      '<tr class="tot"><td colspan="2">Totaal</td><td class="num">' + tot + ' / ' + max + '</td></tr></tbody></table>' +
+      parts.map(function (p, i) { return '<section class="rep-part"><h3>' + (i + 1) + '. ' + p[0] + ' – ' + p[1].score + ' / ' + p[1].max + '</h3><p class="small">' + esc(p[1].title) + '. ' + esc(p[1].note) + '</p>' + p[1].html + '</section>'; }).join('');
+    return { html: html, tot: tot, max: max };
+  }
+  var REPORT_CSS = 'body{font-family:Verdana,Segoe UI,sans-serif;font-size:14px;color:#17222b;background:#fff;max-width:960px;margin:24px auto;padding:0 16px}h2{font-size:22px}h3{font-size:17px;margin:18px 0 4px}.small{color:#5a6a76;margin:0 0 6px}' +
+    '.rep-meta{display:grid;grid-template-columns:auto 1fr;gap:2px 16px}.rep-meta dt{color:#5a6a76}.rep-meta dd{margin:0;font-weight:700}' +
+    'table{border-collapse:collapse;width:100%;margin:6px 0}th,td{border:1px solid #c9d3da;padding:4px 7px;text-align:left;vertical-align:top}th{background:#dde6ec;font-size:12px}.num{text-align:right;white-space:nowrap}tr.tot td{font-weight:700;background:#f2f5f7}' +
+    '.mk{font-weight:800}.mk.ok{color:#1f7a3d}.mk.bad{color:#b3261e}.rep-grid td{text-align:center;height:26px}.rep-grid td.grey{background:#a9b4bc}.rep-grid th{text-align:center}' +
+    '.rg{display:inline-block;min-width:20px;padding:0 4px;border-radius:5px;font-weight:800}.rg.ok{background:#e2f3e7;color:#1f7a3d;border:1.5px solid #1f7a3d}.rg.bad{background:#fbe5e3;color:#b3261e;border:1.5px solid #b3261e}.rg.giv{border:1.5px solid #5a6a76;color:#5a6a76}';
+
+  function renderExamOverview() {
+    var root = $('view-overzicht'); root.innerHTML = '';
+    var sub = load('submitted', null);
+    if (sub) {
+      var r = buildReport(sub);
+      var rep = el('section', 'report'); rep.id = 'report';
+      var a = el('div', 'actions');
+      var bd = el('button', 'btn primary'); bd.textContent = 'Download resultaat';
+      var bp = el('button', 'btn'); bp.textContent = 'Afdrukken / opslaan als PDF';
+      var bn = el('button', 'btn ghost'); bn.textContent = 'Nieuwe leerling (alles wissen)';
+      a.append(bd, bp, bn);
+      var conf = el('div'); conf.hidden = true;
+      var note = el('div', 'lock-note', 'Je hebt ingeleverd. Lever dit overzicht in zoals je docent heeft gezegd: download het bestand of sla het op als PDF.');
+      rep.innerHTML = r.html;
+      rep.prepend(a); rep.prepend(note); rep.appendChild(conf);
+      root.appendChild(rep);
+      var fname = 'Oefenexamen_MensActiviteit_' + (sub.naam + '_' + sub.klas).replace(/[^A-Za-z0-9_-]+/g, '_') + '.html';
+      bd.addEventListener('click', function () {
+        var doc = '<!doctype html><html lang="nl"><head><meta charset="utf-8"><title>Resultaten ' + esc(sub.naam) + '</title><style>' + REPORT_CSS + '</style></head><body>' + r.html + '</body></html>';
+        try {
+          var blob = new Blob([doc], { type: 'text/html' }), url = URL.createObjectURL(blob);
+          var link = document.createElement('a'); link.href = url; link.download = fname; document.body.appendChild(link); link.click();
+          setTimeout(function () { URL.revokeObjectURL(url); link.remove(); }, 1000);
+        } catch (e) { /* downloaden niet mogelijk */ }
+      });
+      bp.addEventListener('click', function () { try { window.print(); } catch (e) {} });
+      bn.addEventListener('click', function () {
+        confirmBox(conf, 'Alles van deze leerling wordt gewist, ook dit overzicht. Heb je het resultaat al ingeleverd?', 'Ja, alles wissen', function () {
+          try { Object.keys(localStorage).filter(function (k) { return k.indexOf(APP.prefix) === 0; }).forEach(function (k) { localStorage.removeItem(k); }); } catch (e) {}
+          location.hash = '#overzicht'; location.reload();
+        });
+      });
+      return;
+    }
+    var intro = el('section', 'intro');
+    intro.innerHTML = '<h2>Oefenexamen periode 2</h2><p>Dit oefenexamen heeft vier onderdelen. Je mag in elke volgorde werken. Je kunt je antwoorden niet zelf nakijken. Ben je klaar? Lever dan in onderaan deze pagina. Daarna zie je een overzicht van je resultaten. Dat lever je in bij je docent.</p><p>Vul eerst bovenaan je <b>naam</b> en <b>klas</b> in en kies je <b>niveau</b> (basis of kader). Je niveau staat nu op: <b>' + NIV() + '</b>.</p>';
+    root.appendChild(intro);
+    var prog = progressAll();
+    var grid = el('div', 'ov-grid');
+    PARTS.forEach(function (p) {
+      var pr = prog.filter(function (x) { return x.id === p.id; })[0];
+      var card = el('a', 'ov-card'); card.href = '#' + p.id;
+      var stat = pr.left > 0 ? 'Nog ' + pr.left + ' ' + pr.unit : 'Alles ingevuld';
+      card.innerHTML = '<span class="ov-nr">' + p.nr + '</span><span class="ov-body"><b>' + esc(p.name) + '</b><span>' + esc(p.desc) + '</span><span class="ov-stat">' + esc(stat) + '</span></span>';
+      grid.appendChild(card);
+    });
+    root.appendChild(grid);
+    var box = el('section', 'submit-box');
+    box.innerHTML = '<h2>Inleveren</h2><p>Als je inlevert, kun je niets meer veranderen.</p>';
+    var bi = el('button', 'btn primary'); bi.textContent = 'Examen inleveren';
+    var conf2 = el('div'); conf2.hidden = true;
+    var a2 = el('div', 'actions'); a2.appendChild(bi); box.append(a2, conf2);
+    root.appendChild(box);
+    bi.addEventListener('click', function () {
+      var naam = ($('naam').value || '').trim(), klas = ($('klas').value || '').trim();
+      if (!naam || !klas) { conf2.hidden = false; conf2.className = 'confirm'; conf2.innerHTML = '<p>Vul eerst bovenaan je naam en je klas in.</p>'; ($('naam').value ? $('klas') : $('naam')).focus(); return; }
+      var open = prog.filter(function (x) { return x.left > 0; });
+      var txt = open.length ? 'Je bent nog niet klaar: ' + open.map(function (x) { return 'onderdeel ' + PARTS.filter(function (p) { return p.id === x.id; })[0].nr + ' (nog ' + x.left + ' ' + x.unit + ')'; }).join('; ') + '. Wil je toch inleveren? Daarna kun je niets meer veranderen.'
+        : 'Weet je het zeker? Na het inleveren kun je niets meer veranderen.';
+      confirmBox(conf2, txt, 'Ja, inleveren', function () {
+        save('submitted', { at: Date.now(), naam: naam, klas: klas, niveau: NIV() });
+        $('naam').readOnly = true; $('klas').readOnly = true; $('niveau').disabled = true;
+        if (window.RoosterAPI) window.RoosterAPI.refresh();
+        renderExamOverview(); window.scrollTo(0, 0);
+      });
+    });
+  }
+
+  var VIEWS = ['overzicht', 'rooster', 'beoordelen', 'kosten', 'objectief'];
+  function route() {
+    var h = (location.hash || '').replace('#', '');
+    if (VIEWS.indexOf(h) < 0) h = 'overzicht';
+    VIEWS.forEach(function (v) { $('view-' + v).hidden = v !== h; });
+    document.querySelectorAll('.tabs a').forEach(function (a) { a.setAttribute('aria-current', a.getAttribute('href') === '#' + h ? 'page' : 'false'); });
+    if (h === 'overzicht') { if (EX) renderExamOverview(); else renderOverview(); }
+    if (h === 'objectief') renderOS();
+    if (h === 'beoordelen') renderAB();
+    if (h === 'kosten') renderKosten();
+    window.scrollTo(0, 0);
+  }
+  OS.set = Math.min(load('os:last', 0), OS_SETS.length - 1);
+  AB.ci = Math.min(load('ab:last', 0), CASES.length - 1);
+  KO.ki = Math.min(load('ko:last', 0), KS.length - 1);
+  if (EX && APP.locked()) { $('naam').readOnly = true; $('klas').readOnly = true; }
+  window.addEventListener('hashchange', route);
+  if (window.Niveau) Niveau.on(route);
+  route();
+  window.ExamTest = { kostenModel: kostenModel, KS: KS, CASES: CASES, OS_SETS: OS_SETS, ACTS: ACTS, ACT_ORDER: ACT_ORDER, PSet: PSet };
+})();
+</script>
+
+
+</body>
+</html>
