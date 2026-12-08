@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="description" content="Oefenapp voor vmbo Zorg &amp; Welzijn, profielmodule Mens &amp; Zorg, in de opbouw van het cspe onderdeel D.">
+<meta name="description" content="Oefenen CSPE: oefenapp voor vmbo Zorg &amp; Welzijn, profielmodule Mens &amp; Zorg, in de opbouw van het cspe onderdeel D.">
 <style>
 :root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 body{margin:0;font:14px system-ui,-apple-system,"Segoe UI",sans-serif}
 img{max-width:100%}
 [hidden]{display:none!important}
 </style>
-<title>Virtuele Cliënt Mens &amp; Zorg</title>
+<title>Oefenen CSPE</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap">
 <style>
@@ -1093,7 +1093,7 @@ function render(){
 }
 function topbar(){
   return `<header class="topbar">
-    <div class="brand"><span class="eyebrow">SC Delfland · Zorg &amp; Welzijn · profielmodule Mens &amp; Zorg</span><b>Virtuele cliënt</b></div>
+    <div class="brand"><span class="eyebrow">SC Delfland · Zorg &amp; Welzijn · profielmodule Mens &amp; Zorg</span><b>Oefenen CSPE</b></div>
     <div class="topctl">
       ${S.name?`<span class="who">${esc(S.name)}${S.klas?' · '+esc(S.klas):''}</span>`:''}
       <div class="seg" role="group" aria-label="Niveau">
@@ -1871,11 +1871,11 @@ function resView(c){
 function resultText(c){
     const r=S.results[c.id]||{}; const g=k=>r[k]?r[k].score:'-';
     const tot=['o1','o2','o3','o4'].reduce((a,k)=>a+(r[k]?r[k].score:0),0);
-    return `Virtuele cliënt – oefenexamen ${c.id} (${c.place})\n${S.name||'-'} ${S.klas||''} · ${S.level.toUpperCase()}\nD1 vragen: ${g('o1')}/${(r.o1&&r.o1.max)||MAX().o1}\nD2 zorg op maat: ${g('o2')}/${(r.o2&&r.o2.max)||MAX().o2}${r.o2?' ('+r.o2.secs.map(s=>s.code+' '+s.pts+'/'+s.max).join(', ')+'; '+modeText(r.o2.mode,r.o2.peeks,r.o2.hints)+')':''}${r.o2&&r.o2.disputes&&r.o2.disputes.length?'\n   Betwist: '+r.o2.disputes.join('; '):''}\nD3 EHBO: ${g('o3')}/9\nD4 terugkijken: ${g('o4')}/2\nTotaal: ${tot}/25`;
+    return `Oefenen CSPE – oefenexamen ${c.id} (${c.place})\n${S.name||'-'} ${S.klas||''} · ${S.level.toUpperCase()}\nD1 vragen: ${g('o1')}/${(r.o1&&r.o1.max)||MAX().o1}\nD2 zorg op maat: ${g('o2')}/${(r.o2&&r.o2.max)||MAX().o2}${r.o2?' ('+r.o2.secs.map(s=>s.code+' '+s.pts+'/'+s.max).join(', ')+'; '+modeText(r.o2.mode,r.o2.peeks,r.o2.hints)+')':''}${r.o2&&r.o2.disputes&&r.o2.disputes.length?'\n   Betwist: '+r.o2.disputes.join('; '):''}\nD3 EHBO: ${g('o3')}/9\nD4 terugkijken: ${g('o4')}/2\nTotaal: ${tot}/25`;
 }
 function mailLink(c){
   const d=DOCENTEN[S.docent]; if(!d) return '#';
-  const subject=`Virtuele cliënt – examen ${c.id} – ${S.name||'leerling'}${S.klas?' '+S.klas:''}`;
+  const subject=`Oefenen CSPE – examen ${c.id} – ${S.name||'leerling'}${S.klas?' '+S.klas:''}`;
   const body=resultText(c).replace(/\n/g,'\r\n');
   return 'https://outlook.office.com/mail/deeplink/compose?to='+encodeURIComponent(d.mail)+'&subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
 }
@@ -1893,6 +1893,7 @@ render();
   if(view.screen==='case'&&view.tab==='o2' && !(runtime.chat&&runtime.chat.busy)) { const v=document.getElementById('say'); const keep=v?v.value:''; render(); const n=document.getElementById('say'); if(n&&keep) n.value=keep; }
 })();
 </script>
+
 
 </body>
 </html>
