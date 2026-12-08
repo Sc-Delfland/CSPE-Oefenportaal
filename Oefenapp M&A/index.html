@@ -2,7 +2,7 @@
 <html lang="nl"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Oefenapp Mens &amp; Activiteit</title>
+<title>Oefenen CSPE</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Carlito:ital,wght@0,400;0,700;1,400;1,700&family=Comic+Neue:ital,wght@0,400;0,700;1,400;1,700&family=Tinos:ital,wght@0,400;0,700;1,400&display=swap">
@@ -1238,7 +1238,7 @@ function render(){
 }
 function topbar(){
   return `<header class="topbar">
-    <div class="brand"><span class="eyebrow">SC Delfland · Zorg &amp; Welzijn · profielmodule Mens &amp; Activiteit</span><b>Oefenapp Mens &amp; Activiteit</b></div>
+    <div class="brand"><span class="eyebrow">SC Delfland · Zorg &amp; Welzijn · profielmodule Mens &amp; Activiteit</span><b>Oefenen CSPE</b></div>
     <div class="topctl">
       ${S.name?`<span class="who">${esc(S.name)}${S.klas?' · '+esc(S.klas):''}</span>`:''}
       <div class="seg" role="group" aria-label="Niveau">
@@ -1730,12 +1730,12 @@ function resView(c){
 function resultText(c){
   const r=S.results[c.id]||{}; const g=k=>r[k]?r[k].score:'-';
   const tot=PARTS.reduce((a,[k])=>a+(r[k]?r[k].score:0),0);
-  return `Oefenapp Mens & Activiteit – oefenexamen ${c.id} (${c.place})\n${S.name||'-'} ${S.klas||''} · ${S.level.toUpperCase()}\n`+
+  return `Oefenen CSPE (Mens & Activiteit) – oefenexamen ${c.id} (${c.place})\n${S.name||'-'} ${S.klas||''} · ${S.level.toUpperCase()}\n`+
     PARTS.map(([k,code,l])=>`${code} ${l}: ${g(k)}/${MAX[k]}`).join('\n')+`\nTotaal: ${tot}/25`;
 }
 function mailLink(c){
   const d=DOCENTEN[S.docent]; if(!d) return '#';
-  const subject=`Oefenapp M&A – examen ${c.id} – ${S.name||'leerling'}${S.klas?' '+S.klas:''}`;
+  const subject=`Oefenen CSPE M&A – examen ${c.id} – ${S.name||'leerling'}${S.klas?' '+S.klas:''}`;
   return 'https://outlook.office.com/mail/deeplink/compose?to='+encodeURIComponent(d.mail)+'&subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(resultText(c).replace(/\n/g,'\r\n'));
 }
 function copyText(txt,area,msg){
