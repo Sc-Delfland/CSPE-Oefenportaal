@@ -1775,6 +1775,13 @@ body:has(.onderdeel-extra){padding-bottom:0}
 #z-weg{border:0;border-radius:14px;padding:24px;max-width:min(440px,calc(100vw - 32px));background:var(--z-vlak);color:var(--z-ink);font:16px/1.5 "Atkinson Hyperlegible","Segoe UI",sans-serif;box-shadow:0 14px 50px #0007}#z-weg::backdrop{background:#0a1222b3}
 #z-weg h2{font:800 1.4rem/1.15 "Archivo",sans-serif;margin:0 0 10px;color:inherit}#z-weg p{margin:0 0 20px}#z-weg div{display:flex;flex-wrap:wrap;gap:10px}
 #z-weg button{all:unset;box-sizing:border-box;cursor:pointer;min-height:44px;padding:9px 18px;border:1.5px solid var(--z-ink);border-radius:8px;font-weight:700}#z-weg .vol{background:var(--z-ink);color:var(--z-bg)}#z-weg button:focus-visible{outline:3px solid #2f7de1;outline-offset:2px}
+.d-tab tbody .d-naam button{all:unset;cursor:pointer;display:block;min-height:34px;text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--z-lijn)}.d-tab tbody .d-naam button:hover{text-decoration-color:currentColor}.d-tab tbody .d-naam button:focus-visible{outline:3px solid #2f7de1}
+.d-ll{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;align-items:center;margin:20px 0 16px}.d-ll h2{font-size:1.7rem}.d-ll p{margin-top:4px}
+.d-twee{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:start}.d-twee.een{grid-template-columns:minmax(0,720px)}
+.z-rvak h3{margin:0;padding:14px 18px 4px;font:800 1rem/1.2 "Archivo",sans-serif}
+.d-rij{display:grid;grid-template-columns:minmax(0,1fr) auto 58px;gap:12px;align-items:center;padding:8px 18px}.d-rij+.d-rij{border-top:1px solid var(--z-lijn)}.d-rij small{display:block;color:var(--z-zacht);font-size:.86rem}.d-rij b{padding:3px 10px;border-radius:6px;font-size:.95rem;font-variant-numeric:tabular-nums;white-space:nowrap}.d-rij time{color:var(--z-zacht);font-size:.88rem;text-align:end}
+.d-nog{padding:8px 18px 12px;border-top:1px solid var(--z-lijn)}
+@media(max-width:900px){.d-twee{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body data-vak="">
@@ -1787,7 +1794,7 @@ body:has(.onderdeel-extra){padding-bottom:0}
 window.Oefenapp = { data:{}, onderdelen:{}, registreer(id, maak){ this.onderdelen[id] = maak; }, plaatjes:{}, beeld(b){ Object.assign(this.plaatjes, b); } };
 
 /* Versie: staat onderaan het startscherm en de docentpagina */
-Oefenapp.versie = { nummer:'1.6', datum:'29 december 2026' };
+Oefenapp.versie = { nummer:'1.7', datum:'29 december 2026' };
 
 /* Mag deze browser niets bewaren? Dan onthoudt de app alles zolang het venster open is. */
 try{ localStorage.setItem('zw-test','1'); localStorage.removeItem('zw-test'); }catch(e){
@@ -1826,6 +1833,13 @@ Oefenapp.examens = {
 };
 /* Extra oefeningen periode 2 (Mens & Activiteit) */
 Oefenapp.extra = { rooster:'Roosters maken', beoordelen:'Activiteiten beoordelen', kosten:'Kostenoverzicht', objectief:'Objectief of subjectief' };
+/* Namen van de roosters en casussen, voor de leerlingpagina van de docent */
+Oefenapp.roosters = {bso:'BSO-middag', dagbesteding:'Dagbesteding De Brug', zorg:'Verpleeghuis', boerderij:'Zorgboerderij', sport:'Sportmiddag'};
+Oefenapp.casussen = {
+  beoordelen:{'werkbij':'Verjaardag op zorgboerderij De Werkbij', 'regen':'Regenmiddag op BSO De Speeltuin', 'dementie':'Ochtend op de afdeling dementie in De Linde', 'buiten':'Buitenspeelmiddag BSO De Speeltuin'},
+  kosten:{'klimop':'Speeltuinvereniging De Klimop', 'zonnebloem':'Wijkcentrum De Zonnebloem', 'werkbij':'Zorgboerderij De Werkbij', 'ster':'Buurthuis De Ster', 'linde':'Verpleeghuis De Linde – muziekmiddag', 'linde2':'Verpleeghuis De Linde – bingomiddag', 'brug':'Dagbesteding De Brug – schilderworkshop'},
+  objectief:{'os-eekhoorn':'Oefenblad 2 – Sandra op BSO de Eekhoorn', 'os-linde':'Mohammed in verpleeghuis De Linde', 'os-lisa':'Observatie van Lisa (7 jaar) op de BSO', 'os-knutsel':'Verslag knutselmiddag in De Linde', 'os-kees':'Observatie van Kees op de dagbesteding', 'os-boerderij':'Stageverslag zorgboerderij De Werkbij'}
+};
 Oefenapp.hoofdstukken = ['Een beroep in zorg en welzijn','Werken met een zorgdossier','Beroepshouding en vaardigheden','Persoonlijke verzorging','Beperkingen in de motoriek','Tiltechnieken en ergonomisch werken','Eerste hulp bij ongelukken','EHBO bij kleine wonden en ander letsel','Ziek zijn','Technologie in de zorg'];
 Oefenapp.mgExamens = {'blauw-2026':'Blauw 2026','rood-2026':'Rood 2026','blauw-2025':'Blauw 2025','rood-2025':'Rood 2025','blauw-2024':'Blauw 2024','rood-2024':'Rood 2024','blauw-2023':'Blauw 2023','rood-2023':'Rood 2023','rood-2022':'Rood 2022'};
 </script>
@@ -1888,8 +1902,9 @@ Oefenapp.opslag = (function(){
           db.scores.push({code:l.code,onderdeel,niveau:'bb',max,van,af,score:Math.round(max*deel*Math.min(1,Math.max(.1,kan+(w()-.5)*.35))),keren:1+Math.floor(w()*3),laatst:new Date(nu-w()*(i%5?12:40)*dag).toISOString()}); };
         [10,10,10,15,12,10,14,12,13,6].forEach((m,h)=>zet('toets-bb-'+(h+1),m,1,1.15-h*.09)); zet('toets-bb-mix',20,1,.3);
         ['mz','mo','ma'].forEach(v=>['A','B','C'].forEach((c,n)=>zet(v+'-'+c,25,v==='ma'?5:4,.7-n*.25)));
-        if(w()<.6*ijver) db.scores.push({code:l.code,onderdeel:'extra-rooster',niveau:'bb',score:1+Math.floor(w()*4),max:null,af:1,van:1,keren:1,laatst:new Date(nu-w()*20*dag).toISOString()});
-        [['beoordelen',12],['kosten',24],['objectief',10]].forEach(([d,m])=>zet('extra-'+d,m,1,.6));
+        const p2=(onderdeel,score,max,keren,af=1)=>db.scores.push({code:l.code,onderdeel,niveau:'bb',score,max,af,van:1,keren,laatst:new Date(nu-w()*20*dag).toISOString()});
+        if(w()<.6*ijver){ const n=1+Math.floor(w()*4); ['bso-1','zorg-1','boerderij-1','sport-1','zorg-2'].slice(0,n+1).forEach((id,j)=>{ const ok=j<n; p2('p2r-'+id,ok?1:0,1,2+Math.floor(w()*5),ok?1:0); if(w()<.6) p2('p2h-'+id,1+Math.floor(w()*6),null,1); }); p2('extra-rooster',n,null,n); }
+        [['beoordelen',18],['kosten',19],['objectief',15]].forEach(([d,m])=>{ if(w()>.6*ijver) return; const ids=Object.keys(Oefenapp.casussen[d]).slice(0,1+Math.floor(w()*3)); let t=0; ids.forEach(id=>{ const s=Math.round(m*Math.min(1,kan+(w()-.5)*.3)); t+=s; p2(`p2c-${d}-${id}`,s,m,1); }); p2('extra-'+d,t,m*ids.length,ids.length); });
         ['blauw-2026','rood-2026','blauw-2025'].forEach((e,n)=>zet('mg-'+e,100,1,.55-n*.15)); });
       bewaarDb();
     }
@@ -1918,7 +1933,7 @@ Oefenapp.docentpagina = (function(){
   // namen blijven op deze computer en gaan nooit naar de database
   const NK='zw-docent-namen'; let namen={}; try{ namen=JSON.parse(localStorage.getItem(NK)||'{}')||{}; }catch(e){}
   const bewaarNamen=()=>{ try{ localStorage.setItem(NK,JSON.stringify(namen)); }catch(e){} };
-  let lln=[], sc=[], klas='', tab='alles', scherm='overzicht', volg='naam', melding='';
+  let lln=[], sc=[], klas='', tab='alles', scherm='overzicht', wie='', volg='naam', melding='';
   const app=()=>$('app'), hier=()=>location.hash==='#docent';
   const getal=x=>String(Math.round(x*10)/10).replace('.',',');
   const datum=d=>new Date(d).toLocaleDateString('nl-NL',{day:'numeric',month:'short'});
@@ -1929,7 +1944,7 @@ Oefenapp.docentpagina = (function(){
   async function open(){
     if(!D.binnen()) return login();
     app().innerHTML='<p class="z-laden" role="status">Resultaten laden…</p>';
-    try{ lln=await D.leerlingen(); if(!klassen().includes(klas)) klas=klassen()[0]||''; sc=klas?await D.scores(klas):[]; if(hier()) teken(); }
+    try{ lln=await D.leerlingen(); if(!klassen().includes(klas)) klas=klassen()[0]||''; sc=klas?await D.scores(klas):[]; if(scherm==='leerling'&&!lln.some(l=>l.code===wie)) scherm='overzicht'; if(hier()) teken(); }
     catch(e){ if(!hier()) return; if(!D.binnen()) return login('Je bent uitgelogd. Log opnieuw in.');
       app().innerHTML='<p class="z-laden">De resultaten konden niet laden. Controleer je internet. <button type="button" class="z-knop" id="d-weer">Opnieuw proberen</button></p>'; $('d-weer').onclick=open; }
   }
@@ -1947,13 +1962,13 @@ Oefenapp.docentpagina = (function(){
   function teken(){
     app().innerHTML=`<div class="d-kop"><h1>Voortgang${klas?' '+esc(klas):''}</h1><div class="d-knoppen">
         ${klassen().length>1?`<label for="d-klas">Klas <select id="d-klas">${klassen().map(k=>`<option ${k===klas?'selected':''}>${esc(k)}</option>`).join('')}</select></label>`:''}
-        <button type="button" class="z-knop" id="d-ververs">Vernieuwen</button><button type="button" class="z-knop" id="d-wissel">${scherm==='overzicht'?'Codes en namen':'Terug naar voortgang'}</button><button type="button" class="z-knop" id="d-uit">Uitloggen</button></div></div>
+        <button type="button" class="z-knop" id="d-ververs">Vernieuwen</button><button type="button" class="z-knop" id="d-wissel">${scherm==='overzicht'?'Codes en namen':'Terug naar klas'}</button><button type="button" class="z-knop" id="d-uit">Uitloggen</button></div></div>
       ${D.proef?'<p class="z-let los">Proefversie: deze leerlingen en scores zijn verzonnen. Er gaat niets naar internet.</p>':''}
-      ${scherm==='overzicht'?overzicht():codes()}<p class="z-klein">Versie ${O.versie.nummer} · ${O.versie.datum}</p>`;
-    if($('d-klas')) $('d-klas').onchange=e=>{ klas=e.target.value; open(); };
+      ${scherm==='overzicht'?overzicht():scherm==='leerling'?leerling():codes()}<p class="z-klein">Versie ${O.versie.nummer} · ${O.versie.datum}</p>`;
+    if($('d-klas')) $('d-klas').onchange=e=>{ klas=e.target.value; if(scherm==='leerling') scherm='overzicht'; open(); };
     $('d-ververs').onclick=open; $('d-uit').onclick=async()=>{ await D.uit(); login(); };
     $('d-wissel').onclick=()=>{ scherm=scherm==='overzicht'?'codes':'overzicht'; melding=''; teken(); };
-    scherm==='overzicht'?bindOverzicht():bindCodes();
+    scherm==='overzicht'?bindOverzicht():scherm==='leerling'?bindLeerling():bindCodes();
   }
 
   /* ---------- klasoverzicht ---------- */
@@ -1986,13 +2001,46 @@ Oefenapp.docentpagina = (function(){
     return `<p class="d-som"><b>${rij.filter(l=>l.laatst>week).length}</b> van ${rij.length} leerlingen oefenden de afgelopen 7 dagen. <b>${rij.filter(l=>!l.laatst).length}</b> nog nooit.</p>
       <div class="d-tabs" role="group" aria-label="Vak">${TABS.map(([id,l])=>`<button type="button" data-t="${id}" aria-pressed="${tab===id}">${esc(l)}</button>`).join('')}</div>
       <div class="d-rol"><table class="d-tab"><thead><tr><th class="d-naam"><button type="button" data-v="naam" aria-pressed="${volg==='naam'}">Leerling</button></th>${k.map(c=>`<th ${c.titel?`title="${esc(c.titel)}"`:''}>${esc(c.kop)}${c.sub?`<small>${esc(c.sub)}</small>`:''}</th>`).join('')}<th><button type="button" data-v="laatst" aria-pressed="${volg==='laatst'}">Laatst geoefend</button></th></tr></thead>
-      <tbody>${rij.map(l=>`<tr><th class="d-naam" scope="row">${l.naam?`${esc(l.naam)}<small>${esc(l.code)}</small>`:esc(l.code)}</th>${k.map(c=>cel(l.r,c)).join('')}<td class="${l.laatst>week?'':'lang'}">${l.laatst?datum(l.laatst):'nog nooit'}</td></tr>`).join('')}</tbody></table></div>
+      <tbody>${rij.map(l=>`<tr><th class="d-naam" scope="row"><button type="button" data-l="${esc(l.code)}">${l.naam?`${esc(l.naam)}<small>${esc(l.code)}</small>`:esc(l.code)}</button></th>${k.map(c=>cel(l.r,c)).join('')}<td class="${l.laatst>week?'':'lang'}">${l.laatst?datum(l.laatst):'nog nooit'}</td></tr>`).join('')}</tbody></table></div>
       <p class="d-uitleg"><span class="goed">80% of meer</span> <span class="half">55 tot 80%</span> <span class="laag">onder 55%</span> <span class="bezig">nog niet af</span></p>
-      <p class="z-klein">Je ziet steeds de beste score. Klik op Laatst geoefend om te zien wie het langst niets deed. Bij M&amp;A periode 2 zie je hoeveel procent goed was van alle casussen die een leerling heeft nagekeken. Gebruik dit om te volgen, niet voor een cijfer.</p>`;
+      <p class="z-klein">Je ziet steeds de beste score. Klik op een leerling om alles van die leerling te zien. Klik op Laatst geoefend om te zien wie het langst niets deed. Bij M&amp;A periode 2 zie je hoeveel procent goed was van alle casussen die een leerling heeft nagekeken. Gebruik dit om te volgen, niet voor een cijfer.</p>`;
   }
   function bindOverzicht(){
     document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{ tab=b.dataset.t; teken(); });
+    document.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{ wie=b.dataset.l; scherm='leerling'; teken(); scrollTo(0,0); });
     document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{ volg=b.dataset.v; teken(); });
+  }
+
+  /* ---------- één leerling ---------- */
+  const volgorde=()=>lln.filter(l=>l.klas===klas).map(l=>l.code).sort((a,b)=>(namen[a]?0:1)-(namen[b]?0:1)||(namen[a]||a).localeCompare(namen[b]||b,'nl'));
+  function leerling(){
+    const r=sc.filter(s=>s.code===wie), v=id=>r.find(s=>s.onderdeel===id), laatst=r.reduce((m,s)=>Math.max(m,+new Date(s.laatst)),0);
+    const rij=(naam,s,o={})=>{ const bezig=s.af<s.van, p=s.max&&!bezig?Math.min(100,s.score/s.max*100):null;
+      return `<div class="d-rij"><span>${esc(naam)}${o.extra?`<small>${esc(o.extra)}</small>`:''}</span><b class="${o.klas||(p==null?'bezig':kleur(p))}">${o.tekst||(bezig?`${s.af} van ${s.van} opdrachten`:`${getal(s.score)}${o.pct?'%':'/'+getal(s.max)}`)}</b><time>${datum(s.laatst)}</time></div>`; };
+    const nog=l=>l.length?`<p class="z-klein d-nog">Nog niet: ${esc(l.join(', '))}</p>`:'';
+    const deel=(kleurId,titel,inhoud)=>`<section class="z-rvak" data-kleur="${kleurId}"><h2>${esc(titel)}</h2>${inhoud}</section>`;
+    const ex=id=>{ const e=O.examens[id], k=Object.keys(e.namen), d=k.filter(c=>v(id+'-'+c)); return d.map(c=>{ const s=v(id+'-'+c); return rij(`Examen ${c} · ${e.namen[c]}`,s,{extra:s.af<s.van?`${getal(s.score)} punten tot nu toe`:''}); }).join('')+nog(k.filter(c=>!d.includes(c)).map(c=>'examen '+c)); };
+    const toets=()=>{ const t=r.filter(s=>/^toets-/.test(s.onderdeel)).sort((a,b)=>a.onderdeel.localeCompare(b.onderdeel,'nl',{numeric:true})), gedaan=new Set(t.map(s=>s.onderdeel.slice(9)));
+      return t.map(s=>{ const w=s.onderdeel.slice(9); return rij(w==='mix'?'Proeftoets':w.startsWith('cspe')?'Examenvragen '+w.slice(4):`H${w} · ${O.hoofdstukken[w-1]||''}`,s,{...(s.max?{}:{tekst:getal(s.score)+' goed'}),extra:`${s.onderdeel.slice(6,8).toUpperCase()} · ${s.keren}× geoefend`}); }).join('')+nog(O.hoofdstukken.map((_,i)=>String(i+1)).filter(n=>!gedaan.has(n)).map(n=>'H'+n)); };
+    const mg=()=>{ const k=Object.keys(O.mgExamens), d=k.filter(x=>v('mg-'+x)); return d.map(x=>rij(O.mgExamens[x],v('mg-'+x),{pct:true})).join('')+nog(k.filter(x=>!d.includes(x)).map(x=>O.mgExamens[x])); };
+    const rnaam=id=>{ const i=id.lastIndexOf('-'), n=id.slice(i+1); return (O.roosters[id.slice(0,i)]||id)+(n==='origineel'?' · originele opdracht':' · rooster '+n); };
+    const p2=()=>{ let h='';
+      const ro=r.filter(s=>/^p2r-/.test(s.onderdeel)).sort((a,b)=>a.onderdeel.localeCompare(b.onderdeel,'nl',{numeric:true}));
+      if(ro.length) h+=`<h3>${esc(O.extra.rooster)}</h3>`+ro.map(s=>{ const id=s.onderdeel.slice(4), hint=v('p2h-'+id), n=s.keren-1, ok=+s.score>=1; return rij(rnaam(id),s,{tekst:ok?'goed opgelost':'nog niet goed',klas:ok?'goed':'bezig',extra:`${n}× gecontroleerd · ${hint?getal(hint.score):0} hint${hint&&+hint.score===1?'':'s'}`}); }).join('');
+      else if(v('extra-rooster')) h+=rij(O.extra.rooster,v('extra-rooster'),{tekst:getal(v('extra-rooster').score)+' opgelost',klas:'goed'});
+      Object.keys(O.casussen).forEach(d=>{ const c=Object.keys(O.casussen[d]), g=c.filter(k=>v(`p2c-${d}-${k}`));
+        if(g.length) h+=`<h3>${esc(O.extra[d])}</h3>`+g.map(k=>rij(O.casussen[d][k],v(`p2c-${d}-${k}`))).join('')+`<p class="z-klein d-nog">${g.length} van ${c.length} nagekeken</p>`;
+        else if(v('extra-'+d)) h+=rij(O.extra[d],v('extra-'+d)); });
+      return h; };
+    const heeft=x=>r.some(s=>x.test(s.onderdeel)), leeg=[], blok=(x,k,t,f)=>{ if(heeft(x)) return deel(k,t,f()); leeg.push(t); return ''; };
+    const links=blok(/^toets-/,'mz','Mens & Zorg · oefentoetsen',toets)+blok(/^mz-/,'mz','Mens & Zorg · oefenexamens',()=>ex('mz'))+blok(/^mo-/,'mo','Mens & Omgeving',()=>ex('mo'))+blok(/^mg-/,'mg','Mens & Gezondheid',mg);
+    const rechts=blok(/^ma-/,'ma','Mens & Activiteit · oefenexamens',()=>ex('ma'))+blok(/^(extra|p2)/,'ma','Mens & Activiteit · periode 2',p2);
+    return `<div class="d-ll"><div><h2>${esc(namen[wie]||wie)}</h2><p class="z-klein">${namen[wie]?esc(wie)+' · ':''}${laatst?'laatst geoefend op '+datum(laatst):'nog nooit geoefend'}</p></div><div class="d-knoppen"><button type="button" class="z-knop" id="d-vorig">Vorige leerling</button><button type="button" class="z-knop" id="d-volgend">Volgende leerling</button></div></div>
+      ${r.length?`<div class="d-twee${links&&rechts?'':' een'}">${links?`<div>${links}</div>`:''}${rechts?`<div>${rechts}</div>`:''}</div>${leeg.length?`<p class="z-klein">Nog niets gedaan bij: ${esc(leeg.join(', '))}.</p>`:''}`:'<p class="z-leeg">Van deze leerling zijn nog geen scores binnen.</p>'}`;
+  }
+  function bindLeerling(){
+    const l=volgorde(), i=l.indexOf(wie), ga=n=>{ wie=l[(n+l.length)%l.length]; teken(); };
+    $('d-vorig').onclick=()=>{ ga(i-1); $('d-vorig').focus(); }; $('d-volgend').onclick=()=>{ ga(i+1); $('d-volgend').focus(); };
   }
 
   /* ---------- codes en namen ---------- */
@@ -9340,6 +9388,15 @@ function extraRijen(){
   ['beoordelen','kosten','objectief'].forEach(d=>{ const c=Object.values({...(oud[d]||{}),...(best[d]||{})}); if(c.length) uit.push({deel:d, score:c.reduce((s,x)=>s+x.score,0), max:c.reduce((s,x)=>s+x.max,0), n:c.length}); });
   return uit;
 }
+// dezelfde oefeningen los: per rooster (p2r, met hints in p2h) en per casus (p2c), voor de leerlingpagina van de docent
+function extraDetail(){
+  const uit=[], opgelost=lees('rooster:solved')||{}, r={}, best=lees('rooster:best')||{}, oud=lees('rooster:scores')||{};
+  try{ Object.keys(localStorage).forEach(k=>{ const m=/^rooster:p:([a-z0-9-]+)(:basis)?$/.exec(k); if(!m) return; const v=lees(k)||{}, o=r[m[1]] ||= {hints:0,checks:0}; o.hints=Math.max(o.hints,v.hints||0); o.checks=Math.max(o.checks,v.checks||0); }); }catch(e){}
+  Object.keys(opgelost).forEach(k=>{ if(opgelost[k]) r[k] ||= {hints:0,checks:0}; });
+  Object.keys(r).forEach(k=>{ const ok=opgelost[k]?1:0; uit.push({onderdeel:'p2r-'+k, score:ok, max:1, af:ok, van:1, keren:r[k].checks+1}); if(r[k].hints) uit.push({onderdeel:'p2h-'+k, score:Math.min(500,r[k].hints), max:null, af:1, van:1, keren:1}); });
+  ['beoordelen','kosten','objectief'].forEach(d=>{ const c={...(oud[d]||{}),...(best[d]||{})}; Object.keys(c).forEach(k=>uit.push({onderdeel:`p2c-${d}-${k}`, score:c[k].score, max:c[k].max, af:1, van:1, keren:1})); });
+  return uit;
+}
 const toetsRes = () => (lees('oefenapp-mens-zorg-v1')||{}).res || {};
 function stand(id){
   if(id==='extra') return [extraRijen().length, 4, 'onderdelen geoefend'];
@@ -9386,6 +9443,7 @@ function rijen(){ // beste score per onderdeel, zoals de tabel in Supabase
   const t=toetsRes(); Object.keys(t).forEach(k=>r.push({onderdeel:'toets-'+k, niveau:k.slice(0,2), score:t[k].best, max:t[k].tot||null, af:1, van:1, keren:t[k].n||1}));
   const b=lees('mg_best')||{}; Object.keys(b).forEach(k=>r.push({onderdeel:'mg-'+k, niveau:'kb', score:b[k], max:100, af:1, van:1, keren:1}));
   extraRijen().forEach(x=>r.push({onderdeel:'extra-'+x.deel, niveau:niv==='gl'?'kb':niv, score:x.score, max:x.max, af:1, van:1, keren:x.n}));
+  extraDetail().forEach(x=>r.push({...x, niveau:niv==='gl'?'kb':niv}));
   return r;
 }
 function syncTekst(){ return !P.code ? 'Je hebt nog geen code ingevuld. Je docent ziet je scores dan niet.' : sync==='fout' ? `Je scores zijn nog niet verstuurd (${esc(P.code)}). Oefen gewoon door, de app probeert het opnieuw.` : sync==='onbekend' ? `Code ${esc(P.code)} werkt niet meer. Vraag je docent om een nieuwe.` : `Je docent ziet je scores onder code ${esc(P.code)}.`; }
@@ -9393,7 +9451,7 @@ function toonSync(){ document.querySelectorAll('#z-sync,[data-sync]').forEach(e=
 async function verstuur(o){
   if(!D.aan || !P.code || bezig) return;
   const r=rijen(), stempel=P.code+JSON.stringify(r); if(!r.length || lees(SYNC)===stempel) return;
-  bezig=true; try{ if(await D.stuur(P.code,r,o)){ schrijf(SYNC,stempel); sync='rust'; } else sync='onbekend'; }catch(e){ sync='fout'; } bezig=false; toonSync();
+  bezig=true; try{ let ok=true; for(let i=0;i<r.length&&ok;i+=100) ok=await D.stuur(P.code,r.slice(i,i+100),o); if(ok){ schrijf(SYNC,stempel); sync='rust'; } else sync='onbekend'; }catch(e){ sync='fout'; } bezig=false; toonSync();
 }
 async function codeOpslaan(c){
   const m=$('z-codemeld');
@@ -9413,11 +9471,12 @@ async function codeOpslaan(c){
 }
 function vraagLeerling(m){ return new Promise(k=>{ m.innerHTML=`Op dit apparaat staan al resultaten van code ${esc(P.code)}. <button type="button" class="z-link" id="z-zelf">Dat ben ik, bewaar ze</button> <button type="button" class="z-link" id="z-nieuw">Ik ben iemand anders, wis ze</button>`; $('z-zelf').onclick=()=>k('zelfde'); $('z-nieuw').onclick=()=>k('nieuw'); $('z-zelf').focus(); }); }
 // na elke afgeronde opdracht: melding tonen en meteen versturen
-let vorige = JSON.stringify(rijen()), meldKlok = 0;
+const hoofd = () => JSON.stringify(rijen().filter(x=>!/^p2/.test(x.onderdeel))); // hints en pogingen gaan stil mee
+let vorige = hoofd(), meldKlok = 0;
 function meld(t, fout){ let e=$('z-toast'); if(!e){ e=document.createElement('div'); e.id='z-toast'; e.setAttribute('role','status'); document.body.append(e); }
   e.textContent=t; e.className='aan'+(fout?' let':''); clearTimeout(meldKlok); meldKlok=setTimeout(()=>{ e.className=''; },7000); }
 async function kijkNieuw(){
-  const n=JSON.stringify(rijen()); if(n===vorige) return; vorige=n; if(n==='[]') return;
+  const n=hoofd(); if(n===vorige) return; vorige=n; if(n==='[]') return;
   if(!D.aan) return meld('Opgeslagen.');
   if(!P.code) return meld('Opgeslagen op dit apparaat. Je hebt geen code ingevuld, dus je docent ziet dit niet.', true);
   await verstuur();
