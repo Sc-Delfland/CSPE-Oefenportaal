@@ -1769,6 +1769,9 @@ body:has(.onderdeel-extra){padding-bottom:0}
 #app .z-knop.rood{border-color:#b3261e;color:#b3261e}.zeker{color:#b3261e!important}
 :root[data-theme="dark"] :is(.d-fout,.zeker,#app .z-knop.rood){color:#ff8a80!important}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) :is(.d-fout,.zeker,#app .z-knop.rood){color:#ff8a80!important}}
 @media(max-width:700px){.d-codes{grid-template-columns:minmax(0,1fr)}}
+#z-toast{position:fixed;inset-inline:16px;bottom:18px;margin:auto;width:fit-content;max-width:calc(100% - 32px);z-index:99;padding:13px 20px;border-radius:10px;background:#0c4525;color:#fff;font:700 1rem/1.35 "Atkinson Hyperlegible","Segoe UI",sans-serif;box-shadow:0 6px 24px #0005;visibility:hidden;opacity:0;transition:opacity .2s}
+#z-toast.aan{visibility:visible;opacity:1}#z-toast.let{background:#5c3d00}.z-geen{margin-bottom:18px}
+.z-versie{display:block;margin-top:6px}.z-status{margin:0}
 </style>
 </head>
 <body data-vak="">
@@ -1779,6 +1782,17 @@ body:has(.onderdeel-extra){padding-bottom:0}
    INSTELLINGEN — dit is het bestand dat je zelf kunt aanpassen
    ========================================================= */
 window.Oefenapp = { data:{}, onderdelen:{}, registreer(id, maak){ this.onderdelen[id] = maak; }, plaatjes:{}, beeld(b){ Object.assign(this.plaatjes, b); } };
+
+/* Versie: staat onderaan het startscherm en de docentpagina */
+Oefenapp.versie = { nummer:'1.4', datum:'29 december 2026' };
+
+/* Mag deze browser niets bewaren? Dan onthoudt de app alles zolang het venster open is. */
+try{ localStorage.setItem('zw-test','1'); localStorage.removeItem('zw-test'); }catch(e){
+  const m={}; const f=(n,v)=>Object.defineProperty(m,n,{value:v});
+  f('getItem',k=>Object.prototype.hasOwnProperty.call(m,k)?m[k]:null); f('setItem',(k,v)=>{ m[k]=String(v); }); f('removeItem',k=>{ delete m[k]; });
+  try{ Object.defineProperty(window,'localStorage',{configurable:true,value:m}); }catch(x){}
+  Oefenapp.geenOpslag = true;
+}
 
 /* Docenten waar leerlingen hun uitslag naartoe kunnen mailen */
 Oefenapp.docenten = [
@@ -1928,7 +1942,7 @@ Oefenapp.docentpagina = (function(){
         ${klassen().length>1?`<label for="d-klas">Klas <select id="d-klas">${klassen().map(k=>`<option ${k===klas?'selected':''}>${esc(k)}</option>`).join('')}</select></label>`:''}
         <button type="button" class="z-knop" id="d-ververs">Vernieuwen</button><button type="button" class="z-knop" id="d-wissel">${scherm==='overzicht'?'Codes en namen':'Terug naar voortgang'}</button><button type="button" class="z-knop" id="d-uit">Uitloggen</button></div></div>
       ${D.proef?'<p class="z-let los">Proefversie: deze leerlingen en scores zijn verzonnen. Er gaat niets naar internet.</p>':''}
-      ${scherm==='overzicht'?overzicht():codes()}`;
+      ${scherm==='overzicht'?overzicht():codes()}<p class="z-klein">Versie ${O.versie.nummer} · ${O.versie.datum}</p>`;
     if($('d-klas')) $('d-klas').onchange=e=>{ klas=e.target.value; open(); };
     $('d-ververs').onclick=open; $('d-uit').onclick=async()=>{ await D.uit(); login(); };
     $('d-wissel').onclick=()=>{ scherm=scherm==='overzicht'?'codes':'overzicht'; melding=''; teken(); };
@@ -3721,10 +3735,6 @@ const firstName=()=> (S.name||'').trim().split(/\s+/)[0] || 'Sanne';
 /* =========================================================
    STATE
    ========================================================= */
-/* =========================================================
-   DOCENTEN — hier pas je de lijst aan (naam zoals leerlingen hem zien, e-mailadres van school)
-   ========================================================= */
-const DOCENTEN = HOST.docenten;
 
 const KEY='virtuele-client-mz-v1';
 let S = {name:'', klas:'', level:'kb', results:{}};
@@ -4268,8 +4278,8 @@ function assessView(c,st){
     ${!st.prepOk?`<p class="chip bad" style="align-self:flex-start">Voorbereiding niet helemaal goed: ${PREP.filter(p=>!!st.prep[p.id]!==p.ok).map(p=>esc(p.label.toLowerCase())).join('; ')}</p>`:''}
     ${st.jeCount>0?`<p class="chip warn" style="align-self:flex-start">Je zei ${st.jeCount}× “je/jij” tegen de cliënt. Gebruik steeds “u”.</p>`:''}
     ${secs.map(s=>`<div class="sec"><div class="sh"><span>${s.code} · ${esc(s.title)}</span><span class="sc">${s.pts}/${s.max}</span></div>
-      <ul>${s.items.map((i,ix)=>{const k=s.code+'|'+ix, on=st.disputes&&st.disputes[k]; return `<li><span class="mark ${i.ok?'y':'n'}">${i.ok?'✓':'✗'}</span><span>${esc(i.l)}${i.ok?'':`<span class="tip">Tip: ${esc(i.tip)}</span><button class="btn sm ghost disp" data-disp="${k}" aria-pressed="${!!on}">${on?'Gemeld bij je docent ✓':'Dit heb ik wél gedaan'}</button>`}</span></li>`;}).join('')}</ul></div>`).join('')}
-    <p class="small muted">Klopt een ✗ niet, omdat je het wél hebt gezegd of gedaan? Klik op “Dit heb ik wél gedaan”. Je docent ziet dat in je uitslag en kijkt het na.</p>
+      <ul>${s.items.map((i,ix)=>{const k=s.code+'|'+ix, on=st.disputes&&st.disputes[k]; return `<li><span class="mark ${i.ok?'y':'n'}">${i.ok?'✓':'✗'}</span><span>${esc(i.l)}${i.ok?'':`<span class="tip">Tip: ${esc(i.tip)}</span><button class="btn sm ghost disp" data-disp="${k}" aria-pressed="${!!on}">${on?'Gemarkeerd ✓':'Dit heb ik wél gedaan'}</button>`}</span></li>`;}).join('')}</ul></div>`).join('')}
+    <p class="small muted">Klopt een ✗ niet, omdat je het wél hebt gezegd of gedaan? Klik op “Dit heb ik wél gedaan”. Laat het daarna aan je docent zien. Je punten veranderen niet vanzelf.</p>
     <div id="aifb"></div>
     <details class="docent"><summary>Gesprek teruglezen</summary><div class="log" style="max-height:360px">${st.log.map(m=>`<div class="msg ${m.k}">${m.k==='s'?esc(m.t):fmtAct(m.t)}</div>`).join('')}</div></details>
     <div class="row">
@@ -4520,15 +4530,9 @@ function resView(c){
     </tbody><tfoot><tr><td colspan="2">Totaal onderdeel D</td><td class="r">${tot}</td><td class="r">25</td></tr></tfoot></table></div>
     ${!doneAll?'<p class="chip warn" style="align-self:flex-start">Nog niet alle opdrachten gemaakt.</p>':''}
     <div class="card mailbox">
-      <h3>Uitslag naar je docent sturen</h3>
-      ${!S.name?'<p class="chip warn" style="align-self:flex-start">Vul eerst je naam in op de startpagina.</p>':''}
-      <label for="docent" style="font-weight:700">Naar welke docent?</label>
-      <select id="docent"><option value="">Kies je docent …</option>${DOCENTEN.map((d,i)=>`<option value="${i}" ${S.docent===i?'selected':''}>${esc(d.naam)}</option>`).join('')}</select>
-      <div class="row">
-        <a class="btn primary ${S.docent==null||!S.name?'disabled':''}" id="res-mail" target="_blank" rel="noopener" href="${S.docent!=null&&S.name?esc(mailLink(c)):'#'}" aria-disabled="${S.docent==null||!S.name}">Mail naar docent</a>
-        <button class="btn ghost" id="res-copy">Uitslag kopiëren</button><span class="small muted" id="res-msg"></span>
-      </div>
-      <p class="small muted">Er opent een nieuwe e-mail in Outlook met je uitslag erin. Controleer hem en klik op <b>Verzenden</b>. Werkt de knop niet? Kopieer dan je uitslag en plak die in een mail of in Teams.</p>
+      <h3>Je uitslag</h3>
+      <p data-sync role="status">${HOST.status()}</p>
+      <div class="row"><button class="btn ghost" id="res-copy">Uitslag kopiëren</button><span class="small muted" id="res-msg"></span></div>
     </div>
     <textarea id="res-out" hidden readonly></textarea>
     <p class="note">Dit is een oefenscore: bij het echte cspe beoordeelt de examinator je praktijk.</p>
@@ -4539,16 +4543,8 @@ function resultText(c){
     const tot=['o1','o2','o3','o4'].reduce((a,k)=>a+(r[k]?r[k].score:0),0);
     return `Oefenen CSPE – oefenexamen ${c.id} (${c.place})\n${S.name||'-'} ${S.klas||''} · ${S.level.toUpperCase()}\nD1 vragen: ${g('o1')}/${(r.o1&&r.o1.max)||MAX().o1}\nD2 zorg op maat: ${g('o2')}/${(r.o2&&r.o2.max)||MAX().o2}${r.o2?' ('+r.o2.secs.map(s=>s.code+' '+s.pts+'/'+s.max).join(', ')+'; '+modeText(r.o2.mode,r.o2.peeks,r.o2.hints)+')':''}${r.o2&&r.o2.disputes&&r.o2.disputes.length?'\n   Betwist: '+r.o2.disputes.join('; '):''}\nD3 EHBO: ${g('o3')}/9\nD4 terugkijken: ${g('o4')}/2\nTotaal: ${tot}/25`;
 }
-function mailLink(c){
-  const d=DOCENTEN[S.docent]; if(!d) return '#';
-  const subject=`Oefenen CSPE – examen ${c.id} – ${S.name||'leerling'}${S.klas?' '+S.klas:''}`;
-  const body=resultText(c).replace(/\n/g,'\r\n');
-  return 'https://outlook.office.com/mail/deeplink/compose?to='+encodeURIComponent(d.mail)+'&subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
-}
 function bindRes(c){
   $('#res-copy').onclick=()=>copyText(resultText(c),$('#res-out'),$('#res-msg'));
-  $('#docent').onchange=e=>{ S.docent=e.target.value===''?null:+e.target.value; save(); HOST.docent(S.docent); render(); };
-  $('#res-mail').onclick=e=>{ if(S.docent==null||!S.name){ e.preventDefault(); } };
 }
 
 /* ---------- start ---------- */
@@ -6302,10 +6298,6 @@ const CASE_C = {
 };
 const CASES=[CASE_A, CASE_B, CASE_C];
 
-/* =========================================================
-   DOCENTEN — pas hier de lijst aan
-   ========================================================= */
-const DOCENTEN = HOST.docenten;
 
 /* =========================================================
    STATE
@@ -6570,15 +6562,9 @@ function resView(c){
     </tbody><tfoot><tr><td colspan="2">Totaal onderdeel B</td><td class="r">${tot}</td><td class="r">25</td></tr></tfoot></table></div>
     ${!doneAll?'<p class="chip warn" style="align-self:flex-start">Nog niet alle opdrachten gemaakt.</p>':''}
     <div class="card mailbox">
-      <h3>Uitslag naar je docent sturen</h3>
-      ${!S.name?'<p class="chip warn" style="align-self:flex-start">Vul eerst je naam in op de startpagina.</p>':''}
-      <label for="docent" style="font-weight:700">Naar welke docent?</label>
-      <select id="docent"><option value="">Kies je docent …</option>${DOCENTEN.map((d,i)=>`<option value="${i}" ${S.docent===i?'selected':''}>${esc(d.naam)}</option>`).join('')}</select>
-      <div class="row">
-        <a class="btn primary ${S.docent==null||!S.name?'disabled':''}" id="res-mail" target="_blank" rel="noopener" href="${S.docent!=null&&S.name?esc(mailLink(c)):'#'}" aria-disabled="${S.docent==null||!S.name}">Mail naar docent</a>
-        <button class="btn ghost" id="res-copy">Uitslag kopiëren</button><span class="small muted" id="res-msg"></span>
-      </div>
-      <p class="small muted">Er opent een nieuwe e-mail in Outlook met je uitslag erin. Controleer hem en klik op <b>Verzenden</b>. Werkt de knop niet? Kopieer dan je uitslag en plak die in een mail of in Teams.</p>
+      <h3>Je uitslag</h3>
+      <p data-sync role="status">${HOST.status()}</p>
+      <div class="row"><button class="btn ghost" id="res-copy">Uitslag kopiëren</button><span class="small muted" id="res-msg"></span></div>
     </div>
     <textarea id="res-out" hidden readonly></textarea>
     <p class="note">Dit is een oefenscore: bij het echte cspe beoordeelt de examinator je werk.</p>
@@ -6590,19 +6576,12 @@ function resultText(c){
   const d=k=>r[k]&&r[k].secs?' ('+r[k].secs.map(s=>s.code+' '+s.pts+'/'+s.max).join(', ')+(r[k].mode?'; '+modeText(r[k].mode,r[k].peeks,r[k].hints):'')+(r[k].self?'; zelfbeoordeling':'')+')':'';
   return `Oefenen CSPE Mens & Omgeving – oefenexamen ${c.id} (${c.place})\n${S.name||'-'} ${S.klas||''} · ${S.level.toUpperCase()}\nB1 vragen: ${g('o1')}/6\nB2 ${c.doc.title.toLowerCase()}: ${g('o2')}/8${d('o2')}\nB3 ${c.talk.title.toLowerCase()}: ${g('o3')}/5${d('o3')}\nB4 ${c.prak.title.toLowerCase()}: ${g('o4')}/6${d('o4')}\nTotaal: ${tot}/25`;
 }
-function mailLink(c){
-  const d=DOCENTEN[S.docent]; if(!d) return '#';
-  const subject=`Oefenen CSPE M&O – examen ${c.id} – ${S.name||'leerling'}${S.klas?' '+S.klas:''}`;
-  return 'https://outlook.office.com/mail/deeplink/compose?to='+encodeURIComponent(d.mail)+'&subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(resultText(c).replace(/\n/g,'\r\n'));
-}
 function copyText(txt,area,msg){
   const fallback=()=>{ area.hidden=false; area.value=txt; area.style.minHeight='160px'; area.focus(); area.select(); msg.textContent='Selecteer en kopieer de tekst hieronder.'; };
   try{ navigator.clipboard.writeText(txt).then(()=>{msg.textContent='Gekopieerd.';},fallback); }catch(e){ fallback(); }
 }
 function bindRes(c){
   $('#res-copy').onclick=()=>copyText(resultText(c),$('#res-out'),$('#res-msg'));
-  $('#docent').onchange=e=>{ S.docent=e.target.value===''?null:+e.target.value; save(); HOST.docent(S.docent); render(); };
-  $('#res-mail').onclick=e=>{ if(S.docent==null||!S.name){ e.preventDefault(); } };
 }
 
 /* =========================================================
@@ -8613,10 +8592,6 @@ const CASE_C = {
 
 const CASES=[CASE_A, CASE_B, CASE_C];
 
-/* =========================================================
-   DOCENTEN — pas hier de lijst aan
-   ========================================================= */
-const DOCENTEN = HOST.docenten;
 
 /* =========================================================
    STATE
@@ -9158,15 +9133,9 @@ function resView(c){
     </tbody><tfoot><tr><td colspan="2">Totaal onderdeel C</td><td class="r">${tot}</td><td class="r">25</td></tr></tfoot></table></div>
     ${!doneAll?'<p class="chip warn" style="align-self:flex-start">Nog niet alle opdrachten gemaakt.</p>':''}
     <div class="card mailbox">
-      <h3>Uitslag naar je docent sturen</h3>
-      ${!S.name?'<p class="chip warn" style="align-self:flex-start">Vul eerst je naam in op de startpagina.</p>':''}
-      <label for="docent" style="font-weight:700">Naar welke docent?</label>
-      <select id="docent"><option value="">Kies je docent …</option>${DOCENTEN.map((d,i)=>`<option value="${i}" ${S.docent===i?'selected':''}>${esc(d.naam)}</option>`).join('')}</select>
-      <div class="row">
-        <a class="btn primary ${S.docent==null||!S.name?'disabled':''}" id="res-mail" target="_blank" rel="noopener" href="${S.docent!=null&&S.name?esc(mailLink(c)):'#'}" aria-disabled="${S.docent==null||!S.name}">Mail naar docent</a>
-        <button class="btn ghost" id="res-copy">Uitslag kopiëren</button><span class="small muted" id="res-msg"></span>
-      </div>
-      <p class="small muted">Er opent een nieuwe e-mail in Outlook met je uitslag erin. Controleer hem en klik op <b>Verzenden</b>. Werkt de knop niet? Kopieer dan je uitslag en plak die in een mail of in Teams.</p>
+      <h3>Je uitslag</h3>
+      <p data-sync role="status">${HOST.status()}</p>
+      <div class="row"><button class="btn ghost" id="res-copy">Uitslag kopiëren</button><span class="small muted" id="res-msg"></span></div>
     </div>
     <textarea id="res-out" hidden readonly></textarea>
     <p class="note">Dit is een oefenscore: bij het echte cspe beoordeelt de examinator je werk.</p>
@@ -9178,19 +9147,12 @@ function resultText(c){
   return `Oefenen CSPE (Mens & Activiteit) – oefenexamen ${c.id} (${c.place})\n${S.name||'-'} ${S.klas||''} · ${S.level.toUpperCase()}\n`+
     PARTS.map(([k,code,l])=>`${code} ${l}: ${g(k)}/${MAX[k]}`).join('\n')+`\nTotaal: ${tot}/25`;
 }
-function mailLink(c){
-  const d=DOCENTEN[S.docent]; if(!d) return '#';
-  const subject=`Oefenen CSPE M&A – examen ${c.id} – ${S.name||'leerling'}${S.klas?' '+S.klas:''}`;
-  return 'https://outlook.office.com/mail/deeplink/compose?to='+encodeURIComponent(d.mail)+'&subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(resultText(c).replace(/\n/g,'\r\n'));
-}
 function copyText(txt,area,msg){
   const fallback=()=>{ area.hidden=false; area.value=txt; area.style.minHeight='160px'; area.focus(); area.select(); msg.textContent='Selecteer en kopieer de tekst hieronder.'; };
   try{ navigator.clipboard.writeText(txt).then(()=>{msg.textContent='Gekopieerd.';},fallback); }catch(e){ fallback(); }
 }
 function bindRes(c){
   $('#res-copy').onclick=()=>copyText(resultText(c),$('#res-out'),$('#res-msg'));
-  $('#docent').onchange=e=>{ S.docent=e.target.value===''?null:+e.target.value; save(); HOST.docent(S.docent); render(); };
-  $('#res-mail').onclick=e=>{ if(S.docent==null||!S.name){ e.preventDefault(); } };
 }
 
 
@@ -9256,7 +9218,7 @@ const HOST = {
   docenten:O.docenten,
   actief:id => nu === id,
   profiel:toegestaan => ({name:P.naam, klas:P.klas, docent:P.docent, level:toegestaan.includes(P.niveau)?P.niveau:'kb'}),
-  docent:d => { P.docent = d; bewaar(); }
+  status:() => syncTekst()
 };
 function script(src){ return new Promise((ok,fout)=>{ const s=document.createElement('script'); s.src=src; s.onload=ok; s.onerror=()=>{ s.remove(); fout(new Error(src)); }; document.head.append(s); }); }
 async function laad(id){
@@ -9331,7 +9293,8 @@ function stand(id){
   if(id==='extra') return null; // houdt zijn eigen voortgang bij
   if(id==='toets'){ const r=toetsRes(); return [O.hoofdstukken.filter((_,i)=>r[P.niveau+'-'+(i+1)]).length, 10, 'hoofdstukken geoefend']; }
   if(id==='mg'){ const b=lees('mg_best')||{}, k=Object.keys(O.mgExamens); return [k.filter(x=>b[x]!=null).length, k.length, 'examens gemaakt']; }
-  const e=examen(id); return [e.filter(x=>x.klaar===x.n).length, e.length, 'examens af'];
+  const e=examen(id), half=e.filter(x=>x.klaar&&x.klaar<x.n);
+  return [e.filter(x=>x.klaar===x.n).length, e.length, 'examens af'+(half.length?' · '+half.map(x=>`examen ${x.c}: ${x.klaar} van ${x.n} opdrachten klaar`).join(', '):''), e.reduce((s,x)=>s+x.klaar/x.n,0)/e.length];
 }
 
 /* ---------- Startscherm ---------- */
@@ -9350,12 +9313,12 @@ function start(){
       <button class="z-knop vol" type="submit">Opslaan</button>
       ${D.aan?`<p class="z-codeuitleg" id="z-codemeld" role="status">${D.proef?`Proefversie: gebruik code <b>${D.voorbeeld}</b>. `:''}Met een code ziet je docent je scores. Je naam wordt niet verstuurd. Geen code? Laat het vak leeg.</p>`:''}
     </form>` : `<p class="z-hoi">Hoi ${esc(P.naam.split(/\s+/)[0])}! Je oefent op niveau <b>${NIV[P.niveau].toLowerCase()}</b>. <button type="button" class="z-link" id="z-wijzig">Gegevens wijzigen</button>${D.aan?`<span class="z-sync" id="z-sync" role="status">${syncTekst()}</span>`:''}</p>`;
-  $('app').innerHTML = `<section class="z-top"><div><h1>Oefenen voor het cspe</h1><p>Kies een profielvak en begin. Alles staat in deze app en je resultaten blijven op dit apparaat bewaard.</p></div>${wie}</section>
+  $('app').innerHTML = `${O.geenOpslag?'<p class="z-let los z-geen">Deze browser mag niets bewaren. Je resultaten verdwijnen als je dit venster sluit. Zet cookies aan of gebruik een andere browser.</p>':''}<section class="z-top"><div><h1>Oefenen voor het cspe</h1><p>Kies een profielvak en begin. Alles staat in deze app en je resultaten blijven op dit apparaat bewaard.</p></div>${wie}</section>
   <div class="z-vakken">${O.vakken.map(v=>`<section class="z-vak" data-kleur="${v.id}">
       <div class="z-vlak"><div><h2>${esc(v.naam)}</h2><p>${esc(v.tekst)}</p></div><svg viewBox="0 0 120 112" aria-hidden="true">${BEELD[v.id]}</svg></div>
-      ${v.delen.map(d=>{ const st=stand(d.id), [a,n,w]=st||[]; return `<a class="z-deel" href="#${d.route}"><span class="z-dt"><b>${esc(d.naam)}</b><span>${esc(d.tekst)}</span>${st?`<span class="z-balk"><i style="width:${a/n*100}%"></i></span><small>${a} van ${n} ${w}</small>`:''}</span><span class="z-ga">Start</span></a>`; }).join('')}
+      ${v.delen.map(d=>{ const st=stand(d.id), [a,n,w,deel]=st||[]; return `<a class="z-deel" href="#${d.route}"><span class="z-dt"><b>${esc(d.naam)}</b><span>${esc(d.tekst)}</span>${st?`<span class="z-balk"><i style="width:${(deel==null?a/n:deel)*100}%"></i></span><small>${a} van ${n} ${w}</small>`:''}</span><span class="z-ga">Start</span></a>`; }).join('')}
     </section>`).join('')}</div>
-  <footer class="z-voet">SC Delfland · Zorg &amp; Welzijn · oefenmateriaal in de opbouw van het cspe. Geen product van het CvTE en niet door het CvTE goedgekeurd.${D.aan?' <a href="#docent">Voor docenten</a>':''}</footer>`;
+  <footer class="z-voet">SC Delfland · Zorg &amp; Welzijn · oefenmateriaal in de opbouw van het cspe. Geen product van het CvTE en niet door het CvTE goedgekeurd.${D.aan?' <a href="#docent">Voor docenten</a>':''}<span class="z-versie">Versie ${O.versie.nummer} · ${O.versie.datum}</span></footer>`;
   if(wijzig){ $('z-naam').oninput=e=>{ P.naam=e.target.value; bewaar(); }; $('z-klas').oninput=e=>{ P.klas=e.target.value; bewaar(); }; }
   if(wijzig) $('z-form').onsubmit = async e => { e.preventDefault(); P.naam=$('z-naam').value.trim(); P.klas=$('z-klas').value.trim(); P.niveau=(document.querySelector('[name=z-niv]:checked')||{}).value||P.niveau; bewaar();
     if(D.aan && !(await codeOpslaan(D.netjes($('z-code').value)))) return;
@@ -9373,7 +9336,7 @@ function rijen(){ // beste score per onderdeel, zoals de tabel in Supabase
   return r;
 }
 function syncTekst(){ return !P.code ? 'Je hebt nog geen code ingevuld. Je docent ziet je scores dan niet.' : sync==='fout' ? `Je scores zijn nog niet verstuurd (${esc(P.code)}). Oefen gewoon door, de app probeert het opnieuw.` : sync==='onbekend' ? `Code ${esc(P.code)} werkt niet meer. Vraag je docent om een nieuwe.` : `Je docent ziet je scores onder code ${esc(P.code)}.`; }
-function toonSync(){ const e=$('z-sync'); if(e) e.innerHTML=syncTekst(); }
+function toonSync(){ document.querySelectorAll('#z-sync,[data-sync]').forEach(e=>{ e.innerHTML=syncTekst(); }); }
 async function verstuur(o){
   if(!D.aan || !P.code || bezig) return;
   const r=rijen(), stempel=P.code+JSON.stringify(r); if(!r.length || lees(SYNC)===stempel) return;
@@ -9396,6 +9359,18 @@ async function codeOpslaan(c){
   verstuur(); return true;
 }
 function vraagLeerling(m){ return new Promise(k=>{ m.innerHTML=`Op dit apparaat staan al resultaten van code ${esc(P.code)}. <button type="button" class="z-link" id="z-zelf">Dat ben ik, bewaar ze</button> <button type="button" class="z-link" id="z-nieuw">Ik ben iemand anders, wis ze</button>`; $('z-zelf').onclick=()=>k('zelfde'); $('z-nieuw').onclick=()=>k('nieuw'); $('z-zelf').focus(); }); }
+// na elke afgeronde opdracht: melding tonen en meteen versturen
+let vorige = JSON.stringify(rijen()), meldKlok = 0;
+function meld(t, fout){ let e=$('z-toast'); if(!e){ e=document.createElement('div'); e.id='z-toast'; e.setAttribute('role','status'); document.body.append(e); }
+  e.textContent=t; e.className='aan'+(fout?' let':''); clearTimeout(meldKlok); meldKlok=setTimeout(()=>{ e.className=''; },7000); }
+async function kijkNieuw(){
+  const n=JSON.stringify(rijen()); if(n===vorige) return; vorige=n; if(n==='[]') return;
+  if(!D.aan) return meld('Opgeslagen.');
+  if(!P.code) return meld('Opgeslagen op dit apparaat. Je hebt geen code ingevuld, dus je docent ziet dit niet.', true);
+  await verstuur();
+  meld(sync==='rust' ? 'Opgeslagen en naar je docent gestuurd.' : sync==='onbekend' ? 'Opgeslagen, maar je code werkt niet meer. Vraag je docent om een nieuwe.' : 'Opgeslagen. Versturen lukt nu niet, de app probeert het straks opnieuw.', sync!=='rust');
+}
+setInterval(kijkNieuw,400);
 if(D.aan){
   setInterval(()=>verstuur(),15000); addEventListener('online',()=>verstuur()); addEventListener('hashchange',()=>verstuur());
   document.addEventListener('visibilitychange',()=>{ if(document.hidden) verstuur({keepalive:true}); });
@@ -9423,17 +9398,17 @@ function resultaten(){
   const link = kan ? 'https://outlook.office.com/mail/deeplink/compose?to='+encodeURIComponent(doc.mail)+'&subject='+encodeURIComponent(`Resultaten oefenapp Z&W – ${P.naam} ${P.klas}`.trim())+'&body='+encodeURIComponent(kort.replace(/\n/g,'\r\n')) : '';
   $('app').innerHTML = `<section class="z-rtop"><h1>Mijn resultaten</h1><p>Alles wat je op dit apparaat hebt geoefend, van alle profielvakken bij elkaar.</p></section>
   ${r.length?`<div class="z-rgrid"><div>${vakken.map(v=>`<section class="z-rvak" data-kleur="${O.vakken.find(x=>x.naam===v).id}"><h2>${esc(v)}</h2>${r.filter(x=>x[0]===v).map(x=>`<div class="z-rij"><span><b>${esc(x[1])}</b><small>${esc(x[3])}</small></span><strong>${esc(x[2])}</strong></div>`).join('')}</section>`).join('')}</div>
-  <aside class="z-mail"><h2>Stuur naar je docent</h2>
+  <aside class="z-mail">${D.aan&&P.code?`<h2>Naar je docent</h2><p class="z-status" data-sync role="status">${syncTekst()}</p>`:`<h2>Stuur naar je docent</h2>
     <label for="z-docent">Naar welke docent?</label>
     <select id="z-docent"><option value="">Kies je docent…</option>${O.docenten.map((d,i)=>`<option value="${i}" ${P.docent===i?'selected':''}>${esc(d.naam)}</option>`).join('')}</select>
     ${P.naam?'':'<p class="z-let los">Vul eerst je naam in op het <a href="#start">startscherm</a>.</p>'}
     ${kan?`<a class="z-knop vol" id="z-mail" target="_blank" rel="noopener" href="${esc(link)}">Mail openen in Outlook</a>`:'<span class="z-knop vol uit" aria-disabled="true">Mail openen in Outlook</span>'}
+    <p class="z-klein">Er opent een nieuwe mail. Controleer hem en klik zelf op Verzenden.${D.aan?' Heb je een code van je docent? Vul die in op het startscherm, dan hoef je niet te mailen.':''}</p>`}
     <button type="button" class="z-knop" id="z-kopie">Resultaten kopiëren</button><span id="z-melding" role="status"></span>
-    <textarea id="z-tekst" hidden readonly aria-label="Resultaten als tekst"></textarea>
-    <p class="z-klein">Er opent een nieuwe mail. Controleer hem en klik zelf op Verzenden.</p></aside></div>`
+    <textarea id="z-tekst" hidden readonly aria-label="Resultaten als tekst"></textarea></aside></div>`
   :'<p class="z-leeg">Je hebt nog niets afgemaakt. Kies op het <a href="#start">startscherm</a> een profielvak en maak je eerste oefening.</p>'}`;
   if(!r.length) return;
-  $('z-docent').onchange = e => { P.docent = e.target.value===''?null:+e.target.value; bewaar(); resultaten(); };
+  if($('z-docent')) $('z-docent').onchange = e => { P.docent = e.target.value===''?null:+e.target.value; bewaar(); resultaten(); };
   $('z-kopie').onclick = () => { const nood=()=>{ const t=$('z-tekst'); t.hidden=false; t.value=tekst; t.focus(); t.select(); $('z-melding').textContent='Kopieer de tekst hieronder.'; };
     try{ navigator.clipboard.writeText(tekst).then(()=>{ $('z-melding').textContent='Gekopieerd.'; }, nood); }catch(e){ nood(); } };
 }
