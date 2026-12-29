@@ -1772,6 +1772,9 @@ body:has(.onderdeel-extra){padding-bottom:0}
 #z-toast{position:fixed;inset-inline:16px;bottom:18px;margin:auto;width:fit-content;max-width:calc(100% - 32px);z-index:99;padding:13px 20px;border-radius:10px;background:#0c4525;color:#fff;font:700 1rem/1.35 "Atkinson Hyperlegible","Segoe UI",sans-serif;box-shadow:0 6px 24px #0005;visibility:hidden;opacity:0;transition:opacity .2s}
 #z-toast.aan{visibility:visible;opacity:1}#z-toast.let{background:#5c3d00}.z-geen{margin-bottom:18px}
 .z-versie{display:block;margin-top:6px}.z-status{margin:0}
+#z-weg{border:0;border-radius:14px;padding:24px;max-width:min(440px,calc(100vw - 32px));background:var(--z-vlak);color:var(--z-ink);font:16px/1.5 "Atkinson Hyperlegible","Segoe UI",sans-serif;box-shadow:0 14px 50px #0007}#z-weg::backdrop{background:#0a1222b3}
+#z-weg h2{font:800 1.4rem/1.15 "Archivo",sans-serif;margin:0 0 10px;color:inherit}#z-weg p{margin:0 0 20px}#z-weg div{display:flex;flex-wrap:wrap;gap:10px}
+#z-weg button{all:unset;box-sizing:border-box;cursor:pointer;min-height:44px;padding:9px 18px;border:1.5px solid var(--z-ink);border-radius:8px;font-weight:700}#z-weg .vol{background:var(--z-ink);color:var(--z-bg)}#z-weg button:focus-visible{outline:3px solid #2f7de1;outline-offset:2px}
 </style>
 </head>
 <body data-vak="">
@@ -1784,7 +1787,7 @@ body:has(.onderdeel-extra){padding-bottom:0}
 window.Oefenapp = { data:{}, onderdelen:{}, registreer(id, maak){ this.onderdelen[id] = maak; }, plaatjes:{}, beeld(b){ Object.assign(this.plaatjes, b); } };
 
 /* Versie: staat onderaan het startscherm en de docentpagina */
-Oefenapp.versie = { nummer:'1.4', datum:'29 december 2026' };
+Oefenapp.versie = { nummer:'1.5', datum:'29 december 2026' };
 
 /* Mag deze browser niets bewaren? Dan onthoudt de app alles zolang het venster open is. */
 try{ localStorage.setItem('zw-test','1'); localStorage.removeItem('zw-test'); }catch(e){
@@ -3791,6 +3794,7 @@ function render(){
   app.innerHTML = topbar() + (view.screen==='home'? homeView() : caseView()) + footer();
   bindTop();
   if(view.screen==='home') bindHome(); else bindCase();
+  HOST.volg(runtime);
 }
 function topbar(){ return ''; }
 function bindTop(){
@@ -3857,7 +3861,7 @@ function caseView(){
   </div>`;
 }
 function bindCase(){
-  $('#home').onclick=()=>{ stopFilm(); view={screen:'home'}; render(); window.scrollTo(0,0); };
+  $('#home').onclick=()=>HOST.weg(()=>{ stopFilm(); view={screen:'home'}; render(); window.scrollTo(0,0); });
   document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{ stopFilm(); view.tab=b.dataset.tab; render(); });
   const c=caseById(view.caseId);
   ({intro:bindIntro,o1:bindQuiz,o2:bindChat,o3:bindEhbo,o4:bindFilm,res:bindRes})[view.tab](c);
@@ -4354,7 +4358,7 @@ function ehboView(c){
     html+=`<section class="q"><h3>c · ${bb?'Vraag':'Vragen'} van de examinator <span class="muted small">(${qs.length}p)</span></h3>
       <p class="small muted">De ${bb?'vraag gaat':'vragen gaan'} over EHBO, maar niet over de opdracht die je net deed.</p>
       ${qs.map((q,k)=>`<div class="card q"><b>${k+1}. ${esc(q.q)}</b><div class="opts">${q.o.map((o,j)=>`<button class="opt ${st.oral[k]!==undefined?(j===q.a?'right':(j===st.oral[k]?'wrong':'')):''}" data-oral="${k}:${j}" ${st.oral[k]!==undefined?'disabled':''}><span class="l">${'ABCD'[j]}</span><span>${esc(o)}</span></button>`).join('')}</div></div>`).join('')}
-      ${allDone?(()=>{const op=qs.filter((q,k)=>st.oral[k]===q.a).length; const tot=matScore()+st.orderPts+op; R(c.id).o3={score:tot, mats:matScore(), matMax, order:st.orderPts, oral:op, oralMax:qs.length}; save();
+      ${allDone?(()=>{const op=qs.filter((q,k)=>st.oral[k]===q.a).length; const tot=matScore()+st.orderPts+op; R(c.id).o3={score:tot, mats:matScore(), matMax, order:st.orderPts, oral:op, oralMax:qs.length}; st.af=true; save();
         return `<div class="total"><b>${tot}</b><span>van 9 punten</span></div><p class="small muted">Materialen ${matScore()}/${matMax} · volgorde ${st.orderPts}/5 · ${bb?'vraag':'vragen'} ${op}/${qs.length}</p>
         <div class="row"><button class="btn ghost" id="eh-again">Opnieuw oefenen</button><button class="btn primary" data-go="o4">Naar opdracht 4</button></div>`;})():''}
     </section>`;
@@ -4557,6 +4561,7 @@ function bindRes(c){
 return {
   open(){  Object.assign(S, HOST.profiel(['bb','kb'])); view={screen:'home'}; runtime={}; render(); },
   profiel(){ Object.assign(S, HOST.profiel(['bb','kb'])); save(); render(); },
+  bezig(){ return view.screen==='case' && HOST.begonnen(runtime); },
   sluit(){ stopFilm(); if(window.__hintTimer) clearInterval(window.__hintTimer); if(runtime.chat&&runtime.chat.timer) clearInterval(runtime.chat.timer); }
 };
 });
@@ -5176,8 +5181,8 @@ function endView(){
     <ul class="review">${run.qs.map((q,i)=>{const s=run.sc[i];return `<li><span class="mark ${s===1?'y':s===0?'n':'h'}">${s===1?'✓':s===0?'✗':'½'}</span><div><b>${esc(q.q)}</b><div class="ans model">${esc(rightAnswer(q))}</div></div></li>`;}).join('')}</ul>`;
 }
 function bindCh(){
-  $('#home').onclick=()=>{ view={screen:'home'}; run=null; render(); window.scrollTo(0,0); };
-  $$('[data-tab]').forEach(b=>b.onclick=()=>openCh(b.dataset.tab));
+  $('#home').onclick=()=>HOST.weg(()=>{ view={screen:'home'}; run=null; render(); window.scrollTo(0,0); });
+  $$('[data-tab]').forEach(b=>b.onclick=()=>HOST.weg(()=>openCh(b.dataset.tab)));
   if(run.end){
     const rw=$('#redo-wrong'); if(rw) rw.onclick=()=>{ const w=run.qs.filter((_,i)=>run.sc[i]!==1); startRun(view.ch,w); render(); window.scrollTo(0,0); };
     $('#redo').onclick=()=>{ startRun(view.ch); render(); window.scrollTo(0,0); };
@@ -5354,7 +5359,7 @@ function cEndView(){
 
 /* ---------- interactie ---------- */
 function bindCspe(){
-  $('#home').onclick=()=>{ view={screen:'home'}; run=null; render(); window.scrollTo(0,0); };
+  $('#home').onclick=()=>HOST.weg(()=>{ view={screen:'home'}; run=null; render(); window.scrollTo(0,0); });
   $$('[data-cs]').forEach(b=>b.onclick=()=>openCspe(b.dataset.cs));
   $$('[data-mode]').forEach(b=>b.onclick=()=>{ run.exam=b.dataset.mode==='1'; view.exam=run.exam; render(); });
   const refresh=()=>{ const y=window.scrollY; render(); window.scrollTo(0,y); };
@@ -5389,6 +5394,11 @@ return {
   profiel(){ const oud=S.level; Object.assign(S, HOST.profiel(['bb','kb','gl'])); save();
     if(S.level!==oud){ if(view.screen==='ch') startRun(view.ch); if(view.screen==='cspe'){ if(cspeSet(view.j)) startCspe(view.j,view.exam); else view={screen:'home'}; } }
     render(); },
+  bezig(){ // begonnen, nog geen uitslag; 'alleen foute vragen' telt niet mee voor de score
+    if(!run || run.end || run.retry || view.screen==='home') return false;
+    if(Object.keys(run.checked).length) return true;
+    return run.cs ? run.ans.some(a=>Object.keys(a.p).length||Object.keys(a.g).length) : Object.values(run.ans).some(a=>a!=null&&a!==''&&(typeof a!=='object'||Object.keys(a).length));
+  },
   sluit(){}
 };
 });
@@ -6363,6 +6373,7 @@ function render(){
   app.innerHTML = topbar() + (view.screen==='home'? homeView() : caseView()) + footer();
   bindTop();
   if(view.screen==='home') bindHome(); else bindCase();
+  HOST.volg(runtime);
 }
 function topbar(){ return ''; }
 function bindTop(){ document.querySelectorAll('[data-level]').forEach(b=>b.onclick=()=>{S.level=b.dataset.level; save(); render();}); }
@@ -6428,7 +6439,7 @@ function caseView(){
 }
 function stopAll(){ if(window.__hintTimer) clearInterval(window.__hintTimer); try{ TTS&&TTS.stop&&TTS.stop(); }catch(e){} try{ window.speechSynthesis&&speechSynthesis.cancel(); }catch(e){} }
 function bindCase(){
-  $('#home').onclick=()=>{ stopAll(); view={screen:'home'}; render(); window.scrollTo(0,0); };
+  $('#home').onclick=()=>HOST.weg(()=>{ stopAll(); view={screen:'home'}; render(); window.scrollTo(0,0); });
   document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{ stopAll(); view.tab=b.dataset.tab; render(); window.scrollTo(0,0); });
   const c=caseById(view.caseId);
   ({intro:bindIntro,o1:bindQuiz,o2:bindDoc,o3:bindChat,o4:bindPrak,res:bindRes})[view.tab](c);
@@ -7252,7 +7263,7 @@ function prakView(c){
     </section>`; }).join('');
   let end='';
   if(allChecked){
-    R(c.id).o4={score:total, secs:p.sections.map(s=>({code:s.code,pts:secScore(s,st),max:s.max}))}; save();
+    R(c.id).o4={score:total, secs:p.sections.map(s=>({code:s.code,pts:secScore(s,st),max:s.max}))}; st.af=true; save();
     end=`${S.level==='kb'&&st.whyQ.length?`<section class="q"><h3>Waarom? <span class="muted small">(kader · oefening, geen punten)</span></h3>
       ${st.whyQ.map((w,wi)=>`<div class="card q"><b>${esc(w.q)}</b><div class="opts">${w.o.map((o,j)=>`<button class="opt ${st.why[wi]!==undefined?(j===w.a?'right':(j===st.why[wi]?'wrong':'')):''}" data-why="${wi}:${j}" ${st.why[wi]!==undefined?'disabled':''}><span class="l">${'ABCD'[j]}</span><span>${esc(o)}</span></button>`).join('')}</div></div>`).join('')}</section>`:''}
       <div class="total"><b>${total}</b><span>van 6 punten</span></div>
@@ -7303,6 +7314,7 @@ function bindPrak(c){
 return {
   open(){  Object.assign(S, HOST.profiel(['bb','kb'])); view={screen:'home'}; runtime={}; render(); },
   profiel(){ Object.assign(S, HOST.profiel(['bb','kb'])); save(); render(); },
+  bezig(){ return view.screen==='case' && HOST.begonnen(runtime); },
   sluit(){ stopAll(); }
 };
 });
@@ -7883,7 +7895,7 @@ function quiz() {
   const qs = qItems();
   const qIndex = qs.findIndex(([, i]) => i === S.i);
   const top = h('div', { class: 'top' },
-    h('button', { class: 'ghost', onclick: () => { if (confirmLeave()) home(); } }, '← Terug naar overzicht'),
+    h('button', { class: 'ghost', onclick: () => HOST.weg(home) }, '← Terug naar overzicht'),
     h('div', { class: 'ttl' }, S.title),
     h('div', { class: 'count' }, it.kind === 'q' ? `Vraag ${qIndex + 1} / ${qs.length}` : 'Informatie'));
   const dots = h('div', { class: 'dots' }, ...S.items.map((x, i) => {
@@ -7943,7 +7955,6 @@ function quiz() {
   window.scrollTo(0, 0);
 }
 function altAnswers(p) { return Object.values(p.decl).some(d => d.interpretation && d.interpretation.includes('|')); }
-function confirmLeave() { return true; }
 function check(it, r) {
   const p = parseItem(it);
   r.checked = true;
@@ -7961,6 +7972,7 @@ function showContext(it) {
 }
 
 function results() {
+  S.klaar = true;
   const qs = qItems();
   let got = 0, max = 0;
   for (const [it, i] of qs) { max += it.maxScore; got += S.res[i].checked ? S.res[i].score : 0; }
@@ -7993,7 +8005,7 @@ function snippet(it) {
 }
 
 
-return { open(){ home(); }, profiel(){}, sluit(){ document.querySelectorAll('.overlay').forEach(x=>x.remove()); } };
+return { open(){ home(); }, bezig(){ return !!S && !S.klaar && S.res.some(r => r.checked || Object.values(r.responses).some(v => Array.isArray(v) ? v.length : v != null && v !== '')); }, profiel(){}, sluit(){ document.querySelectorAll('.overlay').forEach(x=>x.remove()); } };
 });
 </script>
 <script>
@@ -8680,6 +8692,7 @@ function render(){
   app.innerHTML = topbar() + (view.screen==='home'? homeView() : caseView()) + footer();
   bindTop();
   if(view.screen==='home') bindHome(); else bindCase();
+  HOST.volg(runtime);
 }
 function topbar(){ return ''; }
 function bindTop(){ $$('[data-level]').forEach(b=>b.onclick=()=>{S.level=b.dataset.level; save(); render();}); }
@@ -8746,7 +8759,7 @@ function caseView(){
   </div>`;
 }
 function bindCase(){
-  $('#home').onclick=()=>{ view={screen:'home'}; render(); window.scrollTo(0,0); };
+  $('#home').onclick=()=>HOST.weg(()=>{ view={screen:'home'}; render(); window.scrollTo(0,0); });
   $$('[data-tab]').forEach(b=>b.onclick=()=>{ view.tab=b.dataset.tab; render(); window.scrollTo(0,0); });
   const c=caseById(view.caseId);
   ({intro:bindGo,o1:bindVerslag,o2:bindKosten,o3:bindQuiz,o4:bindKaarten,o5:bindRooster,res:bindRes})[view.tab](c);
@@ -9160,6 +9173,7 @@ function bindRes(c){
 return {
   open(){  Object.assign(S, HOST.profiel(['bb','kb'])); view={screen:'home'}; runtime={}; render(); },
   profiel(){ Object.assign(S, HOST.profiel(['bb','kb'])); save(); render(); },
+  bezig(){ return view.screen==='case' && HOST.begonnen(runtime); },
   sluit(){  }
 };
 });
@@ -9218,8 +9232,32 @@ const HOST = {
   docenten:O.docenten,
   actief:id => nu === id,
   profiel:toegestaan => ({name:P.naam, klas:P.klas, docent:P.docent, level:toegestaan.includes(P.niveau)?P.niveau:'kb'}),
-  status:() => syncTekst()
+  status:() => syncTekst(),
+  volg, begonnen, weg
 };
+/* ---------- Waarschuwen als een opdracht nog niet af is ---------- */
+const begin = new WeakMap(); // hoe een opdracht eruitzag toen hij werd geopend
+const LOS = new Set(['sel','open','opdOpen','peekOpen','peeks','timer','timeLeft','busy','confirmEnd','mode','lastAct','hint','hintOn','hints','phase','ended','ai','vmPlays','vmText','fits','started','i']);
+const foto = o => { try{ return JSON.stringify(o,(k,v)=>LOS.has(k)?undefined:v); }catch(e){ return ''; } };
+function volg(runtime){ Object.values(runtime).forEach(o=>{ if(o && typeof o==='object' && !begin.has(o)) begin.set(o,foto(o)); }); }
+function begonnen(runtime){ return Object.values(runtime).some(o=>o && typeof o==='object' && begin.has(o) && !(o.done===true || o.submitted || o.af || o.phase==='done' || o.step===3) && foto(o)!==begin.get(o)); }
+function bezigMet(){ const g=nu&&gestart[nu]; try{ return !!(g && g.bezig && g.bezig()); }catch(e){ return false; } }
+function weg(doe){ // vraagt eerst na als er iets niet af is
+  if(!bezigMet()) return doe();
+  let d=$('z-weg'); if(d) d.remove();
+  d=document.createElement('dialog'); d.id='z-weg'; d.setAttribute('aria-labelledby','z-wegt');
+  d.innerHTML='<h2 id="z-wegt">Je bent nog niet klaar</h2><p>Deze opdracht is nog niet af. Als je nu stopt, moet je hem opnieuw maken. Wat al af was, blijft bewaard.</p><div><button type="button" class="vol" id="z-verder">Verder werken</button><button type="button" id="z-stop">Toch stoppen</button></div>';
+  document.body.append(d); d.addEventListener('close',()=>d.remove());
+  $('z-verder').onclick=()=>d.close(); $('z-stop').onclick=()=>{ d.close(); doe(); };
+  d.showModal(); $('z-verder').focus();
+}
+addEventListener('beforeunload',e=>{ if(bezigMet()){ e.preventDefault(); e.returnValue=''; } });
+let hier = location.hash;
+function navigeer(){
+  const naar = location.hash; if(naar===hier) return;
+  if(bezigMet()){ const terug=hier; history.replaceState(null,'',terug||'#start'); weg(()=>{ sluit(); if(location.hash===naar) ga(); else location.hash=naar||'#start'; }); return; }
+  hier = naar; ga();
+}
 function script(src){ return new Promise((ok,fout)=>{ const s=document.createElement('script'); s.src=src; s.onload=ok; s.onerror=()=>{ s.remove(); fout(new Error(src)); }; document.head.append(s); }); }
 async function laad(id){
   if(id==='mg' && !O.data.mg){ // eerst de plaatjes, dan de vragen
@@ -9278,8 +9316,8 @@ function kop(pad, d, docent){
     ${d&&P.niveau==='gl'&&d.id!=='toets'?'<p class="z-let">Hier zijn geen aparte vragen voor de gemengde leerweg. Je oefent met de kadervragen.</p>':''}`;
   $('kop').querySelectorAll('[data-niveau]').forEach(k=>k.onclick=()=>{
     if(P.niveau===k.dataset.niveau) return;
-    P.niveau = k.dataset.niveau; bewaar(); kop(pad,d);
-    if(nu) gestart[nu].profiel(); else if(location.hash==='#resultaten') resultaten(); else start();
+    weg(()=>{ P.niveau = k.dataset.niveau; bewaar(); kop(pad,d);
+      if(nu){ if(bezigMet()) gestart[nu].open(); else gestart[nu].profiel(); } else if(location.hash==='#resultaten') resultaten(); else start(); });
   });
 }
 
@@ -9413,7 +9451,7 @@ function resultaten(){
     try{ navigator.clipboard.writeText(tekst).then(()=>{ $('z-melding').textContent='Gekopieerd.'; }, nood); }catch(e){ nood(); } };
 }
 
-addEventListener('hashchange', ga);
+addEventListener('hashchange', navigeer);
 ga(); verstuur();
 })();
 </script>
