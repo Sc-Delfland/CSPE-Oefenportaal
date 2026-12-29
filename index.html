@@ -1746,6 +1746,29 @@ body[data-vak=""]{background:var(--z-bg);color:var(--z-ink);font:16px/1.5 "Atkin
 #app.onderdeel-extra{max-width:none;padding:0}
 #app.onderdeel-extra iframe{display:block;width:100%;height:calc(100vh - 60px);height:calc(100dvh - 60px);min-height:480px;border:0}
 body:has(.onderdeel-extra){padding-bottom:0}
+/* code en versturen */
+.z-codeuitleg{flex-basis:100%;margin:0!important;font-size:.92rem!important;max-width:none!important}.z-sync{display:block;font-size:.92rem;color:var(--z-zacht)}.z-voet a{color:inherit}
+/* docentpagina */
+.d-login{max-width:400px;margin:4vh auto;display:grid;gap:14px}.d-login label,.d-kaart label{display:grid;gap:4px;font-weight:700}.d-login h1{margin:0}
+.z-scherm :is(.d-login,.d-kaart,.d-lijst) input,.d-kop select,.d-kaart textarea{font:inherit;font-size:16px;font-weight:400;width:100%;min-height:44px;padding:8px 12px;border:1.5px solid var(--z-zacht);border-radius:8px;background:var(--z-vlak);color:var(--z-ink)}
+.d-fout{margin:0;color:#b3261e;font-weight:700}.d-fout:empty{display:none}
+.d-kop{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;margin-bottom:14px}.d-kop h1{font-size:clamp(1.7rem,4vw,2.3rem);margin:0}
+.d-knoppen{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.d-knoppen label{font-weight:700;display:flex;align-items:center;gap:8px}.d-kop select{width:auto}
+.d-som{font-size:1.1rem;margin:18px 0 14px}.d-som b{font-size:1.5rem;font-family:"Archivo",sans-serif}
+.d-tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}.d-tabs button{font:700 .95rem/1 inherit;font-family:inherit;font-size:.95rem;font-weight:700;min-height:44px;padding:0 15px;border:1.5px solid var(--z-lijn);border-radius:8px;background:transparent;color:var(--z-ink);cursor:pointer}.d-tabs button[aria-pressed=true]{background:var(--z-ink);border-color:var(--z-ink);color:var(--z-bg)}
+.d-rol{overflow-x:auto;border:1.5px solid var(--z-lijn);border-radius:10px}
+.d-tab{border-collapse:separate;border-spacing:0;width:100%;font-variant-numeric:tabular-nums}
+.d-tab th,.d-tab td{padding:7px 10px;text-align:center;border-bottom:1px solid var(--z-lijn);border-inline-start:1px solid var(--z-lijn);white-space:nowrap;line-height:1.25}
+.d-tab tr:last-child>*{border-bottom:0}.d-tab thead th{background:var(--z-ink);color:var(--z-bg);font-size:.92rem;vertical-align:bottom}
+.d-tab small{display:block;font-weight:400;font-size:.8rem}.d-tab .d-naam{text-align:start;position:sticky;inset-inline-start:0;z-index:1;border-inline-start:0}.d-tab tbody .d-naam{background:var(--z-vlak)}
+.d-tab thead button{all:unset;cursor:pointer;min-height:30px;text-decoration:underline;text-decoration-color:transparent}.d-tab thead button[aria-pressed=true]{text-decoration-color:currentColor}.d-tab thead button:focus-visible{outline:2px solid #8fd3ff}
+.goed{background:#cfeeda;color:#0c4525}.half{background:#fbe6b0;color:#523800}.laag{background:#f8cfca;color:#6d140d}.bezig{background:#dfe5ef;color:#2f3d57}.d-tab .leeg{color:var(--z-zacht)}.d-tab .lang{font-weight:700}
+.d-uitleg{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 8px}.d-uitleg span{padding:3px 11px;border-radius:6px;font-size:.88rem}
+.d-codes{display:grid;grid-template-columns:280px minmax(0,1fr);gap:20px;align-items:start;margin-top:18px}.d-kaart{border:1.5px solid var(--z-lijn);border-radius:12px;padding:18px;display:grid;gap:13px;background:var(--z-vlak)}.d-kaart p{margin:0}
+.d-lijst{display:grid;gap:6px}.d-lijst>div{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center}.d-lijst code{font:700 1.05rem ui-monospace,Consolas,monospace}
+#app .z-knop.rood{border-color:#b3261e;color:#b3261e}.zeker{color:#b3261e!important}
+:root[data-theme="dark"] :is(.d-fout,.zeker,#app .z-knop.rood){color:#ff8a80!important}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) :is(.d-fout,.zeker,#app .z-knop.rood){color:#ff8a80!important}}
+@media(max-width:700px){.d-codes{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body data-vak="">
@@ -1786,6 +1809,196 @@ Oefenapp.examens = {
 };
 Oefenapp.hoofdstukken = ['Een beroep in zorg en welzijn','Werken met een zorgdossier','Beroepshouding en vaardigheden','Persoonlijke verzorging','Beperkingen in de motoriek','Tiltechnieken en ergonomisch werken','Eerste hulp bij ongelukken','EHBO bij kleine wonden en ander letsel','Ziek zijn','Technologie in de zorg'];
 Oefenapp.mgExamens = {'blauw-2026':'Blauw 2026','rood-2026':'Rood 2026','blauw-2025':'Blauw 2025','rood-2025':'Rood 2025','blauw-2024':'Blauw 2024','rood-2024':'Rood 2024','blauw-2023':'Blauw 2023','rood-2023':'Rood 2023','rood-2022':'Rood 2022'};
+</script>
+<script>
+/* =========================================================
+   KOPPELING MET SUPABASE
+   Vul hier de Project URL en de publishable key in. Die twee mogen openbaar zijn.
+   Zet hier NOOIT de secret key, service_role key of het databasewachtwoord neer.
+   proef:true = proefversie met verzonnen leerlingen, er gaat niets naar internet.
+   ========================================================= */
+Oefenapp.koppeling = { url:'https://rbhapldlxijxbdqendab.supabase.co', sleutel:'sb_publishable_BgXICIRvjLZwEchq2J_5EQ_xAwPdK7g', proef:false };
+
+Oefenapp.opslag = (function(){
+  const K = Oefenapp.koppeling, live = !!(K.url && K.sleutel) && !K.proef;
+  const ALFABET = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789'; // zonder I, L, O, 0 en 1: die lijken op elkaar
+  const nieuweCode = () => 'ZW-'+Array.from({length:6},()=>{ let b; do b=crypto.getRandomValues(new Uint8Array(1))[0]; while(b>=248); return ALFABET[b%31]; }).join('');
+  const netjes = c => { const s=String(c||'').toUpperCase().replace(/[^A-Z0-9]/g,'').replace(/^ZW/,''); return s ? 'ZW-'+s : ''; };
+  const geldig = c => /^ZW-[A-HJKMNP-Z2-9]{6}$/.test(c);
+
+  /* ---------- echt: Supabase ---------- */
+  const basis = K.url.replace(/(\/rest\/v1)?\/*$/,''), SK='zw-docent-sessie';
+  let sessie = null; try{ sessie = JSON.parse(sessionStorage.getItem(SK)||'null'); }catch(e){}
+  const zetSessie = s => { sessie=s; try{ s?sessionStorage.setItem(SK,JSON.stringify(s)):sessionStorage.removeItem(SK); }catch(e){} };
+  async function vraag(pad, o={}, docent){
+    const r = await fetch(basis+pad, {...o, headers:{apikey:K.sleutel,'Content-Type':'application/json',...(docent&&sessie?{Authorization:'Bearer '+sessie.access_token}:{}),...o.headers}});
+    if(r.status===401 && docent && sessie && !o.tweede){ if(await ververs()) return vraag(pad,{...o,tweede:true},true); zetSessie(null); throw new Error('uitgelogd'); }
+    const t = await r.text(); let j=null; try{ j=t?JSON.parse(t):null; }catch(e){}
+    if(!r.ok) throw Object.assign(new Error((j&&(j.msg||j.message||j.error_description))||('fout '+r.status)),{status:r.status});
+    return j;
+  }
+  const inlog = (soort,b) => vraag('/auth/v1/token?grant_type='+soort,{method:'POST',body:JSON.stringify(b)});
+  async function ververs(){ try{ zetSessie(await inlog('refresh_token',{refresh_token:sessie.refresh_token})); return true; }catch(e){ return false; } }
+  const rpc = (f,b,docent,o) => vraag('/rest/v1/rpc/'+f,{method:'POST',body:JSON.stringify(b),...o},docent);
+  async function alles(pad){ let uit=[], n=0; for(;;){ const r=await vraag(`${pad}&limit=1000&offset=${n}`,{},true); uit=uit.concat(r); if(r.length<1000) return uit; n+=1000; } }
+  const echt = {
+    controleer: c => rpc('controleer_code',{p_code:c}),
+    stuur: (c,rijen,o) => rpc('sla_scores_op',{p_code:c,p_rijen:rijen},false,o),
+    binnen: () => !!sessie,
+    async login(mail,ww){ zetSessie(await inlog('password',{email:mail,password:ww})); if(!(await rpc('is_docent',{},true))){ await this.uit(); throw new Error('geen docent'); } },
+    async uit(){ try{ await vraag('/auth/v1/logout',{method:'POST'},true); }catch(e){} zetSessie(null); },
+    leerlingen: () => alles('/rest/v1/leerlingen?select=code,klas,aangemaakt&order=code'),
+    scores: klas => alles('/rest/v1/scores?select=code,onderdeel,niveau,score,max,af,van,keren,laatst,leerlingen!inner(klas)&leerlingen.klas=eq.'+encodeURIComponent(klas)+'&order=code,onderdeel'),
+    maak: lijst => vraag('/rest/v1/leerlingen',{method:'POST',body:JSON.stringify(lijst),headers:{Prefer:'return=minimal'}},true),
+    wis: code => vraag('/rest/v1/leerlingen?code=eq.'+encodeURIComponent(code),{method:'DELETE'},true),
+    wisKlas: klas => vraag('/rest/v1/leerlingen?klas=eq.'+encodeURIComponent(klas),{method:'DELETE'},true)
+  };
+
+  /* ---------- proef: verzonnen klas, alleen in deze browser ---------- */
+  const PK='zw-proef-database', VOORBEELD='ZW-PRF234';
+  let db=null, inProef=false;
+  function proefDb(){
+    if(db) return db;
+    try{ db=JSON.parse(localStorage.getItem(PK)||'null'); }catch(e){}
+    if(!db){
+      let z=7; const w=()=>(z=(z*16807)%2147483647)/2147483647, dag=86400000, nu=Date.now();
+      const code=()=>'ZW-'+Array.from({length:6},()=>ALFABET[Math.floor(w()*31)]).join('');
+      db={leerlingen:[{code:VOORBEELD,klas:'3BB proef'}],scores:[]};
+      for(let i=0;i<23;i++) db.leerlingen.push({code:code(),klas:'3BB proef'});
+      db.leerlingen.slice(1).forEach((l,i)=>{ const ijver=i%9===4?0:.25+w()*.75, kan=.4+w()*.55, zet=(onderdeel,max,van,p)=>{ if(w()>ijver*p) return; const af=van>1?1+Math.floor(w()*van):1, deel=van>1?af/van:1;
+          db.scores.push({code:l.code,onderdeel,niveau:'bb',max,van,af,score:Math.round(max*deel*Math.min(1,Math.max(.1,kan+(w()-.5)*.35))),keren:1+Math.floor(w()*3),laatst:new Date(nu-w()*(i%5?12:40)*dag).toISOString()}); };
+        [10,10,10,15,12,10,14,12,13,6].forEach((m,h)=>zet('toets-bb-'+(h+1),m,1,1.15-h*.09)); zet('toets-bb-mix',20,1,.3);
+        ['mz','mo','ma'].forEach(v=>['A','B','C'].forEach((c,n)=>zet(v+'-'+c,25,v==='ma'?5:4,.7-n*.25)));
+        ['blauw-2026','rood-2026','blauw-2025'].forEach((e,n)=>zet('mg-'+e,100,1,.55-n*.15)); });
+      bewaarDb();
+    }
+    return db;
+  }
+  const bewaarDb = () => { try{ localStorage.setItem(PK,JSON.stringify(db)); }catch(e){} };
+  const proef = {
+    controleer: async c => proefDb().leerlingen.some(l=>l.code===c),
+    async stuur(c,rijen){ const d=proefDb(); if(!d.leerlingen.some(l=>l.code===c)) return false;
+      rijen.forEach(r=>{ const o=d.scores.find(s=>s.code===c&&s.onderdeel===r.onderdeel); if(!o) d.scores.push({...r,code:c,laatst:new Date().toISOString()}); else if(r.score>o.score||r.af>o.af||r.keren>o.keren) Object.assign(o,{score:Math.max(o.score,r.score),max:r.max||o.max,niveau:r.niveau,af:Math.max(o.af,r.af),van:r.van,keren:Math.max(o.keren,r.keren),laatst:new Date().toISOString()}); }); bewaarDb(); return true; },
+    binnen: () => inProef, async login(){ inProef=true; }, async uit(){ inProef=false; },
+    leerlingen: async () => proefDb().leerlingen.slice(),
+    scores: async klas => { const d=proefDb(), k=new Set(d.leerlingen.filter(l=>l.klas===klas).map(l=>l.code)); return d.scores.filter(s=>k.has(s.code)); },
+    async maak(lijst){ proefDb().leerlingen.push(...lijst); bewaarDb(); },
+    async wis(code){ const d=proefDb(); d.leerlingen=d.leerlingen.filter(l=>l.code!==code); d.scores=d.scores.filter(s=>s.code!==code); bewaarDb(); },
+    async wisKlas(klas){ for(const l of proefDb().leerlingen.filter(l=>l.klas===klas)) await this.wis(l.code); }
+  };
+  return Object.assign(live?echt:proef, {aan:live||!!K.proef, proef:!live, voorbeeld:VOORBEELD, nieuweCode, netjes, geldig});
+})();
+</script>
+<script>
+/* Docentpagina: inloggen, klasoverzicht en leerlingcodes (adres: …/#docent) */
+Oefenapp.docentpagina = (function(){
+  const O=Oefenapp, D=O.opslag, $=id=>document.getElementById(id);
+  const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  // namen blijven op deze computer en gaan nooit naar de database
+  const NK='zw-docent-namen'; let namen={}; try{ namen=JSON.parse(localStorage.getItem(NK)||'{}')||{}; }catch(e){}
+  const bewaarNamen=()=>{ try{ localStorage.setItem(NK,JSON.stringify(namen)); }catch(e){} };
+  let lln=[], sc=[], klas='', tab='alles', scherm='overzicht', volg='naam', melding='';
+  const app=()=>$('app'), hier=()=>location.hash==='#docent';
+  const getal=x=>String(Math.round(x*10)/10).replace('.',',');
+  const datum=d=>new Date(d).toLocaleDateString('nl-NL',{day:'numeric',month:'short'});
+  const klassen=()=>[...new Set(lln.map(l=>l.klas))].sort((a,b)=>a.localeCompare(b,'nl',{numeric:true}));
+  const TABS=[['alles','Alle vakken'],['toets','M&Z toetsen'],['mz','M&Z examens'],['ma','M&A examens'],['mo','M&O examens'],['mg','M&G examens']];
+  const soort=o=>o.split('-')[0];
+
+  async function open(){
+    if(!D.binnen()) return login();
+    app().innerHTML='<p class="z-laden" role="status">Resultaten laden…</p>';
+    try{ lln=await D.leerlingen(); if(!klassen().includes(klas)) klas=klassen()[0]||''; sc=klas?await D.scores(klas):[]; if(hier()) teken(); }
+    catch(e){ if(!hier()) return; if(!D.binnen()) return login('Je bent uitgelogd. Log opnieuw in.');
+      app().innerHTML='<p class="z-laden">De resultaten konden niet laden. Controleer je internet. <button type="button" class="z-knop" id="d-weer">Opnieuw proberen</button></p>'; $('d-weer').onclick=open; }
+  }
+  function login(fout){
+    app().innerHTML=`<form class="d-login" id="d-form"><h1>Docentpagina</h1>
+      ${D.proef?'<p class="z-let los">Dit is de proefversie met verzonnen leerlingen. Je hoeft niets in te vullen.</p>':`
+      <label for="d-mail">E-mailadres<input id="d-mail" type="email" autocomplete="username" required></label>
+      <label for="d-ww">Wachtwoord<input id="d-ww" type="password" autocomplete="current-password" required></label>`}
+      <p class="d-fout" role="alert">${esc(fout||'')}</p><button class="z-knop vol" type="submit">${D.proef?'Bekijk de proefklas':'Inloggen'}</button></form>`;
+    $('d-form').onsubmit=async e=>{ e.preventDefault(); const k=e.submitter; if(k) k.disabled=true;
+      try{ await D.login(D.proef?'':$('d-mail').value.trim(), D.proef?'':$('d-ww').value); open(); }
+      catch(x){ if(k) k.disabled=false; document.querySelector('.d-fout').textContent = x.message==='geen docent'?'Dit account staat niet in de lijst met docenten.':x.status===400?'E-mailadres of wachtwoord klopt niet.':'Inloggen lukt nu niet. Controleer je internet.'; } };
+  }
+
+  function teken(){
+    app().innerHTML=`<div class="d-kop"><h1>Voortgang${klas?' '+esc(klas):''}</h1><div class="d-knoppen">
+        ${klassen().length>1?`<label for="d-klas">Klas <select id="d-klas">${klassen().map(k=>`<option ${k===klas?'selected':''}>${esc(k)}</option>`).join('')}</select></label>`:''}
+        <button type="button" class="z-knop" id="d-ververs">Vernieuwen</button><button type="button" class="z-knop" id="d-wissel">${scherm==='overzicht'?'Codes en namen':'Terug naar voortgang'}</button><button type="button" class="z-knop" id="d-uit">Uitloggen</button></div></div>
+      ${D.proef?'<p class="z-let los">Proefversie: deze leerlingen en scores zijn verzonnen. Er gaat niets naar internet.</p>':''}
+      ${scherm==='overzicht'?overzicht():codes()}`;
+    if($('d-klas')) $('d-klas').onchange=e=>{ klas=e.target.value; open(); };
+    $('d-ververs').onclick=open; $('d-uit').onclick=async()=>{ await D.uit(); login(); };
+    $('d-wissel').onclick=()=>{ scherm=scherm==='overzicht'?'codes':'overzicht'; melding=''; teken(); };
+    scherm==='overzicht'?bindOverzicht():bindCodes();
+  }
+
+  /* ---------- klasoverzicht ---------- */
+  function kolommen(){
+    if(tab==='alles') return TABS.slice(1).map(([id,l])=>({id,kop:l.split(' ')[0],sub:l.split(' ')[1]}));
+    if(tab==='toets') return [...O.hoofdstukken.map((t,i)=>({id:String(i+1),kop:'H'+(i+1),titel:t})),{id:'mix',kop:'Proef',titel:'Proeftoets'},...[2022,2023,2024,2025,2026].map(j=>({id:'cspe'+j,kop:"cspe '"+String(j).slice(2),titel:'Examenvragen '+j}))];
+    if(tab==='mg') return Object.keys(O.mgExamens).map(k=>({id:k,kop:O.mgExamens[k]}));
+    return Object.keys(O.examens[tab].namen).map(c=>({id:c,kop:'Examen '+c,sub:O.examens[tab].namen[c]}));
+  }
+  const kleur=p=>p>=80?'goed':p>=55?'half':'laag';
+  function cel(rijen,k){
+    if(tab==='alles'){ const r=rijen.filter(s=>soort(s.onderdeel)===k.id&&(k.id!=='toets'||/^toets-..-\d+$/.test(s.onderdeel))); if(!r.length) return '<td class="leeg">–</td>';
+      const n=k.id==='toets'?10:k.id==='mg'?Object.keys(O.mgExamens).length:3, klaar=k.id==='toets'?new Set(r.map(s=>s.onderdeel.split('-')[2])).size:r.filter(s=>s.af>=s.van).length;
+      const af=r.filter(s=>s.max&&s.af>=s.van); const p=af.length?af.reduce((t,s)=>t+s.score/s.max*100,0)/af.length:null;
+      return `<td class="${p==null?'bezig':kleur(p)}"><b>${p==null?'bezig':Math.round(p)+'%'}</b><small>${klaar} van ${n} af</small></td>`; }
+    const r=rijen.filter(s=>tab==='toets'?/^toets-..-/.test(s.onderdeel)&&s.onderdeel.slice(9)===k.id:s.onderdeel===tab+'-'+k.id).sort((a,b)=>new Date(b.laatst)-new Date(a.laatst))[0];
+    if(!r) return '<td class="leeg">–</td>';
+    const bezig=r.af<r.van, p=r.max?r.score/r.max*100:null;
+    return `<td class="${bezig||p==null?'bezig':kleur(p)}" title="${r.niveau.toUpperCase()} · ${r.keren}× geoefend"><b>${tab==='mg'?getal(r.score)+'%':getal(r.score)+(r.max&&!bezig?'/'+getal(r.max):bezig?'p':'')}</b><small>${bezig?`${r.af} van ${r.van} opdr.`:datum(r.laatst)}</small></td>`;
+  }
+  function overzicht(){
+    if(!lln.length) return '<p class="z-leeg">Er zijn nog geen leerlingcodes. Klik op <b>Codes en namen</b> om je eerste klas te maken.</p>';
+    const per={}; sc.forEach(s=>(per[s.code] ||= []).push(s));
+    const rij=lln.filter(l=>l.klas===klas).map(l=>{ const r=per[l.code]||[]; return {...l,naam:namen[l.code]||'',r,laatst:r.reduce((m,s)=>Math.max(m,+new Date(s.laatst)),0)}; })
+      .sort((a,b)=>volg==='laatst'?a.laatst-b.laatst:(a.naam?0:1)-(b.naam?0:1)||(a.naam||a.code).localeCompare(b.naam||b.code,'nl'));
+    const week=Date.now()-7*864e5, k=kolommen();
+    return `<p class="d-som"><b>${rij.filter(l=>l.laatst>week).length}</b> van ${rij.length} leerlingen oefenden de afgelopen 7 dagen. <b>${rij.filter(l=>!l.laatst).length}</b> nog nooit.</p>
+      <div class="d-tabs" role="group" aria-label="Vak">${TABS.map(([id,l])=>`<button type="button" data-t="${id}" aria-pressed="${tab===id}">${esc(l)}</button>`).join('')}</div>
+      <div class="d-rol"><table class="d-tab"><thead><tr><th class="d-naam"><button type="button" data-v="naam" aria-pressed="${volg==='naam'}">Leerling</button></th>${k.map(c=>`<th ${c.titel?`title="${esc(c.titel)}"`:''}>${esc(c.kop)}${c.sub?`<small>${esc(c.sub)}</small>`:''}</th>`).join('')}<th><button type="button" data-v="laatst" aria-pressed="${volg==='laatst'}">Laatst geoefend</button></th></tr></thead>
+      <tbody>${rij.map(l=>`<tr><th class="d-naam" scope="row">${l.naam?`${esc(l.naam)}<small>${esc(l.code)}</small>`:esc(l.code)}</th>${k.map(c=>cel(l.r,c)).join('')}<td class="${l.laatst>week?'':'lang'}">${l.laatst?datum(l.laatst):'nog nooit'}</td></tr>`).join('')}</tbody></table></div>
+      <p class="d-uitleg"><span class="goed">80% of meer</span> <span class="half">55 tot 80%</span> <span class="laag">onder 55%</span> <span class="bezig">nog niet af</span></p>
+      <p class="z-klein">Je ziet steeds de beste score. Klik op Laatst geoefend om te zien wie het langst niets deed. De extra oefeningen periode 2 van M&amp;A tellen hier niet mee. Gebruik dit om te volgen, niet voor een cijfer.</p>`;
+  }
+  function bindOverzicht(){
+    document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{ tab=b.dataset.t; teken(); });
+    document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{ volg=b.dataset.v; teken(); });
+  }
+
+  /* ---------- codes en namen ---------- */
+  function codes(){
+    const l=lln.filter(x=>x.klas===klas);
+    return `<div class="d-codes"><form id="d-nieuw" class="d-kaart"><h2>Codes maken</h2>
+        <label for="d-nk">Klas<input id="d-nk" value="${esc(klas)}" maxlength="20" required placeholder="Bijv. 3BB-ZW"></label>
+        <label for="d-na">Aantal leerlingen<input id="d-na" type="number" min="1" max="40" value="1" required></label>
+        <button class="z-knop vol" type="submit">Codes maken</button></form>
+      <section class="d-kaart"><h2>Codelijst${klas?' '+esc(klas):''}</h2>
+        <p class="z-klein">Typ de namen achter de codes. Namen worden alleen op deze computer bewaard en gaan niet naar de database. Kopieer de lijst daarom ook naar een bestand op school.</p>
+        ${l.length?`<div class="d-lijst">${l.map(x=>`<div><code>${esc(x.code)}</code><input aria-label="Naam bij ${esc(x.code)}" data-n="${esc(x.code)}" value="${esc(namen[x.code]||'')}" placeholder="Naam"><button type="button" class="z-link" data-w="${esc(x.code)}">Wissen</button></div>`).join('')}</div>
+        <div class="d-knoppen"><button type="button" class="z-knop" id="d-kopie">Lijst kopiëren</button><button type="button" class="z-knop rood" id="d-wisk">Hele klas wissen</button></div>`:'<p>Nog geen codes.</p>'}
+        <p role="status" id="d-meld">${esc(melding)}</p><textarea id="d-tekst" hidden readonly aria-label="Codelijst"></textarea></section></div>`;
+  }
+  function bindCodes(){
+    const doe=async(f,ok)=>{ try{ await f(); melding=ok; await open(); }catch(e){ if(!D.binnen()) return login('Je bent uitgelogd. Log opnieuw in.'); $('d-meld').textContent='Dat lukte niet. Er is niets veranderd. Probeer het opnieuw.'; } };
+    $('d-nieuw').onsubmit=e=>{ e.preventDefault(); const k=$('d-nk').value.trim(), n=Math.min(40,Math.max(1,+$('d-na').value||1)), bezet=new Set(lln.map(l=>l.code)), lijst=[];
+      if(!k) return; while(lijst.length<n){ const c=D.nieuweCode(); if(!bezet.has(c)){ bezet.add(c); lijst.push({code:c,klas:k}); } }
+      klas=k; doe(()=>D.maak(lijst), n===1?'1 code gemaakt.':n+' codes gemaakt.'); };
+    document.querySelectorAll('[data-n]').forEach(i=>i.oninput=()=>{ if(i.value.trim()) namen[i.dataset.n]=i.value.trim(); else delete namen[i.dataset.n]; bewaarNamen(); });
+    // wissen vraagt altijd een tweede klik
+    const zeker=(b,tekst,f)=>b.onclick=()=>{ if(b.dataset.zeker) return f(); b.dataset.zeker=1; const oud=b.textContent; b.textContent=tekst; b.classList.add('zeker'); setTimeout(()=>{ if(b.isConnected){ delete b.dataset.zeker; b.textContent=oud; b.classList.remove('zeker'); } },5000); };
+    document.querySelectorAll('[data-w]').forEach(b=>zeker(b,'Zeker weten?',()=>doe(async()=>{ await D.wis(b.dataset.w); delete namen[b.dataset.w]; bewaarNamen(); },'Code en scores gewist.')));
+    if($('d-wisk')) zeker($('d-wisk'),'Alle codes en scores van '+klas+' voorgoed wissen?',()=>doe(async()=>{ const weg=lln.filter(l=>l.klas===klas); await D.wisKlas(klas); weg.forEach(l=>delete namen[l.code]); bewaarNamen(); },'Klas gewist.'));
+    if($('d-kopie')) $('d-kopie').onclick=()=>{ const t='Naam\tCode\n'+lln.filter(l=>l.klas===klas).map(l=>(namen[l.code]||'')+'\t'+l.code).join('\n'), nood=()=>{ const a=$('d-tekst'); a.hidden=false; a.value=t; a.focus(); a.select(); $('d-meld').textContent='Kopieer de tekst hieronder.'; };
+      try{ navigator.clipboard.writeText(t).then(()=>{ $('d-meld').textContent='Gekopieerd. Plak de lijst in Word of Excel.'; },nood); }catch(e){ nood(); } };
+  }
+  return {open};
+})();
 </script>
 <script>
 /* Examenvragen Mens & Gezondheid (bron: oefenexamensvo.nl / CvTE) */
@@ -9023,7 +9236,7 @@ const NIV = {bb:'Basis',kb:'Kader',gl:'Gemengd'};
 
 /* ---------- Profiel: één keer invullen, geldt overal ---------- */
 const PK = 'oefenapp-zw-profiel';
-let P = Object.assign({naam:'',klas:'',niveau:'bb',docent:null}, lees(PK) || oudProfiel());
+let P = Object.assign({naam:'',klas:'',niveau:'bb',docent:null,code:''}, lees(PK) || oudProfiel());
 function oudProfiel(){ // naam overnemen uit de vroegere losse apps
   for(const k of ['virtuele-client-mz-v1','oefenapp-mens-zorg-v1','oefenapp-mo-v1','oefenapp-ma-v1']){
     const s = lees(k); if(s && s.name) return {naam:s.name, klas:s.klas||'', niveau:s.level||'bb', docent:s.docent==null?null:s.docent};
@@ -9037,6 +9250,7 @@ let wijzig = !P.naam;
 /* ---------- Onderdelen openen en sluiten ---------- */
 const DEEL = {}; O.vakken.forEach(v=>v.delen.forEach(d=>DEEL[d.route]={...d,vak:v}));
 const OUD = {'mens-en-zorg':'mz-examens','mens-en-omgeving':'mo-examens','mens-en-gezondheid':'mg-examens','mens-en-activiteit':'ma-examens'};
+const D = O.opslag;
 const gestart = {}; let nu = null;
 const HOST = {
   docenten:O.docenten,
@@ -9061,6 +9275,11 @@ async function ga(){
   const h = location.hash.slice(1), route = OUD[h] || h, d = DEEL[route], b = ++beurt;
   sluit();
   const app = $('app');
+  if(route==='docent' && D.aan){
+    stijl(''); app.className = 'z-scherm'; document.body.dataset.vak = ''; kop([{t:'Docentpagina'}], null, true); document.title = 'Docentpagina · Oefenapp Zorg & Welzijn';
+    try{ if(!O.docentpagina) await script('js/docent.js'); if(b===beurt) O.docentpagina.open(); }catch(e){ console.error(e); app.innerHTML='<p class="z-laden">De docentpagina kon niet laden. Ververs de pagina.</p>'; }
+    return;
+  }
   if(!d){
     stijl(''); app.className = 'z-scherm'; document.body.dataset.vak = '';
     kop(route==='resultaten' ? [{t:'Mijn resultaten'}] : []);
@@ -9084,15 +9303,15 @@ async function ga(){
 }
 
 /* ---------- Kop ---------- */
-function kop(pad, d){
+function kop(pad, d, docent){
   $('kop').innerHTML = `<div class="z-kopin">
     <a class="z-merk" href="#start">${pad.length?'<span aria-hidden="true">←</span> Start':'Oefenapp Zorg &amp; Welzijn'}</a>
     ${pad.length?`<span class="z-pad">${pad.map(x=>esc(x.t)).join('<i aria-hidden="true">/</i>')}</span>`:''}
-    <span class="z-kopr">
+    ${docent?'':`<span class="z-kopr">
       ${P.naam?`<span class="z-wie">${esc(P.naam)}${P.klas?' · '+esc(P.klas):''}</span>`:''}
       <span class="z-niv" role="group" aria-label="Niveau">${Object.keys(NIV).map(n=>`<button type="button" data-niveau="${n}" aria-pressed="${P.niveau===n}" title="${NIV[n]}">${n.toUpperCase()}</button>`).join('')}</span>
       <a class="z-res" href="#resultaten">Mijn resultaten</a>
-    </span></div>
+    </span>`}</div>
     ${d&&d.id==='mg'&&P.niveau==='bb'?'<p class="z-let">Deze examenvragen zijn op kaderniveau. Voor basis zijn ze soms wat lastiger.</p>':''}
     ${d&&P.niveau==='gl'&&d.id!=='toets'?'<p class="z-let">Hier zijn geen aparte vragen voor de gemengde leerweg. Je oefent met de kadervragen.</p>':''}`;
   $('kop').querySelectorAll('[data-niveau]').forEach(k=>k.onclick=()=>{
@@ -9127,17 +9346,59 @@ function start(){
       <label for="z-naam">Naam<input id="z-naam" value="${esc(P.naam)}" placeholder="Voornaam en achternaam"></label>
       <label for="z-klas">Klas<input id="z-klas" value="${esc(P.klas)}" placeholder="Bijv. 3BB-ZW"></label>
       <fieldset><legend>Niveau</legend>${Object.keys(NIV).map(n=>`<label class="z-keus"><input type="radio" name="z-niv" id="z-niv-${n}" value="${n}" ${P.niveau===n?'checked':''}><span>${NIV[n]}</span></label>`).join('')}</fieldset>
+      ${D.aan?`<label for="z-code">Code van je docent<input id="z-code" value="${esc(P.code)}" placeholder="Bijv. ZW-ABC234" autocapitalize="characters" spellcheck="false"></label>`:''}
       <button class="z-knop vol" type="submit">Opslaan</button>
-    </form>` : `<p class="z-hoi">Hoi ${esc(P.naam.split(/\s+/)[0])}! Je oefent op niveau <b>${NIV[P.niveau].toLowerCase()}</b>. <button type="button" class="z-link" id="z-wijzig">Gegevens wijzigen</button></p>`;
+      ${D.aan?`<p class="z-codeuitleg" id="z-codemeld" role="status">${D.proef?`Proefversie: gebruik code <b>${D.voorbeeld}</b>. `:''}Met een code ziet je docent je scores. Je naam wordt niet verstuurd. Geen code? Laat het vak leeg.</p>`:''}
+    </form>` : `<p class="z-hoi">Hoi ${esc(P.naam.split(/\s+/)[0])}! Je oefent op niveau <b>${NIV[P.niveau].toLowerCase()}</b>. <button type="button" class="z-link" id="z-wijzig">Gegevens wijzigen</button>${D.aan?`<span class="z-sync" id="z-sync" role="status">${syncTekst()}</span>`:''}</p>`;
   $('app').innerHTML = `<section class="z-top"><div><h1>Oefenen voor het cspe</h1><p>Kies een profielvak en begin. Alles staat in deze app en je resultaten blijven op dit apparaat bewaard.</p></div>${wie}</section>
   <div class="z-vakken">${O.vakken.map(v=>`<section class="z-vak" data-kleur="${v.id}">
       <div class="z-vlak"><div><h2>${esc(v.naam)}</h2><p>${esc(v.tekst)}</p></div><svg viewBox="0 0 120 112" aria-hidden="true">${BEELD[v.id]}</svg></div>
       ${v.delen.map(d=>{ const st=stand(d.id), [a,n,w]=st||[]; return `<a class="z-deel" href="#${d.route}"><span class="z-dt"><b>${esc(d.naam)}</b><span>${esc(d.tekst)}</span>${st?`<span class="z-balk"><i style="width:${a/n*100}%"></i></span><small>${a} van ${n} ${w}</small>`:''}</span><span class="z-ga">Start</span></a>`; }).join('')}
     </section>`).join('')}</div>
-  <footer class="z-voet">SC Delfland · Zorg &amp; Welzijn · oefenmateriaal in de opbouw van het cspe. Geen product van het CvTE en niet door het CvTE goedgekeurd.</footer>`;
+  <footer class="z-voet">SC Delfland · Zorg &amp; Welzijn · oefenmateriaal in de opbouw van het cspe. Geen product van het CvTE en niet door het CvTE goedgekeurd.${D.aan?' <a href="#docent">Voor docenten</a>':''}</footer>`;
   if(wijzig){ $('z-naam').oninput=e=>{ P.naam=e.target.value; bewaar(); }; $('z-klas').oninput=e=>{ P.klas=e.target.value; bewaar(); }; }
-  if(wijzig) $('z-form').onsubmit = e => { e.preventDefault(); P.naam=$('z-naam').value.trim(); P.klas=$('z-klas').value.trim(); P.niveau=(document.querySelector('[name=z-niv]:checked')||{}).value||P.niveau; bewaar(); wijzig=!P.naam; kop([]); start(); };
+  if(wijzig) $('z-form').onsubmit = async e => { e.preventDefault(); P.naam=$('z-naam').value.trim(); P.klas=$('z-klas').value.trim(); P.niveau=(document.querySelector('[name=z-niv]:checked')||{}).value||P.niveau; bewaar();
+    if(D.aan && !(await codeOpslaan(D.netjes($('z-code').value)))) return;
+    wijzig=!P.naam; kop([]); start(); };
   else $('z-wijzig').onclick = () => { wijzig=true; start(); $('z-naam').focus(); };
+}
+
+/* ---------- Scores naar de docent sturen ---------- */
+const SYNC = 'zw-verstuurd'; let sync = 'rust', bezig = false;
+function rijen(){ // beste score per onderdeel, zoals de tabel in Supabase
+  const r=[], niv=P.niveau;
+  Object.keys(O.examens).forEach(id=>examen(id).filter(e=>e.klaar).forEach(e=>r.push({onderdeel:id+'-'+e.c, niveau:niv==='gl'?'kb':niv, score:e.punten, max:25, af:e.klaar, van:e.n, keren:1})));
+  const t=toetsRes(); Object.keys(t).forEach(k=>r.push({onderdeel:'toets-'+k, niveau:k.slice(0,2), score:t[k].best, max:t[k].tot||null, af:1, van:1, keren:t[k].n||1}));
+  const b=lees('mg_best')||{}; Object.keys(b).forEach(k=>r.push({onderdeel:'mg-'+k, niveau:'kb', score:b[k], max:100, af:1, van:1, keren:1}));
+  return r;
+}
+function syncTekst(){ return !P.code ? 'Je hebt nog geen code ingevuld. Je docent ziet je scores dan niet.' : sync==='fout' ? `Je scores zijn nog niet verstuurd (${esc(P.code)}). Oefen gewoon door, de app probeert het opnieuw.` : sync==='onbekend' ? `Code ${esc(P.code)} werkt niet meer. Vraag je docent om een nieuwe.` : `Je docent ziet je scores onder code ${esc(P.code)}.`; }
+function toonSync(){ const e=$('z-sync'); if(e) e.innerHTML=syncTekst(); }
+async function verstuur(o){
+  if(!D.aan || !P.code || bezig) return;
+  const r=rijen(), stempel=P.code+JSON.stringify(r); if(!r.length || lees(SYNC)===stempel) return;
+  bezig=true; try{ if(await D.stuur(P.code,r,o)){ schrijf(SYNC,stempel); sync='rust'; } else sync='onbekend'; }catch(e){ sync='fout'; } bezig=false; toonSync();
+}
+async function codeOpslaan(c){
+  const m=$('z-codemeld');
+  if(!c){ P.code=''; bewaar(); return true; }
+  if(c!==P.code){
+    if(!D.geldig(c)){ m.textContent='Deze code klopt niet. Een code ziet er zo uit: ZW-ABC234.'; return false; }
+    try{ if(!(await D.controleer(c))){ m.textContent='Deze code bestaat niet. Kijk goed of vraag je docent.'; return false; } }
+    catch(e){ m.textContent='De code kan nu niet worden gecontroleerd. Laat het vak leeg om alvast te oefenen.'; return false; }
+    // stond er al een andere code? dan kan dit een andere leerling zijn
+    if(P.code && rijen().length){ const keus=await vraagLeerling(m); if(!keus) return false;
+      if(keus==='nieuw'){ [...Object.values(O.examens).map(e=>e.sleutel),'oefenapp-mens-zorg-v1','mg_best','mg_wrong',SYNC].forEach(k=>{ try{ localStorage.removeItem(k); }catch(e){} });
+        try{ Object.keys(localStorage).filter(k=>k.startsWith('rooster:')).forEach(k=>localStorage.removeItem(k)); }catch(e){}
+        Object.keys(gestart).forEach(k=>delete gestart[k]); } }
+    P.code=c; bewaar(); sync='rust';
+  }
+  verstuur(); return true;
+}
+function vraagLeerling(m){ return new Promise(k=>{ m.innerHTML=`Op dit apparaat staan al resultaten van code ${esc(P.code)}. <button type="button" class="z-link" id="z-zelf">Dat ben ik, bewaar ze</button> <button type="button" class="z-link" id="z-nieuw">Ik ben iemand anders, wis ze</button>`; $('z-zelf').onclick=()=>k('zelfde'); $('z-nieuw').onclick=()=>k('nieuw'); $('z-zelf').focus(); }); }
+if(D.aan){
+  setInterval(()=>verstuur(),15000); addEventListener('online',()=>verstuur()); addEventListener('hashchange',()=>verstuur());
+  document.addEventListener('visibilitychange',()=>{ if(document.hidden) verstuur({keepalive:true}); });
 }
 
 /* ---------- Mijn resultaten ---------- */
@@ -9178,7 +9439,7 @@ function resultaten(){
 }
 
 addEventListener('hashchange', ga);
-ga();
+ga(); verstuur();
 })();
 </script>
 </body>
